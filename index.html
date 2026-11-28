@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>초록반려 발표 슬라이드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 레이아웃: 16:9 슬라이드를 가로로 넘기는 덱. 왼쪽 위 장 번호와 꼬리표, 큰 한 줄 메시지, 아래 근거. */
+:root{
+  color-scheme: light;
+  --green:#1B7A3E;      /* 초록마을 dark green (팀 양식 테마색) */
+  --lime:#8CC63F;       /* light green */
+  --deep:#2E3A32;       /* 짙은 바탕 */
+  --tint:#E4F2E1;       /* 옅은 초록 면 */
+  --paper:#FFFFFF;
+  --ink:#1F2A23;
+  --muted:#5F6B63;
+  --rule:#D3DCD5;
+  --base:#848E86;       /* 차트의 비교 기준(전체) */
+  --stage:#EEF3EE;
+  --display:"IBM Plex Sans KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--stage);color:var(--ink);font-family:var(--body);word-break:keep-all;overflow-wrap:break-word;display:flex;flex-direction:column}
+.deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.frame{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:grid;place-items:center;padding:12px 16px}
+.stage{width:min(100%,calc((100vh - 96px) * 16 / 9));width:min(100%,calc((100dvh - 96px) * 16 / 9));aspect-ratio:16/9;container-type:inline-size;box-shadow:0 6px 28px rgba(30,60,40,.14);border-radius:6px;overflow:hidden;background:var(--paper)}
+.slide{width:100%;height:100%;font-size:1.25cqw;padding:2.6em 3.2em 2em;display:flex;flex-direction:column;gap:1.1em;position:relative;background:var(--paper)}
+.slide.dark{background:var(--deep);color:#fff}
+.tag{display:flex;align-items:center;gap:.7em;font-size:.82em;font-weight:700;color:var(--green);letter-spacing:.02em}
+.tag b{display:inline-grid;place-items:center;min-width:1.9em;height:1.9em;padding:0 .4em;border-radius:1em;background:var(--green);color:#fff;font-family:var(--display)}
+.dark .tag{color:var(--lime)} .dark .tag b{background:var(--lime);color:var(--deep)}
+h2{font-family:var(--display);font-weight:700;font-size:2.15em;line-height:1.28;text-wrap:balance;letter-spacing:-.01em}
+h2 em{font-style:normal;color:var(--green)} .dark h2 em{color:var(--lime)}
+.lead{font-size:1.02em;color:var(--muted);line-height:1.6;max-width:46em}
+.dark .lead{color:#C9D6CC}
+.body{flex:1;min-height:0;display:grid;gap:1.6em;align-items:stretch}
+.c2{grid-template-columns:1.15fr 1fr} .c2b{grid-template-columns:1fr 1.15fr} .c3{grid-template-columns:repeat(3,1fr)}
+.src{font-size:.68em;color:var(--muted);line-height:1.5}
+.dark .src{color:#A9B8AD}
+.pageno{position:absolute;right:3.2em;bottom:1.9em;font-size:.7em;color:var(--muted);font-variant-numeric:tabular-nums}
+.panel{background:var(--tint);border-radius:.8em;padding:1.3em 1.5em;display:flex;flex-direction:column;gap:.7em}
+.panel.line{background:transparent;border:1px solid var(--rule)}
+.panel h3{font-family:var(--display);font-size:1.05em;font-weight:700;color:var(--green)}
+.panel p,.panel li{font-size:.92em;line-height:1.6}
+ul{list-style:none;display:flex;flex-direction:column;gap:.45em}
+ul.dot li{padding-left:1em;position:relative}
+ul.dot li::before{content:"";position:absolute;left:0;top:.62em;width:.38em;height:.38em;border-radius:50%;background:var(--green)}
+.big{font-family:var(--display);font-weight:700;font-size:4.6em;line-height:1;color:var(--green);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.big small{font-size:.36em;font-weight:600;margin-left:.15em}
+.cap{font-size:.88em;color:var(--muted);line-height:1.5}
+.sowhat{background:var(--green);color:#fff;border-radius:.7em;padding:.85em 1.3em;font-weight:500;font-size:.98em;line-height:1.5}
+.sowhat b{color:#E6F6C9}
+.chip{display:inline-block;border:1px solid var(--green);color:var(--green);border-radius:2em;padding:.22em .8em;font-size:.8em;font-weight:500;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:.45em}
+/* 막대 */
+.bars{display:flex;flex-direction:column;gap:.75em}
+.row{display:grid;grid-template-columns:6.2em 1fr;gap:.8em;align-items:center;font-size:.9em}
+.row .lab{font-weight:500}
+.pair{display:flex;flex-direction:column;gap:.22em}
+.bar{height:1.05em;border-radius:0 .28em .28em 0;background:var(--base);position:relative;min-width:2px}
+.bar.g{background:var(--green)}
+.bar span{position:absolute;left:calc(100% + .45em);top:50%;transform:translateY(-50%);font-size:.86em;white-space:nowrap;color:var(--ink);font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:1.2em;font-size:.78em;color:var(--muted)}
+.legend i{display:inline-block;width:.9em;height:.9em;border-radius:.2em;background:var(--base);margin-right:.4em;vertical-align:-.1em}
+.legend i.g{background:var(--green)}
+/* 세로 막대 */
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4em;align-items:end;height:100%;border-bottom:2px solid var(--ink);padding:0 .6em}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:.4em}
+.col .v{font-weight:700;font-size:.95em;font-variant-numeric:tabular-nums;text-align:center}
+.col .b{width:70%;background:var(--base);border-radius:.3em .3em 0 0}
+.col.on .b{background:var(--green)} .col.on .v{color:var(--green)}
+.colnames{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4em;padding:.5em .6em 0;font-size:.82em;text-align:center;color:var(--muted)}
+.colnames b{color:var(--green)}
+table{border-collapse:collapse;width:100%;font-size:.86em}
+th,td{text-align:left;padding:.55em .7em;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.45}
+th{font-weight:700;color:var(--green);border-bottom:2px solid var(--green)}
+/* 넘김 */
+.nav{flex:none;display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 16px 14px;font-size:14px;color:var(--muted)}
+.nav button{font:inherit;border:1px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:6px 16px;cursor:pointer}
+.nav button:hover{background:var(--tint)}
+.nav button:focus-visible,.deck:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.nav output{min-width:5em;text-align:center;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:no-preference){.deck{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" tabindex="0" aria-label="초록반려 슬라이드">
+
+<!-- 0 간지 -->
+<section class="frame"><div class="stage"><div class="slide dark" style="justify-content:center;gap:1.6em">
+  <div class="tag"><b>Ⅱ</b>초록반려</div>
+  <h2 style="font-size:3em">가족의 먹거리를 고르던 손으로,<br><em>이제 개 밥도 고른다</em></h2>
+  <p class="lead">누가 사는지에서 시작해 무엇을, 어떻게 알릴지까지 여섯 걸음으로 갑니다.</p>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:.7em;margin-top:.6em">
+    <div class="step"><b>1</b>회생 중에도 오는 사람</div>
+    <div class="step"><b>2</b>그 사람은 3050 보호자</div>
+    <div class="step"><b>3</b>보호의 범위가 개까지</div>
+    <div class="step"><b>4</b>고급화의 빈자리</div>
+    <div class="step"><b>5</b>단골이 먼저 담았다</div>
+    <div class="step"><b>6</b>묻는 말에 답한다</div>
+  </div>
+  <style>.step{border-top:2px solid var(--lime);padding-top:.7em;font-size:.86em;line-height:1.45;color:#E7EFE8}.step b{display:block;font-family:var(--display);color:var(--lime);font-size:1.5em;margin-bottom:.15em}</style>
+  <div class="pageno" style="color:#A9B8AD">0 / 10</div>
+</div></div></section>
+
+<!-- 1 장면 -->
+<section class="frame"><div class="stage"><div class="slide">
+  <div class="tag"><b>1</b>장면 <span class="chip">공통 도입으로 제안</span></div>
+  <h2>회생절차 중에도 <em>일주일에 두세 번</em> 매장에 오는 사람이 있다</h2>
+  <div class="body c2">
+    <div class="panel" style="justify-content:center;gap:1em">
+      <p style="font-family:var(--display);font-size:1.7em;font-weight:600;line-height:1.45;color:var(--deep)">“이유식 만들 때부터 왔으니 벌써 7~8년이 됐네요.”</p>
+      <p class="cap">서울 장안동 매장의 41세 단골. 큰아이가 여덟 살이다.<br>주간경향, 2026년 4월 27일</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:.9em;justify-content:center">
+      <div class="panel line"><h3>이 사람이 보여 주는 것</h3>
+        <ul class="dot">
+          <li>아이 먹거리 때문에 들어왔고, 아이가 큰 뒤에도 남았다</li>
+          <li>가격이 조금 높아도 가족이 먹는 것은 여기서 산다</li>
+          <li>30대에 들어와 40대가 된 단골. 3050 보호자의 실제 얼굴이다</li>
+        </ul></div>
+      <div class="sowhat">초록반려는 새 손님을 찾는 일이 아니다. <b>이미 오는 사람의 장바구니에 한 가지를 더하는 일</b>이다.</div>
+    </div>
+  </div>
+  <p class="src">출처: 주간경향 「물린 돈 260억, 회사를 통째로 사기로 했다…‘초록마을’ 구출작전」(2026-04-27). 기사 속 고객은 반려동물을 언급하지 않았다. 단골의 모습을 보여 주는 장면으로만 쓴다.</p>
+  <div class="pageno">1 / 10</div>
+</div></div></section>
+
+<!-- 2 고객 -->
+<section class="frame"><div class="stage"><div class="slide">
+  <div class="tag"><b>2</b>고객</div>
+  <h2>반려 상품을 산 4건 중 3건은 <em>3050 보호자</em>였다</h2>
+  <div class="body c2b">
+    <div style="display:flex;flex-direction:column;gap:1em;justify-content:center">
+      <div><div class="big">74.5<small>%</small></div>
+        <p class="cap">반려 구매 영수증 중 30~50대 비중.<br>같은 기간 전체 영수증에서는 60.5%다.</p></div>
+      <div class="panel"><h3>따로 사러 오지 않고, 장 보며 담았다</h3>
+        <ul class="dot">
+          <li>반려 영수증 평균 44,650원. 전체 평균은 약 22,000원</li>
+          <li>72.1%가 다른 상품과 함께 샀다</li>
+          <li>80g 8,000~10,000원 간식이 거의 정가에 팔렸다</li>
+        </ul></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:.9em;justify-content:center">
+      <div class="legend"><span><i class="g"></i>반려 구매 영수증</span><span><i></i>전체 영수증</span></div>
+      <div class="bars" id="ageBars"></div>
+      <p class="cap">50대가 끌고 간다. 40대는 평균 수준이고, 30대는 매장에서 평균보다 덜 산다. 그래서 핵심은 50대, 넓혀 갈 층은 30~40대로 잡는다.</p>
+    </div>
+  </div>
+  <p class="src">출처: 초록마을 직영 영수증 2024-12-21~2026-10, 반려 구매 4,372건. 연령 비중은 연령이 확인된 회원 기준(미상·비회원 제외). 6조 집계.</p>
+  <div class="pageno">2 / 10</div>
+</div></div></section>
+
+<!-- 3 시장 -->
+<section class="frame"><div class="stage"><div class="slide">
+  <div class="tag"><b>3</b>시장</div>
+  <h2>보호의 범위가 개까지 넓어진다. <em>개는 늘지 않고 나이가 든다</em></h2>
+  <div class="body c3">
+    <div class="panel line"><div class="big" style="font-size:3.2em">556<small>만</small> → 546<small>만</small></div>
+      <h3>반려견 수는 처음으로 줄었다</h3><p>2024년 조사에서 첫 감소. 시장은 마릿수로 크지 않는다.</p></div>
+    <div class="panel"><div class="big" style="font-size:3.2em">84.7<small>%</small></div>
+      <h3>노령견 가구는 무언가를 바꾼다</h3><p>가장 많이 하는 일이 사료 교체(50.4%), 그다음이 영양제(42.0%)다. 9세 이상 반려견은 26.8%.</p></div>
+    <div class="panel line"><div class="big" style="font-size:3.2em">1.33<small>조</small> → 2.36<small>조</small></div>
+      <h3>그런데 펫푸드 시장은 커진다</h3><p>2018년에서 2024년까지 연평균 10.3% 성장. 같은 개에게 더 좋은 것을 먹이는 돈이다.</p></div>
+  </div>
+  <div class="sowhat">가족의 먹거리를 고르던 3050 보호자에게, <b>나이 든 개의 밥</b>이 새로 고를 것이 됐다.</div>
+  <p class="src">출처: KB경영연구소 한국 반려동물 보고서(데일리벳·코메디닷컴 인용), 이투데이, 한국농촌경제연구원 R2025-12(데일리벳 인용). 노령견 가구 수치는 2021년 조사.</p>
+  <div class="pageno">3 / 10</div>
+</div></div></section>
+
+<!-- 4 고급화 -->
+<section class="frame"><div class="stage"><div class="slide">
+  <div class="tag"><b>4</b>경쟁</div>
+  <h2>시장은 고급화로 답했다. <em>내용은 가져오고, 방식은 뺀다</em></h2>
+  <div class="body c2" style="grid-template-columns:1fr 1fr">
+    <div class="panel"><h3>가져올 것: 고급화의 내용</h3>
+      <ul class="dot">
+        <li><b>원료가 보인다.</b> 무엇이 얼마나 들었는지 앞면에 적는다</li>
+        <li><b>노령견에 맞춘다.</b> 이가 약해도 먹는 부드러운 입자</li>
+        <li><b>안심할 수 있다.</b> 초록마을이 사람 먹거리로 고르던 원물</li>
+      </ul>
+      <div class="chips" style="margin-top:.3em"><span class="chip">노령견 세분화</span><span class="chip">초개인화</span><span class="chip">휴먼그레이드</span></div>
+      <p class="cap">풀무원·대상 등 대기업이 7세 이상 제품을 내고, 진단형 맞춤 화식이 늘고 있다.</p></div>
+    <div class="panel line"><h3 style="color:var(--muted)">뺄 것: 고급화의 방식</h3>
+      <ul class="dot">
+        <li>진단 키트와 설문. 비용이 크고 표시 규제에 걸리기 쉽다</li>
+        <li>정기배송 전용. 매장에서 장 보는 고객과 맞지 않는다</li>
+        <li>사료 전량 교체. 하루 약 2,600원이 든다</li>
+        <li>‘사람이 먹는 그대로’ 표현. 2028년부터 입증해야 쓸 수 있다</li>
+      </ul></div>
+  </div>
+  <div class="sowhat">우리 자리는 <b>매일 먹일 수 있는 프리미엄</b>이다. 사료는 그대로 두고 한 숟갈만 얹는다.</div>
+  <p class="src">출처: 이투데이·인사이트(노령견 제품), 각 브랜드 공식몰(2026-11 조회), 사료 등의 기준 및 규격 별표 15의2(2028-09 시행 예정).</p>
+  <div class="pageno">4 / 10</div>
+</div></div></section>
+
+<!-- 5 빈자리 -->
+<section class="frame"><div class="stage"><div class="slide">
+  <div class="tag"><b>5</b>가격</div>
+  <h2>하루 비용으로 보면 <em>1,000원대가 비어 있다</em></h2>
+  <div class="body c2">
+    <div style="display:flex;flex-direction:column;min-height:0">
+      <p class="cap" style="margin-bottom:.6em">5kg 노령 소형견의 하루 먹이 비용(원)</p>
+      <div style="flex:1;min-height:0"><div class="cols">
+        <div class="col"><div class="v">약 216</div><div class="b" style="height:8%"></div></div>
+        <div class="col on"><div class="v">1,050~1,380</div><div class="b" style="height:47%"></div></div>
+        <div class="col"><div class="v">약 1,720</div><div class="b" style="height:66%"></div></div>
+        <div class="col"><div class="v">약 2,600</div><div class="b" style="height:100%"></div></div>
+      </div></div>
+      <div class="colnames"><span>저가 대용량 사료</span><span><b>사료 + 초록반려 토핑</b></span><span>처방식 사료</span><span>맞춤 화식 전량</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:.9em;justify-content:center">
+      <div class="panel"><h3>사료를 바꾸지 않아서 가능한 가격</h3>
+        <p>먹던 사료에 하루 15g만 얹는다. 한 달로는 3만~4만 원대로, 처방식(약 5.2만 원)과 화식(약 7.8만 원)보다 낮다.</p></div>
+      <div class="panel line"><h3 style="color:var(--muted)">말할 때 조심할 것</h3>
+        <p>g당 가격은 우리가 더 비싸다(100g 5,500~7,800원, 화식은 1,300~3,600원). ‘싸다’고 하지 않고 <b>‘하루 1,000원대’</b>로만 말한다.</p></div>
+      <p class="cap">비슷한 원물 간식은 온라인에 있다. 동네 매장에서 장 보며 매일 사는 형태가 드물다.</p>
+    </div>
+  </div>
+  <p class="src">출처: 각 브랜드 공식몰·오픈마켓 2026-11 조회. 급여량은 가정(건사료 90g, 화식 2팩, 토핑 15g). 토핑 값은 초록베베 다진 채소 45g 가격 기준.</p>
+  <div class="pageno">5 / 10</div>
+</div></div></section>
+
+<!-- 6 장바구니 -->
+<section class="frame"><div class="stage"><div class="slide">
+  <div class="tag"><b>6</b>장바구니</div>
+  <h2>단골은 이미 <em>닭안심을 함께 담고</em> 있었다</h2>
+  <div class="body c2">
+    <div style="display:flex;flex-direction:column;gap:1em;justify-content:center">
+      <p class="cap">반려 상품과 함께 담긴 정도(1배 = 평소와 같음). 연령과 장바구니 크기를 맞춘 뒤의 값</p>
+      <div class="bars" id="liftBars"></div>
+      <p class="cap">장바구니가 큰 손님이라 대부분의 품목이 함께 담겨 보인다. 크기를 맞추고 나면 닭안심·닭가슴살만 남는다.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:.9em;justify-content:center">
+      <div class="panel"><div class="big" style="font-size:3.4em">2.14<small>배</small></div>
+        <h3>개에게 줄 생고기를 스스로 사고 있었다</h3>
+        <p>다른 닭고기는 1.02배다. 사람 식단용보다 반려용에 가깝다는 신호다.</p></div>
+      <div class="panel line"><h3>그래서 정한 것</h3>
+        <ul class="dot"><li>토핑 1호 원물은 닭안심·닭가슴살</li><li>진열은 냉동 닭안심 옆</li><li>반려만 사 간 손님이 26%. 더 담게 할 여지가 있다</li></ul></div>
+    </div>
+  </div>
+  <p class="src">출처: 초록마을 직영 영수증 장바구니 분석(6조 성훈·혜민). 단호박·고구마는 보정 전 1.61배·1.35배였으나 보정 후 0.99배.</p>
+  <div class="pageno">6 / 10</div>
+</div></div></section>
+
+<!-- 7 검색 -->
+<section class="frame"><div class="stage"><div class="slide">
+  <div class="tag"><b>7</b>보호자의 말</div>
+  <h2>보호자는 인증을 검색하지 않는다. <em>“먹어도 되나요?”</em>를 묻는다</h2>
+  <div class="body c2b">
+    <div style="display:flex;flex-direction:column;gap:.8em;justify-content:center">
+      <div id="dots" aria-label="검색어 917개 중 인증 관련 3개" style="display:grid;grid-template-columns:repeat(42,1fr);gap:.16em"></div>
+      <p class="cap"><b style="color:var(--green)">917개 중 3개.</b> 반려견 식단 검색어에서 ‘유기농’, ‘무항생제’ 같은 인증 단어가 나온 횟수다.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:.9em;justify-content:center">
+      <div class="panel"><h3>실제로 묻는 말</h3>
+        <div class="chips"><span class="chip">노견 사료</span><span class="chip">노견 식욕부진</span><span class="chip">이빨 빠짐</span><span class="chip">강아지 단호박 먹어도 되나요</span><span class="chip">사료 토핑</span><span class="chip">밥꾸</span></div>
+        <p>‘노견’이 돌봄 검색과 식단 검색을 잇는 가운데 단어다.</p></div>
+      <div class="panel line"><h3>블로그 제목에 많이 나온 말</h3>
+        <div class="bars" id="nounBars"></div></div>
+      <div class="sowhat">인증은 앞에 내세우는 말이 아니라 <b>믿는 근거</b>로 쓴다. 먼저 얼마나, 어떻게 주는지 답한다.</div>
+    </div>
+  </div>
+  <p class="src">출처: 네이버·다음·유튜브 자동완성 917개, 네이버 블로그 제목 691개(2026-11 자체 수집). 자동완성은 검색량이 아니라 노출 순위다.</p>
+  <div class="pageno">7 / 10</div>
+</div></div></section>
+
+<!-- 8 상품 -->
+<section class="frame"><div class="stage"><div class="slide">
+  <div class="tag"><b>8</b>상품</div>
+  <h2>늘 먹던 사료 위에, <em>원물 한 가지</em>를 얹는다</h2>
+  <div class="body" style="grid-template-columns:1fr 1.7fr 1fr;align-items:center;gap:1em">
+    <div style="display:flex;flex-direction:column;gap:1.5em">
+      <div class="call r"><h3>원물 한 가지</h3><p>앞면에 원물 이름과 함량을 적는다</p></div>
+      <div class="call r"><h3>15g × 7팩</h3><p>한 주 분량. 다 먹으면 다시 장 보러 온다</p></div>
+      <div class="call r"><h3>고르는 단백질</h3><p>닭, 소, 오리 중 하나. 진단은 하지 않는다</p></div>
+    </div>
+    <svg viewBox="0 0 400 300" role="img" aria-label="사료 위에 닭안심 토핑을 얹은 그릇" style="width:100%;height:auto">
+      <ellipse cx="200" cy="262" rx="150" ry="16" fill="#E4F2E1"/>
+      <path d="M52 150 Q60 252 200 252 Q340 252 348 150 Z" fill="#1B7A3E"/>
+      <ellipse cx="200" cy="150" rx="148" ry="44" fill="#2E3A32"/>
+      <ellipse cx="200" cy="152" rx="134" ry="36" fill="#8A6A45"/>
+      <g fill="#A27E55"><circle cx="110" cy="150" r="9"/><circle cx="135" cy="166" r="9"/><circle cx="162" cy="174" r="9"/><circle cx="240" cy="176" r="9"/><circle cx="270" cy="166" r="9"/><circle cx="294" cy="150" r="9"/><circle cx="130" cy="138" r="8"/><circle cx="276" cy="138" r="8"/><circle cx="200" cy="180" r="9"/></g>
+      <g fill="#F4D9C6" stroke="#E2B99C" stroke-width="2"><rect x="158" y="118" width="34" height="26" rx="6" transform="rotate(-10 175 131)"/><rect x="200" y="112" width="36" height="28" rx="6" transform="rotate(8 218 126)"/><rect x="178" y="140" width="36" height="26" rx="6" transform="rotate(4 196 153)"/><rect x="222" y="138" width="30" height="24" rx="6" transform="rotate(-14 237 150)"/></g>
+      <g fill="#8CC63F"><circle cx="150" cy="150" r="6"/><circle cx="256" cy="124" r="6"/><circle cx="214" cy="170" r="5"/></g>
+      <text x="200" y="40" text-anchor="middle" font-family="IBM Plex Sans KR, Noto Sans KR, sans-serif" font-weight="700" font-size="22" fill="#1B7A3E">오늘의 한 숟갈</text>
+      <text x="200" y="64" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="13" fill="#5F6B63">먹던 사료 + 닭안심 15g</text>
+      <path d="M200 74 V104" stroke="#1B7A3E" stroke-width="2" fill="none"/><path d="M194 98 L200 106 L206 98" stroke="#1B7A3E" stroke-width="2" fill="none"/>
+    </svg>
+    <div style="display:flex;flex-direction:column;gap:1.5em">
+      <div class="call"><h3>시니어용 입자</h3><p>이가 약해도 먹도록 작고 부드럽게</p></div>
+      <div class="call"><h3>체중별 급여량표</h3><p>5kg이면 하루 1팩. 열량의 10% 안쪽</p></div>
+      <div class="call"><h3>‘기타사료’로 등록</h3><p>주식이 아니라 곁들임. 효능 표현은 쓰지 않는다</p></div>
+    </div>
+  </div>
+  <style>.call{border-left:2px solid var(--lime);padding-left:.9em}.call.r{border-left:0;border-right:2px solid var(--lime);padding:0 .9em 0 0;text-align:right}.call h3{font-family:var(--display);font-size:1.3em;color:var(--green)}.call p{font-size:.95em;color:var(--muted);line-height:1.5;margin-top:.2em}</style>
+  <div class="sowhat">주간 팩 6,900~8,900원(가설)으로 <b>하루 1,000원대</b>. 새 공장 없이 초록베베 냉동 원물 공급사가 포장만 바꿔 낸다.</div>
+  <p class="src">가격은 공급사 견적 전의 가설이다. 포장 변경 생산은 법제처 해석 21-0775에 기대며, 공급사 공장에 적용되는지 회사 확인이 필요하다. 수산물은 인증 표기를 따로 해야 해 1차에서 뺐다.</p>
+  <div class="pageno">8 / 10</div>
+</div></div></section>
+
+<!-- 9 마케팅 -->
+<section class="frame"><div class="stage"><div class="slide">
+  <div class="tag"><b>9</b>알리기</div>
+  <h2>광고비 대신 <em>매장, 동네, 병원</em>에서 묻는 말에 답한다</h2>
+  <div class="body" style="grid-template-columns:.8fr 1.6fr">
+    <div class="panel" style="justify-content:center">
+      <span class="chip" style="align-self:flex-start">먹어도 되나요? 카드</span>
+      <p style="font-family:var(--display);font-size:1.5em;font-weight:700;line-height:1.35;color:var(--deep)">닭안심,<br>줘도 되나요?</p>
+      <p style="font-family:var(--display);font-size:1.15em;font-weight:600;color:var(--green)">네, 이렇게 주세요.</p>
+      <p class="cap">뒷면에는 체중별 양과 주의할 점. 원물 6종을 한 장씩 만든다. 매장 진열대, 병원 대기실, 당근·밴드에 같은 카드를 쓴다.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:.9em;justify-content:center">
+      <table>
+        <tr><th style="width:5.5em">단계</th><th>만나는 곳</th><th>하는 말</th></tr>
+        <tr><td><b>알게 됨</b></td><td>당근·밴드 동네 모임, 동물병원 대기실 카드</td><td>노견 밥, 한 숟갈이면 돼요</td></tr>
+        <tr><td><b>따져 봄</b></td><td>네이버 검색, 카드 뒷면</td><td>원물 한 가지, 함량 공개</td></tr>
+        <tr><td><b>삼</b></td><td>냉동 닭안심 옆 진열, 첫 주 체험팩 교환권</td><td>하루 1,000원대</td></tr>
+        <tr><td><b>다시 삼</b></td><td>7일 뒤 영수증 쿠폰, 앱 알림</td><td>다음 주는 소고기로</td></tr>
+        <tr><td><b>권함</b></td><td>산책 모임</td><td>친구에게 줄 체험팩</td></tr>
+      </table>
+      <div class="chips"><span class="chip">동물병원 12곳은 추천이 아니라 카드를 두는 곳</span><span class="chip">당근 모임 40대 27%·50대 23%</span><span class="chip">50대 밴드 이용자 427만 명</span><span class="chip">강사모 노견 체험단 30명</span></div>
+      <div class="sowhat">파일럿 3개월 예산은 <b>500만 원 이내</b>. 채널마다 쿠폰 코드를 달리해 어디서 왔는지 잰다.</div>
+    </div>
+  </div>
+  <p class="src">출처: 파이낸셜뉴스(당근 모임 연령), 아이뉴스24(밴드 이용자). 병원 할인 쿠폰과 건당 수수료는 수의사법상 유인 소지가 있어 하지 않는다.</p>
+  <div class="pageno">9 / 10</div>
+</div></div></section>
+
+<!-- 10 정리 -->
+<section class="frame"><div class="stage"><div class="slide">
+  <div class="tag"><b>10</b>정리</div>
+  <h2>이미 오는 3050 보호자에게, <em>매일 얹는 원물 한 가지</em>를</h2>
+  <div class="body" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1em">
+    <div class="panel"><h3>강점</h3><ul class="dot"><li>50대 단골이 이미 반려 상품을 담는다</li><li>인증 원물과 초록베베 공급사</li><li>동네 매장이라는 접점</li></ul></div>
+    <div class="panel line"><h3 style="color:var(--muted)">약점</h3><ul class="dot"><li>반려 브랜드로는 알려지지 않았다</li><li>g당 가격이 비싸다</li><li>냉동 진열 공간이 좁다</li></ul></div>
+    <div class="panel"><h3>기회</h3><ul class="dot"><li>노령견 가구 84.7%가 먹이를 바꾼다</li><li>매일 얹는 형태가 매장에는 드물다</li><li>당근·밴드에 3050이 모여 있다</li></ul></div>
+    <div class="panel line"><h3 style="color:var(--muted)">위협</h3><ul class="dot"><li>2028년 표시 기준 강화</li><li>대기업의 시니어 제품</li><li>온라인 초저가 행사</li></ul></div>
+  </div>
+  <div class="sowhat">회사에 확인할 두 가지: <b>공급사 공장의 사료 등록 가능 여부</b>, <b>동물병원 제휴 방식의 법무 검토</b>.</div>
+  <p class="src">파일럿 매장 선정, 검증 설계(파일럿 6곳과 대조 6곳), 손익은 이어지는 장에서 다룬다.</p>
+  <div class="pageno">10 / 10</div>
+</div></div></section>
+
+</main>
+<nav class="nav" aria-label="슬라이드 넘김">
+  <button type="button" id="prev">이전</button>
+  <output id="count" aria-live="polite">0 / 10</output>
+  <button type="button" id="next">다음</button>
+</nav>
+<script>
+(function(){
+  // 막대: 반려 vs 전체 (연령 확인 회원 기준, %)
+  var age=[["30대",6.0,10.1],["40대",23.6,23.1],["50대",44.9,27.3],["60세 이상",23.6,37.7]];
+  document.getElementById("ageBars").innerHTML=age.map(function(a){
+    return '<div class="row"><div class="lab">'+a[0]+'</div><div class="pair">'+
+      '<div class="bar g" style="width:'+(a[1]/50*82)+'%"><span><b>'+a[1].toFixed(1)+'%</b></span></div>'+
+      '<div class="bar" style="width:'+(a[2]/50*82)+'%"><span>'+a[2].toFixed(1)+'%</span></div></div></div>';}).join("");
+  var lift=[["닭안심·닭가슴살",2.14,1],["단호박·고구마",0.99,0],["초록베베 다짐육",0.92,0]];
+  document.getElementById("liftBars").innerHTML=lift.map(function(a){
+    return '<div class="row" style="grid-template-columns:8.6em 1fr"><div class="lab">'+a[0]+'</div>'+
+      '<div class="bar'+(a[2]?' g':'')+'" style="width:'+(a[1]/2.5*80)+'%;height:1.5em"><span>'+(a[2]?'<b>':'')+a[1].toFixed(2)+'배'+(a[2]?'</b>':'')+'</span></div></div>';}).join("");
+  var noun=[["급여",73],["주의",26],["거부",13],["알러지",13]];
+  document.getElementById("nounBars").innerHTML=noun.map(function(a){
+    return '<div class="row" style="grid-template-columns:3.6em 1fr"><div class="lab">'+a[0]+'</div>'+
+      '<div class="bar g" style="width:'+(a[1]/80*84)+'%"><span>'+a[1]+'회</span></div></div>';}).join("");
+  // 점 917개 중 3개
+  var hot={131:1,502:1,777:1},d="";
+  for(var i=0;i<917;i++){d+='<i style="aspect-ratio:1;border-radius:50%;background:'+(hot[i]?'var(--green)':'#D3DCD5')+(hot[i]?';transform:scale(1.9)':'')+'"></i>';}
+  document.getElementById("dots").innerHTML=d;
+  // 넘김
+  var deck=document.getElementById("deck"),frames=deck.querySelectorAll(".frame"),count=document.getElementById("count");
+  function cur(){return Math.round(deck.scrollLeft/deck.clientWidth);}
+  function go(n){n=Math.max(0,Math.min(frames.length-1,n));deck.scrollTo({left:n*deck.clientWidth});}
+  function upd(){count.textContent=cur()+" / "+(frames.length-1);}
+  document.getElementById("prev").addEventListener("click",function(){go(cur()-1);});
+  document.getElementById("next").addEventListener("click",function(){go(cur()+1);});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();go(cur()+1);}
+    if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(cur()-1);}
+  });
+  deck.addEventListener("scroll",upd,{passive:true});upd();
+})();
+</script>
+</body>
+</html>
