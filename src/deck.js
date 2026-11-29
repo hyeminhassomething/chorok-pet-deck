@@ -158,94 +158,92 @@ sowhat(s,SW2);
 
 }
 {
-const TT='펫푸드 시장은 커지는데, 개는 늘지 않고 나이가 든다';
-const LD=[{text:'분자(시장)는 커지고 분모(개의 수)는 그대로다. '},hl('한 마리에 쓰는 돈'),{text:'이 늘고, 그 한 마리는 나이가 든다.'}];
-const SR='KREI (펫푸드 시장 2018~2024) · KB 2025 한국 반려동물 보고서 (반려견 수 2023~2024, 견당 양육비) · 농식품부 2024 국민의식조사 · 유로모니터. 따옴표는 흐름을 요약한 문구';
-const SWx=[{text:'마리 수는 정체, 한 마리에 쓰는 돈은 증가 → 식단을 바꾸는 수요가 아니라 '},hl("'더하는' 수요")];
-const QT=[['7세 이상 전용 사료','노령견 세분화 · 풀무원·대상·굽네'],['진단·설문형 맞춤 사료','초개인화'],['2028년부터 입증 의무','휴먼그레이드'],['토퍼 플랜 주 14.70달러','해외 토퍼 · Ollie']];
-const clip=(x,y,w,q,src,rot)=>{s.addShape(p.ShapeType.rect,{x,y,w,h:0.78,fill:{color:W},line:{color:W},rotate:rot||0});
-  s.addShape(p.ShapeType.rect,{x,y,w:0.06,h:0.78,fill:{color:K},line:{color:K},rotate:rot||0});
-  T(s,'“'+q+'”',{x:x+0.2,y:y+0.08,w:w-0.3,h:0.36,fontSize:12.5,bold:true,rotate:rot||0});
-  T(s,src,{x:x+0.2,y:y+0.44,w:w-0.3,h:0.26,fontSize:9,color:G,rotate:rot||0});};
-const chip=(x,y,w,t,c,tc)=>{RR(s,x,y,w,0.34,c,0.17);T(s,t,{x,y,w,h:0.34,fontSize:11.5,bold:true,align:'center',color:tc||K});};
+const chip2=(x,y,w,t,c,tc)=>{RR(s,x,y,w,0.32,c,0.16);T(s,t,{x,y,w,h:0.32,fontSize:11,bold:true,align:'center',color:tc||K});};
+s=base(1,'2.1','펫푸드 시장은 커지는데, 개는 늘지 않고 나이가 든다',[{text:'분자(시장)는 커지고 분모(개의 수)는 그대로다. '},hl('한 마리에 쓰는 돈'),{text:'이 늘고, 그 한 마리와 '},hl('함께하는 시간'),{text:'도 길어진다.'}],null);
+{const L=3.72;
+ T(s,'분자 · 펫푸드 시장',{x:1.4,y:2.05,w:3,h:0.24,fontSize:10.5,color:G});
+ s.addShape(p.ShapeType.round2SameRect,{x:2.95,y:L-0.62,w:1.35,h:0.62,fill:{color:LGR},line:{color:LGR}}); T(s,'0.96조 원',{x:2.95,y:L-0.62,w:1.35,h:0.62,fontSize:12.5,bold:true,color:G,align:'center'}); T(s,'2018',{x:2.35,y:L-0.34,w:0.55,h:0.26,fontSize:9.5,color:G,align:'right'});
+ s.addShape(p.ShapeType.round2SameRect,{x:4.45,y:L-1.28,w:1.75,h:1.28,fill:{color:GR},line:{color:GR}}); T(s,'1.98조 원',{x:4.45,y:L-1.2,w:1.75,h:0.62,fontSize:22,bold:true,align:'center'}); T(s,'2023 · 연 15.6% 성장',{x:4.45,y:L-0.56,w:1.75,h:0.34,fontSize:9.5,bold:true,align:'center'});
+ s.addShape(p.ShapeType.rect,{x:1.4,y:L,w:4.9,h:0.06,fill:{color:K},line:{color:K}});
+ T(s,'분모 · 반려견 수',{x:1.4,y:L+0.16,w:1.5,h:0.36,fontSize:10.5,color:G});
+ s.addShape(p.ShapeType.rect,{x:2.95,y:L+0.16,w:1.35,h:0.36,fill:{color:BE},line:{color:BE}}); T(s,'556만 마리',{x:2.95,y:L+0.16,w:1.35,h:0.36,fontSize:10.5,bold:true,color:G,align:'center'});
+ s.addShape(p.ShapeType.rect,{x:4.45,y:L+0.16,w:1.75,h:0.355,fill:{color:BE},line:{color:BE}}); T(s,'546만 · ▼ 1.7%',{x:4.45,y:L+0.16,w:1.75,h:0.355,fontSize:10.5,bold:true,color:G,align:'center'});
+ T(s,'2023',{x:2.95,y:L+0.54,w:1.35,h:0.2,fontSize:8.5,color:G,align:'center'}); T(s,'2024',{x:4.45,y:L+0.54,w:1.75,h:0.2,fontSize:8.5,color:G,align:'center'});
+ T(s,'=',{x:6.3,y:L-0.42,w:0.5,h:0.7,fontSize:34,bold:true,align:'center'});
+ // 한 마리에 쓰는 돈
+ RR(s,6.85,2.3,2.45,2.25,HL,0.25);
+ T(s,'한 마리에\n쓰는 돈 ▲',{x:6.85,y:2.4,w:2.45,h:0.9,fontSize:21,bold:true,align:'center'});
+ T(s,'월 양육비',{x:6.85,y:3.32,w:2.45,h:0.22,fontSize:9.5,align:'center'});
+ T(s,'14.0만 → 19.4만 원',{x:6.85,y:3.54,w:2.45,h:0.34,fontSize:14,bold:true,align:'center'});
+ T(s,'2021 → 2025 · 식비 비중 57.6%',{x:6.85,y:3.9,w:2.45,h:0.24,fontSize:9,align:'center'});
+ T(s,'×',{x:9.3,y:L-0.42,w:0.5,h:0.7,fontSize:30,bold:true,align:'center'});
+ // 함께하는 시간
+ RR(s,9.85,2.3,2.95,2.25,GR,0.25);
+ T(s,'함께하는\n시간 ▲',{x:9.85,y:2.36,w:2.95,h:0.8,fontSize:20,bold:true,align:'center'});
+ T(s,'평균 기대수명 약 13세 (1~2년 늘어남)',{x:9.85,y:3.16,w:2.95,h:0.26,fontSize:10.5,bold:true,align:'center'});
+ T(s,'노령견으로 7~8년 이상 · 9세 이상 26.8%',{x:9.85,y:3.41,w:2.95,h:0.22,fontSize:8.8,align:'center'});
+ s.addShape(p.ShapeType.line,{x:10.2,y:3.7,w:2.25,h:0,line:{color:K,width:0.75}});
+ T(s,'나이 들면 먹는 것을 바꾼다',{x:9.85,y:3.74,w:2.95,h:0.24,fontSize:9.5,bold:true,align:'center'});
+ T(s,[{text:'84.7%',options:{bold:true,fontSize:13}},{text:'  노령견 가구가 식단으로 대응'}],{x:9.85,y:3.97,w:2.95,h:0.26,fontSize:8.8,align:'center'});
+ T(s,'그중 1위는 사료 교체 50.4%',{x:9.85,y:4.22,w:2.95,h:0.2,fontSize:8.3,align:'center'});
+ SRCR(1.4,4.6,11.4,'시장: 유로모니터, 데일리벳 2019-04 · 2024-06 (상원). 반려견 수 · 월 양육비 · 식비 비중: KB경영연구소 한국 반려동물 보고서 2023 · 2025. 기대수명: 국립축산과학원 인터뷰, 머니투데이 2024-06-23. 9세 이상: 농식품부 2024. 식단 대응: 데일리벳 (백지 PPT)');
+ // lock-in 비교
+ T(s,'그래서 한 번 잡은 고객이 오래 남는다 (lock-in)',{x:1.3,y:4.92,w:6,h:0.24,fontSize:10.5,color:G});
+ RR(s,1.3,5.2,5.65,0.9,W,0.18); chip2(1.44,5.3,1.25,'초록베베',BE);
+ T(s,'이유식 시기가 지나면 고객이 졸업한다',{x:2.8,y:5.28,w:4.0,h:0.34,fontSize:11.5,bold:true}); T(s,'매번 새로운 젊은 육아 고객을 찾아와야 한다',{x:1.46,y:5.68,w:5.3,h:0.3,fontSize:10,color:G});
+ for(let i=0;i<5;i++){RR(s,5.05+i*0.36,5.72,0.3,0.2,i===0?K:BG,0.05);}
+ s.addShape(p.ShapeType.rightArrow,{x:7.0,y:5.5,w:0.3,h:0.3,fill:{color:GR},line:{color:GR}});
+ RR(s,7.35,5.2,5.45,0.9,LGR,0.18); chip2(7.49,5.3,1.25,'초록반려',HL);
+ T(s,'같은 보호자가 여러 해 동안 다시 산다',{x:8.85,y:5.28,w:3.9,h:0.34,fontSize:11.5,bold:true}); T(s,'노령견으로 사는 7~8년이 구매 기간',{x:7.51,y:5.68,w:3.4,h:0.3,fontSize:10});
+ for(let i=0;i<5;i++){RR(s,10.9+i*0.36,5.72,0.3,0.2,'2E7D3A',0.05);}}
+sowhat(s,[{text:'마리 수는 정체 · 한 마리에 쓰는 돈은 증가 · 펫푸드의 '},hl('lock-in effect')]);
 
-
-const result=(x,y,w,hh)=>{RR(s,x,y,w,hh,HL,0.3);
- T(s,'한 마리에\n쓰는 돈 ▲',{x,y:y+0.2,w,h:1.25,fontSize:30,bold:true,align:'center'});
- T(s,'반려견 1마리 월 13.5만 원',{x,y:y+1.5,w,h:0.3,fontSize:12,align:'center'});
- s.addShape(p.ShapeType.line,{x:x+0.5,y:y+1.98,w:w-1.0,h:0,line:{color:K,width:0.75}});
- T(s,'그 한 마리는',{x,y:y+2.08,w,h:0.28,fontSize:11,align:'center'});
- T(s,'9세 이상 26.8%',{x,y:y+2.36,w,h:0.5,fontSize:21,bold:true,align:'center'});};
-const quotes=()=>QT.forEach((a,i)=>{const x=1.3+i*2.92; T(s,'“'+a[0]+'”',{x,y:5.62,w:2.8,h:0.3,fontSize:12,bold:true}); T(s,'— '+a[1],{x,y:5.9,w:2.8,h:0.24,fontSize:9,color:G});
-  if(i) s.addShape(p.ShapeType.line,{x:x-0.14,y:5.66,w:0,h:0.45,line:{color:LN,width:0.75}});});
-const eq=(x,y)=>T(s,'=',{x,y,w:0.8,h:0.75,fontSize:44,bold:true,align:'center'});
-
-
-s=base(1,'2.1',TT,LD,SR);
-{const L=3.95; // 분수선
- T(s,'분자 · 펫푸드 시장',{x:1.5,y:2.05,w:3,h:0.26,fontSize:11,color:G});
- s.addShape(p.ShapeType.round2SameRect,{x:3.6,y:L-0.93,w:1.7,h:0.93,fill:{color:LGR},line:{color:LGR}}); T(s,'1.33조 원',{x:3.6,y:L-0.93,w:1.7,h:0.93,fontSize:15,bold:true,color:G,align:'center'}); T(s,'2018',{x:2.9,y:L-0.4,w:0.65,h:0.3,fontSize:10.5,color:G,align:'right'});
- s.addShape(p.ShapeType.round2SameRect,{x:5.5,y:L-1.65,w:2.2,h:1.65,fill:{color:GR},line:{color:GR}}); T(s,'2.36조 원',{x:5.5,y:L-1.5,w:2.2,h:0.8,fontSize:27,bold:true,align:'center'}); T(s,'2024 · ▲ 1.8배',{x:5.5,y:L-0.7,w:2.2,h:0.4,fontSize:12,bold:true,align:'center'});
- s.addShape(p.ShapeType.rect,{x:1.5,y:L,w:6.3,h:0.07,fill:{color:K},line:{color:K}});
- T(s,'분모 · 반려견 수',{x:1.5,y:L+0.2,w:1.9,h:0.42,fontSize:11,color:G});
- s.addShape(p.ShapeType.rect,{x:3.6,y:L+0.2,w:1.7,h:0.42,fill:{color:BE},line:{color:BE}}); T(s,'556만 마리',{x:3.6,y:L+0.2,w:1.7,h:0.42,fontSize:12,bold:true,color:G,align:'center'});
- s.addShape(p.ShapeType.rect,{x:5.5,y:L+0.2,w:2.2,h:0.41,fill:{color:BE},line:{color:BE}}); T(s,'546만 마리 · ▼ 1.7%',{x:5.5,y:L+0.2,w:2.2,h:0.41,fontSize:12,bold:true,color:G,align:'center'});
- T(s,'2023',{x:3.6,y:L+0.66,w:1.7,h:0.26,fontSize:10,color:G,align:'center'}); T(s,'2024',{x:5.5,y:L+0.66,w:2.2,h:0.26,fontSize:10,color:G,align:'center'});
- eq(7.9,3.55); result(8.85,2.2,3.95,3.1); quotes();}
-sowhat(s,SWx);
-
-}
-{
-const FA='A39F94';
-// ===== 2.3 타깃·페르소나 (가족 사진, 색 매칭)
-s=base(1,'2.3','노령견을 키우는 한 가족 안에 세 보호자가 있다',[{text:'1순위는 이미 매장에 오는 '},hl('50대 단골 보호자'),{text:'다. 3040은 같은 상품으로 따라오고, 2030은 온라인·펫페어에서만 검증한다.'}],'직영 · 온라인 영수증 2025.1~8 · KB 반려동물 보고서 · 데일리벳(노령견 가구 84.7% 식단 대응, 정보 경로 1위 동물병원 39.7%). 사진은 설명용');
-{const pw=4.77,ph=pw*604/866,px=1.4,py=6.1-ph,k=pw/866;
+// ===== 8쪽 타깃
+s=base(1,'2.2','노령견을 키우는 한 가족 안에 세 보호자가 있다',[{text:'이미 매장에서 만나는 '},hl('4050'),{text:'은 오프라인으로, '},hl('2030'),{text:'은 온라인과 펫페어로 공략한다.'}],null);
+{const pw=4.0,ph=pw*604/866,px=6.95-pw/2,py=5.5-ph,k=pw/866;
  s.addImage({path:'art/family_tint.png',x:px,y:py,w:pw,h:ph});
- const arrow=(cx,top)=>{s.addShape(p.ShapeType.line,{x:cx,y:2.62,w:0,h:Math.max(top-2.62,0.12),line:{color:K,width:0.75,dashType:'dash'}}); s.addShape(p.ShapeType.triangle,{x:cx-0.07,y:2.53,w:0.14,h:0.12,fill:{color:K},line:{color:K}});};
- const chipL=(x,w,t,c)=>{RR(s,x,2.15,w,0.36,c,0.18); T(s,t,{x,y:2.15,w,h:0.36,fontSize:11,bold:true,align:'center'});};
- chipL(1.85,1.85,'C · 2030 1인 반려인',BE); arrow(px+170*k,py+15*k); arrow(px+372*k,py+30*k);
- chipL(3.8,1.4,'B · 가족형 보호자',GR); arrow(px+563*k,py+2*k);
- chipL(5.3,1.75,'A · 매장 단골 50대',HL); arrow(px+768*k,py+188*k);
- const tx=7.3,tw=5.5;
- [['A','매장 단골 50대 보호자','1순위 · 매장 파일럿','내 아이에게 초록베베(유기농)를 먹이던 그 마음으로','반려 구매 1위 연령, 큰 장바구니','안전한 원료, 부드러운 한 가지, 믿을 만한 안내',HL],
-  ['B','3040 가족형 보호자','2순위 · 이탈 방어','노견을 위한 맞춤형 선택','40대·30대 판매도 양호','아이·반려견 겸용 안전 식재료',GR],
-  ['C','2030 1인 반려인','3순위 · 펫페어·온라인','SNS나 펫페어에서만 보던 제품을 내 반려견에게','매장 약함, 온라인 2.8건','소포장, 트렌드',BE]].forEach((a,i)=>{const yy=2.15+i*1.34;
-  RR(s,tx,yy,tw,1.26,a[6],0.2); C(s,tx+0.16,yy+0.12,0.42,W); T(s,a[0],{x:tx+0.16,y:yy+0.12,w:0.42,h:0.42,fontSize:14,bold:true,align:'center',fontFace:FT});
-  T(s,a[1],{x:tx+0.7,y:yy+0.12,w:2.6,h:0.42,fontSize:14.5,bold:true}); T(s,a[2],{x:tx+3.2,y:yy+0.12,w:2.15,h:0.42,fontSize:10.5,align:'right'});
-  RR(s,tx+0.16,yy+0.58,tw-0.32,0.32,W,0.16); T(s,'“'+a[3]+'”',{x:tx+0.3,y:yy+0.58,w:tw-0.6,h:0.32,fontSize:11.5,bold:true});
-  T(s,'근거',{x:tx+0.2,y:yy+0.93,w:0.5,h:0.3,fontSize:9.5,bold:true}); T(s,a[4],{x:tx+0.7,y:yy+0.93,w:1.75,h:0.3,fontSize:9.5});
-  T(s,'필요',{x:tx+2.45,y:yy+0.93,w:0.45,h:0.3,fontSize:9.5,bold:true}); T(s,a[5],{x:tx+2.9,y:yy+0.93,w:2.55,h:0.3,fontSize:9.5});});}
-sowhat(s,[{text:'노령견과 사는 보호자. 핵심은 '},hl('매장 단골 50대'),{text:', 확장은 3040, 2030은 '},hl('펫페어 · 온라인'),{text:'에서 검증'}]);
+ // 영역 꼬리표
+ RR(s,1.3,2.08,3.35,0.34,K,0.17); T(s,'온라인 · 펫페어 공략 대상',{x:1.3,y:2.08,w:3.35,h:0.34,fontSize:11,bold:true,align:'center',color:W});
+ RR(s,9.25,2.08,3.55,0.34,K,0.17); T(s,'오프라인(매장) 공략 대상',{x:9.25,y:2.08,w:3.55,h:0.34,fontSize:11,bold:true,align:'center',color:W});
+ const card=(x,y,w,h,c,tag,name,quote,rows,src)=>{RR(s,x,y,w,h,c,0.2); C(s,x+0.14,y+0.12,0.4,W); T(s,tag,{x:x+0.14,y:y+0.12,w:0.4,h:0.4,fontSize:13,bold:true,align:'center',fontFace:FT});
+  T(s,name,{x:x+0.64,y:y+0.1,w:w-0.75,h:0.44,fontSize:13.5,bold:true});
+  RR(s,x+0.14,y+0.6,w-0.28,0.3,W,0.15); T(s,'“'+quote+'”',{x:x+0.24,y:y+0.6,w:w-0.48,h:0.3,fontSize:9.3,bold:true});
+  rows.forEach((r,i)=>{T(s,r[0],{x:x+0.16,y:y+0.96+i*0.28,w:0.95,h:0.26,fontSize:12,bold:true}); T(s,r[1],{x:x+1.1,y:y+0.96+i*0.28,w:w-1.22,h:0.26,fontSize:8.8});});
+  T(s,'출처: '+src,{x:x+0.16,y:y+h-0.22,w:w-0.3,h:0.18,fontSize:7,color:'D62828'});};
+ card(1.3,2.52,3.35,2.72,BE,'C','2030 1인 반려인','SNS나 펫페어에서만 보던 제품을 내 반려견에게',[['6.1%','매장 반려 영수증 중 30대'],['55.1%','펫페어 참관객 중 20·30대'],['34.0%','행사를 알게 된 경로 1위 SNS'],['30.9%','2위 포털 검색'],['77.7%','참관객의 반려동물이 강아지']],'내부 영수증 직영 71곳 (상원) · 2026 케이펫페어 서울 결과보고서');
+ card(9.25,2.52,3.55,1.74,HL,'A','매장 단골 50대 보호자','내 아이에게 초록베베(유기농)를 먹이던 그 마음으로',[['1.65배','50대 영수증의 반려 포함 (1만 건당 33.9건)'],['45.3%','연령 확인 반려 영수증 중 50대']],'내부 영수증 2024-12 이후, 직영 71곳 (상원)');
+ card(9.25,4.36,3.55,1.74,GR,'B','3040 가족형 보호자','노견을 위한 맞춤형 선택',[['23.5%','반려 영수증 중 40대 (1만 건당 20.4건)'],['52.2%','신규 회원 중 30대. 회원 매출은 8.7%']],'내부 영수증 (상원) · 회원 코호트 (팀 집계)');
+ // 연결선
+ const ln=(x1,y1,x2)=>{s.addShape(p.ShapeType.line,{x:Math.min(x1,x2),y:y1,w:Math.abs(x2-x1),h:0,line:{color:K,width:0.75,dashType:'dash'}}); C(s,x1-0.05,y1-0.05,0.1,K);};
+ ln(px+170*k,py+60*k,4.75); ln(px+768*k,py+215*k,9.15); ln(px+563*k,py+470*k,9.15);
+ T(s,'40대 이상이 연령 확인 반려 영수증의 92.1%',{x:px-0.4,y:5.58,w:pw+0.8,h:0.26,fontSize:10,bold:true,align:'center'});
+ T(s,'출처: 내부 영수증 2,711건, 직영 71곳 (상원). 사진은 설명용',{x:px-0.4,y:5.84,w:pw+0.8,h:0.2,fontSize:7,color:'D62828',align:'center'});}
+sowhat(s,[{text:'핵심은 '},hl('매장 단골 50대'),{text:', 3040은 같은 매장에서, 2030은 '},hl('SNS · 펫페어'),{text:'에서 만난다'}]);
 
-// ===== 2.4 SWOT 사분면 (기업명 · 키워드 · 출처)
-s=base(1,'2.4','SWOT: 기회는 하루 1,000원대의 빈 칸과 매장 밖 2030',[{text:'단골과 원물이라는 강점으로, '},hl('빈 가격대'),{text:'와 '},hl('2030 보호자'),{text:'라는 기회를 잡는다.'}],'각 칸 아래에 표기. 경쟁 가격은 각 브랜드 공식몰 · 오픈마켓 2026-11 조회');
-{const W2=5.68,x1=1.3,x2=7.12,y1=2.15,h1=1.95,y2=4.2,h2=1.9;
+// ===== 9쪽 SWOT
+s=base(1,'2.3','SWOT: 단골이라는 강점으로, 자라는 원물 토핑 시장에 들어간다',[{text:' '}],null);
+{const W2=5.68,x1=1.3,x2=7.12,y1=1.8,h1=2.1,y2=4.0,h2=2.1,FA='A39F94';
  const quad=(x,y,hh,tag,c,lines,off,kw,src)=>{off=off||0; RR(s,x,y,W2,hh,W,0.22); RR(s,x+0.18+off,y+0.15,1.15,0.34,c,0.17); T(s,tag,{x:x+0.18+off,y:y+0.15,w:1.15,h:0.34,fontSize:11.5,bold:true,align:'center'});
   T(s,kw,{x:x+1.45+off,y:y+0.15,w:W2-1.6-off,h:0.34,fontSize:9.5,color:FA});
-  lines.forEach((l,i)=>T(s,'· '+l,{x:x+0.22+off,y:y+0.58+i*0.265,w:W2-0.4-off,h:0.26,fontSize:10.5}));
-  T(s,'출처: '+src,{x:x+0.22+off,y:y+hh-0.3,w:W2-0.4-off,h:0.22,fontSize:8.5,color:FA});};
- quad(x1,y1,h1,'S 강점',GR,['50대 단골이 이미 매장에서 반려 상품을 담는다','유기농·무항생제 원물, 초록베베 공급사','전국 직영·가맹 매장 = 동네 접점','닭가슴살·닭안심 동반 구매 2.14배'],0,'#단골  #원물  #동네 접점','직영 영수증 2025.1~8 · 초록마을 온라인몰');
- quad(x2,y1,h1,'W 약점',BE,['과거 점포당 월 약 11만 원, 발주 중단 이력','반려 브랜드 인지도 없음 (전문 브랜드: 하림펫푸드 · 듀먼)','냉동 진열 공간 제한 (가정)','100g당 약 6,600~8,500원 > 듀먼 화식 1,300~4,000원'],0.85,'#공급 이력  #인지도  #g당 가격','매장 입출고 자료 · 경쟁 가격표');
+  lines.forEach((l,i)=>T(s,(l.startsWith('  ')?'':'· ')+l,{x:x+0.22+off,y:y+0.58+i*0.265,w:W2-0.4-off,h:0.26,fontSize:10.3}));
+  T(s,'출처: '+src,{x:x+0.22+off,y:y+hh-0.3,w:W2-0.4-off,h:0.22,fontSize:7.5,color:'D62828'});};
+ quad(x1,y1,h1,'S 강점',GR,['단골이 장을 보며 함께 담는 상품이다','할인 없이도 정가 가까이 팔렸다','단일 원료 간식은 산 사람이 다시 샀다','들여놓은 만큼 팔려 폐기가 없었다'],0,'#단골  #정가  #재구매  #재고','1절 내부 분석 (상원)');
+ quad(x2,y1,h1,'W 약점',BE,['반려 브랜드로서의 인지도가 없다','과거 점포들의 발주 중단 이력이 있다'],0.85,'#인지도  #발주 중단','매장 입출고 자료 · 내부 판매 원장');
  RR(s,x1,y2,W2,h2,LGR,0.22); RR(s,x1+0.18,y2+0.15,1.15,0.34,GR,0.17); T(s,'O 기회',{x:x1+0.18,y:y2+0.15,w:1.15,h:0.34,fontSize:11.5,bold:true,align:'center'});
- T(s,'#노령견  #빈 가격대  #2030',{x:x1+1.45,y:y2+0.15,w:3.2,h:0.34,fontSize:9.5,color:'7E9A7C'});
+ T(s,'#토핑 성장  #빈 가격대  #노령견',{x:x1+1.45,y:y2+0.15,w:3.2,h:0.34,fontSize:9.5,color:'7E9A7C'});
  const b=y2+h2-0.56;
  T(s,'① 하루 비용의 빈 칸',{x:x1+0.2,y:y2+0.52,w:2.2,h:0.22,fontSize:10,bold:true});
- [['216원',216,W,'저가 사료'],['1,200~1,490원',1490,GR,'사료+토핑',1],['1,720원',1720,W,'처방식'],['2,600원',2600,W,'화식 전량']].forEach((a,i)=>{const x=x1+0.25+i*0.56,hh=a[1]*0.00019;
+ [['216원',216,W,'저가 사료'],['약 1,200원',1202,GR,'사료+토핑',1],['1,720원',1720,W,'처방식'],['2,600원',2600,W,'화식 전량']].forEach((a,i)=>{const x=x1+0.25+i*0.56,hh=a[1]*0.00019;
   s.addShape(p.ShapeType.round2SameRect,{x,y:b-hh,w:0.44,h:hh,fill:{color:a[2]},line:{color:a[2]}});
   T(s,a[3],{x:x-0.1,y:b+0.01,w:0.64,h:0.18,fontSize:7,align:'center'});
-  T(s,a[4]?[hl(a[0])]:a[0],{x:x-(a[4]?0.48:0.3),y:b-hh-0.2,w:1.04,h:0.19,fontSize:a[4]?8.5:7.5,bold:!!a[4],color:a[4]?K:G,align:'center'});});
- T(s,'② 2030은 매장 밖에',{x:x1+2.45,y:y2+0.52,w:1.6,h:0.22,fontSize:10,bold:true});
- [['5%',5,W,'매장'],['18%',18,W,'온라인'],['55.1%',55.1,GR,'펫페어',1]].forEach((a,i)=>{const x=x1+2.5+i*0.5,hh=a[1]*0.0072;
-  s.addShape(p.ShapeType.round2SameRect,{x,y:b-hh,w:0.42,h:hh,fill:{color:a[2]},line:{color:a[2]}});
-  T(s,a[3],{x:x-0.1,y:b+0.01,w:0.62,h:0.18,fontSize:7.5,align:'center'});
-  T(s,a[4]?[hl(a[0])]:a[0],{x:x-0.2,y:b-hh-0.2,w:0.82,h:0.19,fontSize:a[4]?9.5:7.5,bold:!!a[4],color:a[4]?K:G,align:'center'});});
- T(s,'③ 나이 들면 먹는 것을\n바꾼다',{x:x1+3.95,y:y2+0.56,w:1.5,h:0.4,fontSize:10,bold:true,valign:'top'});
- T(s,'84.7%',{x:x1+3.95,y:y2+0.98,w:1.3,h:0.32,fontSize:16,bold:true});
- T(s,'노령견 가구 중 식단을 바꿔 대응한\n비율 (1위 사료 교체 50.4%)',{x:x1+3.95,y:y2+1.3,w:1.7,h:0.3,fontSize:7.5,valign:'top'});
- T(s,'출처: KB 2025 · 공식몰 조회(5kg 노령 소형견 가정) · 2026 케이펫페어 서울 결과보고서',{x:x1+0.22,y:y2+h2-0.3,w:5.2,h:0.22,fontSize:8.5,color:'7E9A7C'});
- quad(x2,y2,h2,'T 위협',BE,['2028.9 표시 기준 강화 (휴먼그레이드 입증 의무)','대기업 시니어 라인: 풀무원 아미오 · 대상 닥터뉴토 · 굽네','원물 간식 경쟁: 쉐프독 · 독특 60g 5,000원대, 온라인 초저가 행사','수의사법 유인 금지, 효능 표현 규제'],0.85,'#표시 규제  #대기업  #초저가','사료관리법 고시 · 수의사법 · 경쟁 가격표');
- C(s,6.4-0.03,3.39,1.56,BG); C(s,6.47,3.49,1.36,HL);
- T(s,'원물\n토핑',{x:6.47,y:3.49,w:1.36,h:1.36,fontSize:19,bold:true,align:'center'});}
+  T(s,a[4]?[hl(a[0])]:a[0],{x:x-0.3,y:b-hh-0.2,w:1.04,h:0.19,fontSize:a[4]?8.5:7.5,bold:!!a[4],color:a[4]?K:G,align:'center'});});
+ T(s,'② 원물 토핑 시장이 자라고 있다',{x:x1+2.6,y:y2+0.52,w:3,h:0.22,fontSize:10,bold:true});
+ [['198억 → 521억 원','하림펫푸드 매출 (2020 → 2024)'],['19.1% → 26.0%','반려견 가구 간식비 비중 (2023 → 2025)'],['0곳','강아지 행사의 토핑 대표 부스'],['주 14.70달러','해외 Ollie의 토퍼 플랜']].forEach((r,i)=>{const yy=y2+0.76+i*0.22;
+  T(s,r[0],{x:x1+2.6,y:yy,w:1.15,h:0.21,fontSize:8.6,bold:true}); T(s,r[1],{x:x1+3.72,y:yy,w:1.95,h:0.21,fontSize:7});});
+ T(s,'출처: 공식몰 조회(5kg 노령 소형견 가정) · 스마트투데이, 뉴스스페이스 2025-06 · KB 2025 · 박람회 부스 분석 (승우 v3)',{x:x1+0.22,y:y2+h2-0.3,w:5.3,h:0.22,fontSize:7.5,color:'D62828'});
+ quad(x2,y2,h2,'T 위협',BE,['시니어 사료: 풀무원 아미오 · 대상 닥터뉴토 · 굽네','화식: 듀먼 · 치즈썬 / 사료·간식 전반: 하림펫푸드',"2028.9 반려동물 사료 표시 기준 시행: 토핑은 '반려동물기타사료'로 표시,","  원료명을 내세우면 함량 공개, '유기'는 인증, '사람이 먹을 수 있는'은 요건 충족"],0.85,'#다른 자리의 경쟁사  #표시 기준','경쟁 제품 조사 2026-11-29 (상원) · 농식품부 「사료 등의 기준 및 규격」 개정 (2025-09-03 공포)');
+ C(s,6.4-0.03,3.17,1.56,BG); C(s,6.47,3.27,1.36,HL);
+ T(s,'원물\n토핑',{x:6.47,y:3.27,w:1.36,h:1.36,fontSize:19,bold:true,align:'center'});}
 sowhat(s,[{text:'초록마을에서 장을 보는 보호자에게, 초록반려는 '},hl('늘 먹던 사료 위에 얹는 원물 한 가지')]);
 }
 // 11 (5.1)
