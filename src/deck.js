@@ -41,7 +41,7 @@ s.addShape(p.ShapeType.line,{x:0.9,y:5.95,w:3.6,h:0,line:{color:K,width:0.75}});
 T(s,'2026년 12월 4일\n[팀원 이름]',{x:0.9,y:6.05,w:5,h:0.7,fontSize:13,valign:'top'});
 // 2 contents
 s=p.addSlide(); PG++; s.background={color:BG};
-T(s,'오늘의 발표 순서',{x:0,y:0.7,w:13.333,h:0.8,fontSize:32,align:'center'});
+T(s,'목차',{x:0,y:0.7,w:13.333,h:0.8,fontSize:32,align:'center'});
 s.addShape(p.ShapeType.line,{x:1.2,y:4.3,w:10.9,h:0,line:{color:K,width:0.75}});
 [['01','초록마을 내부 분석','예전 반려 상품 · 영수증\n왜 끊겼나'],['02','외부 시장 분석','시장 · 타깃 · SWOT'],['03','상품 라인업','원물 토핑 정의 · 초록베베\n상품군 예시 · 가격'],['04','마케팅','펫페어 · 온라인(인스타그램)\n오프라인(매장)'],['05','기대효과','예상 매출과 이익\n매출 밖의 효과']].forEach((a,i)=>{const x=1.45+i*2.18;
   C(s,x+0.25,1.9,1.7,i%2?LGR:GR); T(s,a[0],{x:x+0.25,y:1.9,w:1.7,h:1.7,fontSize:34,bold:true,align:'center'});
@@ -183,9 +183,9 @@ s=base(1,'2.1','펫푸드 시장은 커지는데, 개는 늘지 않고 나이가
  T(s,'평균 기대수명 약 13세 (1~2년 늘어남)',{x:9.85,y:3.16,w:2.95,h:0.26,fontSize:10.5,bold:true,align:'center'});
  T(s,'노령견으로 7~8년 이상 · 9세 이상 26.8%',{x:9.85,y:3.41,w:2.95,h:0.22,fontSize:8.8,align:'center'});
  s.addShape(p.ShapeType.line,{x:10.2,y:3.7,w:2.25,h:0,line:{color:K,width:0.75}});
- T(s,'나이 들면 먹는 것을 바꾼다',{x:9.85,y:3.74,w:2.95,h:0.24,fontSize:9.5,bold:true,align:'center'});
- T(s,[{text:'84.7%',options:{bold:true,fontSize:13}},{text:'  노령견 가구가 식단으로 대응'}],{x:9.85,y:3.97,w:2.95,h:0.26,fontSize:8.8,align:'center'});
- T(s,'그중 1위는 사료 교체 50.4%',{x:9.85,y:4.22,w:2.95,h:0.2,fontSize:8.3,align:'center'});
+ T(s,'나이 들면 먹는 것을 바꾼다',{x:9.85,y:3.74,w:2.95,h:0.24,fontSize:9.5,bold:true,align:'center',color:W});
+ T(s,[{text:'84.7%',options:{bold:true,fontSize:13}},{text:'  노령견 가구가 식단으로 대응'}],{x:9.85,y:3.97,w:2.95,h:0.26,fontSize:8.8,align:'center',color:W});
+ T(s,'그중 1위는 사료 교체 50.4%',{x:9.85,y:4.22,w:2.95,h:0.2,fontSize:8.3,align:'center',color:W});
  SRCR(1.4,4.6,11.4,'시장: 유로모니터, 데일리벳 2019-04 · 2024-06 (상원). 반려견 수 · 월 양육비 · 식비 비중: KB경영연구소 한국 반려동물 보고서 2023 · 2025. 기대수명: 국립축산과학원 인터뷰, 머니투데이 2024-06-23. 9세 이상: 농식품부 2024. 식단 대응: 데일리벳 (백지 PPT)');
  // lock-in 비교
  T(s,'그래서 한 번 잡은 고객이 오래 남는다 (lock-in)',{x:1.3,y:4.92,w:6,h:0.24,fontSize:10.5,color:G});
