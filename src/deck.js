@@ -268,29 +268,38 @@ s=base(1,'2.4','SWOT: 기회는 하루 1,000원대의 빈 칸과 매장 밖 2030
 sowhat(s,[{text:'초록마을에서 장을 보는 보호자에게, 초록반려는 '},hl('늘 먹던 사료 위에 얹는 원물 한 가지')]);
 }
 // 11 (5.1)
-s=base(2,'3.1','원물 토핑: 사료를 바꾸지 않고, 한 가지를 더한다',[{text:'한 가지 원물만을 살려 하루치씩 소분해, 먹던 사료 위에 매일 얹어 주는 보조 먹거리. '},{text:'우리 팀이 정의한 상품 유형이다.',options:{color:G}}],'직영 영수증 2025.1~8 · 초록마을 온라인몰 초록베베 (2026-11-29 확인) · 네이버·다음·유튜브 자동완성 917개 (2026-11 자체 수집) · 사료관리법 · 수의사법. 그림은 개념도');
-{const bx=7.05,by=3.72,bd=3.0;
- s.addImage({path:'art/bowl.svg',x:bx-bd/2,y:by-bd/2,w:bd,h:bd});
- const call=(side,y,px,py,num,title,desc,ev)=>{const L=side<0, tx=L?1.3:9.55, tw=3.45, ex=L?tx+tw+0.12:tx-0.12;
-  // 선: 글상자 끝 → 그릇 위 점
-  s.addShape(p.ShapeType.line,{x:Math.min(ex,px),y:y+0.2,w:Math.abs(px-ex),h:0,line:{color:K,width:0.75}});
+s=base(2,'3.1','원물 토핑: 사료를 바꾸지 않고, 한 가지를 더한다',[{text:'한 가지 원물만을 살려 하루치씩 소분해, 먹던 사료 위에 매일 얹어 주는 보조 먹거리. '},{text:'우리 팀이 정의한 상품 유형이다.',options:{color:G}}],'직영 · 온라인 영수증 2025.1~8 · 각 브랜드 공식몰 2026-11 조회 · 사료관리법 · 수의사법 · 초록마을 온라인몰 초록베베 · 자동완성 917개. 가운데는 AI로 만든 개념 이미지');
+{// 왼쪽: 고른 과정 (작게)
+ const lx=1.3,lw=3.75;
+ T(s,'어떻게 골랐나',{x:lx,y:2.55,w:lw,h:0.26,fontSize:11,color:G});
+ let y=2.9;
+ [['기준 1 · 단골이 매일 살 수 있는 값인가',[['사료','✗','저가 대용량과 처방식 사이에서 이길 수 없음'],['맞춤 화식 전량','△','하루 2,600원대. 2단계로 둔다']]],
+  ['기준 2 · 규제와 효능 경쟁을 피하는가',[['영양제형 토핑','✗','효능 경쟁, 표시 규제']]],
+  ['기준 3 · 사료는 그대로, 매장 원물과 이어지는가',[['원물 토핑','○','하루 1,000원대, 매장 원물과 연결',1],['단일 원료 간식','○ / △','과거 판매 금액의 72.8%. 주력 여부 결정 필요']]]].forEach(g=>{
+  T(s,g[0],{x:lx,y,w:lw,h:0.24,fontSize:9,bold:true,color:G}); y+=0.26;
+  g[1].forEach(r=>{const on=r[3]; if(on) RR(s,lx-0.08,y-0.01,lw+0.1,0.3,HL,0.1);
+   T(s,r[0],{x:lx,y,w:1.15,h:0.28,fontSize:on?10.5:9.5,bold:on,color:on?K:G});
+   T(s,r[1],{x:lx+1.15,y,w:0.5,h:0.28,fontSize:on?12:9.5,bold:true,align:'center',color:on?K:G});
+   T(s,r[2],{x:lx+1.68,y,w:lw-1.68,h:0.28,fontSize:8.3,color:on?K:G}); y+=0.3;});
+  s.addShape(p.ShapeType.line,{x:lx,y:y+0.05,w:lw,h:0,line:{color:LN,width:0.75}}); y+=0.14;});
+ s.addShape(p.ShapeType.rightArrow,{x:5.2,y:3.9,w:0.34,h:0.34,fill:{color:GR},line:{color:GR}});
+ // 가운데 이미지 (크게, 정중앙)
+ const ih=4.0,iw=ih*683/1035,ix=7.05-iw/2,iy=2.12,PX=f=>ix+iw*f,PY=f=>iy+ih*f;
+ s.addImage({path:'art/bowl_photo.png',x:ix,y:iy,w:iw,h:ih});
+ // 오른쪽: 세 조건
+ const tx=9.15;
+ T(s,'원물 토핑의 세 조건',{x:tx,y:2.12,w:3.6,h:0.26,fontSize:11,color:G});
+ const cond=(y,px,py,n,title,d1,d2,ev)=>{
+  s.addShape(p.ShapeType.line,{x:px,y:y+0.2,w:tx-0.12-px,h:0,line:{color:K,width:0.75}});
   if(Math.abs(py-(y+0.2))>0.02) s.addShape(p.ShapeType.line,{x:px,y:Math.min(py,y+0.2),w:0,h:Math.abs(py-(y+0.2)),line:{color:K,width:0.75}});
   C(s,px-0.06,py-0.06,0.12,K);
-  if(num){C(s,L?tx+tw-0.42:tx,y,0.42,HL); T(s,String(num),{x:L?tx+tw-0.42:tx,y,w:0.42,h:0.42,fontSize:13,bold:true,align:'center',fontFace:FT});}
-  const ox=num?0.52:0;
-  T(s,title,{x:L?tx:tx+ox,y:y-0.02,w:tw-ox,h:0.42,fontSize:num?16:13.5,bold:true,align:L?'right':'left'});
-  T(s,desc,{x:tx,y:y+0.44,w:tw,h:0.26,fontSize:10.5,align:L?'right':'left'});
-  if(ev) T(s,ev,{x:tx,y:y+0.7,w:tw,h:0.24,fontSize:9,color:G,align:L?'right':'left'});};
- call(-1,2.25,6.55,3.25,1,'한 가지 원물 100%','섞지 않고 양념하지 않은 원재료 하나','근거: 반려 장바구니의 신호는 닭가슴살·닭안심 2.14배');
- call(-1,3.4,6.2,3.6,2,'하루치 소분, 15g 큐브','정육면체 한 알이 하루치. 15g × 7알이 한 주','근거: 블로그 제목 명사 1위 \'급여\' 73회');
- call(-1,4.55,6.0,4.75,0,'먹던 사료는 그대로','사료를 바꾸지 않고 위에 얹는다',null);
- call(1,2.25,7.75,3.3,3,"'먹어도 되나요' 카드",'줘도 되는지, 얼마나 주는지 원물별 한 장','근거: 검색어 917개 중 인증어는 3개');
- call(1,3.4,7.95,3.65,0,'사람이 먹는 원물 그대로','무항생제. 초록베베와 같은 원료',null);
- call(1,4.55,7.4,4.75,0,'급속 냉동','꺼내서 얹기만 한다. 냉동 유통기한 365일',null);
- // 카테고리 판단 띠
- T(s,'어디로 들어갈까',{x:1.3,y:5.58,w:1.4,h:0.5,fontSize:10.5,color:G});
- [['사료','✗',1.3],['맞춤 화식 전량','△',2.0],['원물 토핑','○',2.2,1],['단일 원료 간식','○ / △',2.3],['영양제형 토핑','✗',1.9]].reduce((x,a)=>{RR(s,x,5.62,a[2],0.44,a[3]?HL:W,0.22);
-  T(s,[{text:a[0]+'  ',options:{bold:!!a[3],color:a[3]?K:G}},{text:a[1],options:{bold:true,color:a[3]?K:G}}],{x,y:5.62,w:a[2],h:0.44,fontSize:a[3]?13:11,align:'center'}); return x+a[2]+0.1;},2.7);}
+  RR(s,tx,y+0.02,0.92,0.36,HL,0.18); T(s,'조건 '+n,{x:tx,y:y+0.02,w:0.92,h:0.36,fontSize:11.5,bold:true,align:'center'});
+  T(s,title,{x:tx+1.02,y:y-0.02,w:2.6,h:0.44,fontSize:16,bold:true});
+  T(s,d1,{x:tx,y:y+0.46,w:3.65,h:0.25,fontSize:10.5}); T(s,d2,{x:tx,y:y+0.71,w:3.65,h:0.25,fontSize:10.5,bold:n===3});
+  T(s,'근거: '+ev,{x:tx,y:y+0.97,w:3.65,h:0.22,fontSize:9,color:G});};
+ cond(2.5,PX(0.33),PY(0.33),1,'한 가지 원물 100%','섞지 않고 양념하지 않은 원재료 하나','1호 원물은 무항생제 닭가슴살·닭안심','반려 장바구니의 신호는 닭가슴살·닭안심 2.14배');
+ cond(3.75,PX(0.60),PY(0.47),2,'하루치 소분','15g 큐브 한 알이 하루치, 7알이 한 주','급속 냉동. 꺼내서 사료 위에 얹기만 한다',"블로그 제목 명사 1위 '급여' 73회");
+ cond(5.0,PX(0.90),PY(0.80),3,'휴먼그레이드','사람이 먹는 초록베베 원물 그대로',"→ 나중에 '먹어도 되나요' 카드로 확장",'2028년부터 휴먼그레이드 표시는 입증 의무');}
 sowhat(s,[{text:'간식처럼 따로 주지 않고, 화식처럼 사료를 대체하지 않으며, 영양제처럼 기능을 내세우지 않는다'}]);
 // 12 (5.2)
 s=base(2,'3.2','초록베베 원물을 반려용 메뉴로 옮긴다',[{text:'초록베베는 이미 무항생제 원물을 30g 큐브로 소분해 냉동으로 판다. 냉동 유통기한 365일.'}],'초록마을 온라인몰 초록베베 카테고리 (2026-11-29 확인)');
