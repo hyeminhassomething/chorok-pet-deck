@@ -432,7 +432,7 @@ s=base(3,'4.1',"마케팅 포인트는 휴먼그레이드: '먹어도 되나요'
   RR(s,x,2.12,w,3.98,a[5],0.22); RR(s,x+0.16,2.26,0.9,0.32,HL,0.16); T(s,a[0],{x:x+0.16,y:2.26,w:0.9,h:0.32,fontSize:11,bold:true,align:'center'});
   T(s,a[1],{x:x+0.18,y:2.66,w:w-0.36,h:0.62,fontSize:14.5,bold:true,valign:'top'});
   T(s,a[2],{x:x+0.18,y:3.28,w:w-0.36,h:0.24,fontSize:10,color:G});
-  RR(s,x+0.18,3.6,w-0.36,1.3,i?W:BG,0.14); {const D=i?[1527,464]:[1474,529]; let iw=w-0.56,ih=iw*D[1]/D[0]; if(ih>1.14){ih=1.14;iw=ih*D[0]/D[1];} s.addImage({path:'art/'+(i?'cards':'sticker')+'.png',x:x+w/2-iw/2,y:3.6+0.65-ih/2,w:iw,h:ih});}
+  {const D=i?[1527,464]:[1474,529]; let iw=w-0.56,ih=iw*D[1]/D[0]; iw=w-0.36; ih=iw*D[1]/D[0]; if(ih>1.3){ih=1.3;iw=ih*D[0]/D[1];} s.addImage({path:'art/'+(i?'cards':'sticker')+'.png',x:x+w/2-iw/2,y:3.6+0.65-ih/2,w:iw,h:ih});}
   a[3].forEach((t,k)=>T(s,'· '+t,{x:x+0.18,y:5.0+k*0.27,w:w-0.32,h:0.26,fontSize:9.3}));
   SRC(x+0.18,5.83,w-0.36,i?'초록반려 상품 기획안 (승우), 카드 시안':'백지 PPT 27쪽 (냉장 닭가슴살 매대 카드), 장바구니 2.14배');});}
 sowhat(s,[{text:'휴먼그레이드와 인증은 '},hl('신뢰의 근거'),{text:"로 두고, 말은 '먹어도 되나요'로 한다"}]);
