@@ -31,6 +31,7 @@ class Slide{
     else if(type==='downArrow'){st+='clip-path:polygon(25% 0,75% 0,75% 50%,100% 50%,50% 100%,0 50%,25% 50%);';}
     this._slideObjects.push(`<div class="sh" style="${st}"></div>`);
   }
+  addImage(o){const d=require('fs').readFileSync(o.path).toString('base64');this._slideObjects.push(`<img class="sh" style="${box(o)}" src="data:image/${o.path.endsWith('.png')?'png':'svg+xml'};base64,${d}">`);}
   addText(t,o){
     const jc={top:'flex-start',middle:'center',bottom:'flex-end'}[o.valign||'top'];
     let st=box(o)+`font-size:${pt(o.fontSize||12)};color:#${o.color||'111111'};font-family:${fam(o.fontFace)};justify-content:${jc};text-align:${o.align||'left'};`;

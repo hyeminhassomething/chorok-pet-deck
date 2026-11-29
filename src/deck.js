@@ -49,18 +49,35 @@ s.addShape(p.ShapeType.line,{x:1.2,y:4.3,w:10.9,h:0,line:{color:K,width:0.75}});
   T(s,a[1],{x:x-0.1,y:4.6,w:2.4,h:0.45,fontSize:17,bold:true,align:'center'});
   T(s,a[2],{x:x-0.1,y:5.1,w:2.4,h:0.8,fontSize:12.5,color:G,align:'center',valign:'top'});});
 T(s,String(PG),{x:12.2,y:7.08,w:0.7,h:0.3,fontSize:11,color:G,align:'right'});
-// 3 (3.1)
-s=base(0,'1.1','30대는 와도 남지 않고, 50·60대는 남는다',[{text:'30대 신규 회원의 재구매는 '},hl('1년 뒤 11.0%'),{text:'로 떨어진다. 60세 이상은 연 12회 이상 구매 고객이 '},hl('30.2%'),{text:'다.'}],'회원 코호트 잔존 · 구매 빈도, 2023-11~2026-10');
-T(s,'표 1. 연령대별 재구매 잔존과 구매 빈도',{x:1.3,y:2.1,w:7,h:0.3,fontSize:12,color:G});
-table(s,1.3,2.45,[1.9,1.35,1.35,1.35,1.35,2.3,1.9],[
- ['연령대','1개월','3개월','6개월','12개월','연 12회 이상 비중','연 구매액'],
- ['30~39세','44.2%','28.3%','20.2%',{t:[hl('11.0%')]},'16.7%','18.3만 원'],
- ['40~49세','30.9%','19.8%','15.2%','10.2%','16.0%','21.9만 원'],
- ['50~59세','33.1%','20.5%','15.7%','12.5%','22.0%','34.2만 원'],
- ['60세 이상','39.7%','24.4%','19.2%','15.5%',{t:[hl('30.2%')]},{t:[hl('48.0만 원')]}]],15,0.62);
-RR(s,1.3,5.72,5.6,0.42,LGR,0.21);T(s,'30대: 연령 확인 신규 회원의 52.2%, 매출 비중은 8.7%',{x:1.3,y:5.72,w:5.6,h:0.42,fontSize:12.5,align:'center'});
-RR(s,7.2,5.72,5.6,0.42,LGR,0.21);T(s,'50대 이상: 연령 확인 회원 매출의 66.3%',{x:7.2,y:5.72,w:5.6,h:0.42,fontSize:12.5,align:'center'});
-sowhat(s,[{text:'남는 고객에게는 '},hl('살 것을 더하고'),{text:', 떠나는 고객에게는 남을 이유를 만든다'}]);
+// 3 (1.1)
+{
+const LEAD=[{text:"가족을 위해 몸에 좋은 음식을 사는 "},hl("'보호자'"),{text:"가 초록마을의 고객이다. 30대는 들어오지만 남지 않고, 4060은 남아 있다."}];
+
+const SRC2='그림 1: 회원 코호트(팀 집계). 그림 2: 회원 월별 매출, 2025-11~2026-10, 연령 확인 회원 기준';
+const PH=1.07256, DG='5FC873', sc=0.0295, B=5.78;
+s=base(0,'1.1','30대 보호자는 잡아야 하고, 4060은 남아 있다',LEAD,SRC2);
+T(s,'그림 1. 30대의 비중: 신규 회원과 매출',{x:1.3,y:2.05,w:5,h:0.3,fontSize:12,color:G});
+let h=52.2*sc;
+s.addShape(p.ShapeType.round2SameRect,{x:1.7,y:B-h,w:1.9,h,fill:{color:GR},line:{color:GR}});
+s.addImage({path:'art/p30.png',x:1.7+(1.9-1.2)/2,y:B-1.2*863/712,w:1.2,h:1.2*863/712});
+T(s,[hl('52.2%')],{x:1.5,y:B-h-0.62,w:2.3,h:0.58,fontSize:34,bold:true,align:'center'});
+T(s,'신규 회원 중 30대',{x:1.4,y:B+0.05,w:2.5,h:0.35,fontSize:13,align:'center'});
+h=8.7*sc;
+s.addShape(p.ShapeType.round2SameRect,{x:4.3,y:B-h,w:1.9,h,fill:{color:BE},line:{color:BE}});
+T(s,'8.7%',{x:4.1,y:B-h-0.58,w:2.3,h:0.55,fontSize:28,bold:true,color:G,align:'center'});
+T(s,'회원 매출 중 30대',{x:4.0,y:B+0.05,w:2.5,h:0.35,fontSize:13,align:'center'});
+s.addShape(p.ShapeType.rightArrow,{x:3.68,y:B-1.1,w:0.55,h:0.45,fill:{color:GR},line:{color:GR}});
+T(s,'그림 2. 회원 매출 중 4060의 비중',{x:7.6,y:2.05,w:5,h:0.3,fontSize:12,color:G});
+const X=8.0,WD=2.6,IW=1.55; let y=B;
+[['40대','21.6%',21.6,LGR],['50대','27.9%',27.9,GR],['60대 이상','40.2%',40.2,DG]].forEach((a,i)=>{const hh=a[2]*sc; y-=hh;
+  s.addShape(i===2?p.ShapeType.round2SameRect:p.ShapeType.rect,{x:X,y:y+(i===2?0:0.03),w:WD,h:hh-(i===2?0:0.03),fill:{color:a[3]},line:{color:a[3]}});
+  s.addShape(p.ShapeType.line,{x:X+WD+0.08,y:y+hh/2,w:0.3,h:0,line:{color:LN,width:0.75}});
+  T(s,[{text:a[0]+'  ',options:{bold:true}},{text:a[1]}],{x:X+WD+0.45,y:y+hh/2-0.2,w:2.2,h:0.4,fontSize:15});});
+s.addImage({path:'art/p4060.png',x:X+(WD-IW)/2,y:B-IW*PH,w:IW,h:IW*PH});
+T(s,[hl('89.7%')],{x:X-0.2,y:y-0.62,w:WD+0.4,h:0.58,fontSize:34,bold:true,align:'center'});
+T(s,'회원 매출 중 4060',{x:X-0.2,y:B+0.05,w:WD+0.4,h:0.35,fontSize:13,align:'center'});
+sowhat(s,[{text:"'보호자' 연령대인 30대에게는 "},hl('남을 이유'),{text:'를 만들고, 남는 4060에게는 '},hl('살 것을 더한다')]);
+}
 // 4 (3.2)
 s=base(0,'1.2','과거 반려 상품은 50대 단골이 두 배 장바구니로 샀다',null,'직영 영수증 · 온라인 주문 영수증 2025.1~8 (반려 재입고 중단 전). 연령은 결제 회원 나이');
 T(s,[{text:'2024년 12월부터 외부 브랜드 반려 상품 8종을 팔았다.\n영수증은 '},hl('50대 평균의 2배'),{text:', 4건 중 3건은 함께 구매였다.'}],{x:1.3,y:1.5,w:6.4,h:0.9,fontSize:15,valign:'top'});
