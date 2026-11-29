@@ -310,24 +310,41 @@ s=base(2,'3.2','초록반려는 초록베베의 연장선이다',[{text:'초록�
 sowhat(s,[{text:'초록베베의 원물 기준과 신뢰는 그대로, '},hl('크기와 안내만 반려견용'),{text:'으로 바꾼다'}]);
 
 {
-s=base(2,'3.3','상품군: 고기 · 채소 · 믹스 · 상온 간식, 다섯 가지',[{text:'초록베베가 이미 파는 무항생제·유기농 원물을 반려견용으로 다시 묶는다. '},hl('초록베베 라인을 그대로 잇는다'),{text:'.'}],'초록반려 상품 기획안 (승우) · 초록마을 온라인몰 초록베베 실조회 (2026-11-29) · 사료관리법 제8조, 법제처 21-0775. 이미지는 AI로 만든 컨셉 시안, 가격은 안');
-{const cw=2.18,gap=0.15,D=[[320,358],[325,359],[328,362],[294,391],[264,375]];
- [['① 고기','1단계 주력','무항생제 닭안심\n주간 토핑 팩','15g × 7일 · 냉동','6,900원','하루 약 990원','근거가 가장 강하고(닭 2.14배), 원료와 큐브 공정이 이미 있다',GR,1],
-  ['② 채소','1단계 보조','유기농 단호박\n토핑 팩','15g × 7일 · 냉동','4,900원','하루 약 700원','이미 15g 단위 큐브라 포장만 바꾸면 된다',LGR],
-  ['③ 믹스','1단계 확장','닭안심 + 단호박\n하루 키트','30g(15+15) × 7일 · 냉동','9,900원','①과 ② 큐브를 조합','①② 큐브를 그대로 써서 새 공정이 없다',LGR],
-  ['③ 믹스','2단계','초록 보양\n죽 토핑','80g 한 끼 · 냉동/레토르트 검토','가격 미정','원가 확인 후 결정','조리 공정이 필요해 위탁 생산 검토 뒤 출시',BE],
-  ['④ 기타','1단계 매대용','유기농 현미\n칭찬 퍼프','40g · 상온','2,900원','상온 매대에 놓는 상품','①②③이 모두 냉동이라 상온 매대의 빈칸을 채운다',LGR]].forEach((a,i)=>{const x=1.3+i*(cw+gap),y=2.08,on=a[8];
-  RR(s,x,y,cw,3.72,W,0.2);
-  RR(s,x+0.12,y+0.1,cw-0.24,0.3,a[7],0.15); T(s,[{text:a[0]+' ',options:{bold:true}},{text:'· '+a[1]}],{x:x+0.12,y:y+0.1,w:cw-0.24,h:0.3,fontSize:10,align:'center'});
-  const hh=1.28,ww=hh*D[i][0]/D[i][1]; s.addImage({path:'art/pk'+(i+1)+'.png',x:x+cw/2-ww/2,y:y+0.46,w:ww,h:hh});
-  T(s,a[2],{x:x+0.14,y:y+1.8,w:cw-0.28,h:0.56,fontSize:13,bold:true,valign:'top'});
-  T(s,a[3],{x:x+0.14,y:y+2.36,w:cw-0.28,h:0.22,fontSize:8.8,color:G});
-  T(s,on?[hl(a[4])]:a[4],{x:x+0.14,y:y+2.58,w:1.2,h:0.32,fontSize:a[4].length>6?12:15,bold:true,color:a[4]==='가격 미정'?G:K});
-  T(s,a[5],{x:x+1.05,y:y+2.6,w:cw-1.19,h:0.3,fontSize:8.3,color:G,align:'right'});
-  s.addShape(p.ShapeType.line,{x:x+0.14,y:y+2.97,w:cw-0.28,h:0,line:{color:LN,width:0.75}});
-  T(s,[{text:'왜 이 단계인가  ',options:{bold:true}},{text:a[6]}],{x:x+0.14,y:y+3.0,w:cw-0.28,h:0.66,fontSize:8.6,valign:'top'});});
- T(s,[{text:'모든 상품 공통  ',options:{bold:true}},{text:"앞면에 원물 이름과 함량  ·  '먹어도 되나요?' 카드 동봉  ·  효능·수의사 추천 표현은 쓰지 않음"}],{x:1.3,y:5.84,w:11.5,h:0.28,fontSize:10.5,align:'center'});}
-sowhat(s,[{text:'주력은 '},hl('닭안심 주간 토핑 팩'),{text:'. 팔리면 채소, 믹스, 상온 간식으로 넓힌다'}]);
+s=base(2,'3.3','상품군 예시: 고기 · 채소 · 믹스 · 상온 간식, 다섯 가지',[{text:'초록베베가 이미 파는 무항생제·유기농 원물을 반려견용으로 다시 묶는다. '},hl('가격은 같은 계산식'),{text:'으로 정했다.'}],null);
+{const DG='2E7D3A',RED='D62828';const D=[[320,358],[325,359],[328,362],[294,391],[264,375]];
+ const tag=(x,y,num,cat,stage,c)=>{C(s,x,y,0.36,c||DG); T(s,num,{x,y,w:0.36,h:0.36,fontSize:13,bold:true,color:W,align:'center'}); T(s,[{text:cat,options:{bold:true}},{text:'  '+stage,options:{color:G,fontSize:10.5}}],{x:x+0.44,y,w:2.2,h:0.36,fontSize:13});};
+ const x=1.3,y=2.08,w=5.9,h=4.02; RR(s,x,y,w,h,W,0.2);
+ tag(x+0.16,y+0.14,'1','고기','1단계 주력');
+ const ih=1.95,iw=ih*D[0][0]/D[0][1],lc=x+1.3; s.addImage({path:'art/pk1.png',x:lc-iw/2,y:y+0.6,w:iw,h:ih});
+ T(s,'무항생제 닭안심\n주간 토핑 팩',{x:x+0.1,y:y+2.6,w:2.4,h:0.52,fontSize:13,bold:true,align:'center'});
+ T(s,'15g × 7일 (105g) · 냉동',{x:x+0.1,y:y+3.12,w:2.4,h:0.2,fontSize:8.5,color:G,align:'center'});
+ T(s,[hl('6,900원')],{x:x+0.1,y:y+3.34,w:2.4,h:0.36,fontSize:19,bold:true,align:'center'});
+ T(s,'하루 약 990원 · 4,900원도 시험',{x:x+0.1,y:y+3.7,w:2.4,h:0.2,fontSize:8.3,color:G,align:'center'});
+ s.addShape(p.ShapeType.line,{x:x+2.62,y:y+0.6,w:0,h:h-0.8,line:{color:LN,width:0.75}});
+ const bx=x+2.8,bw=w-3.0,k=bw/6900;
+ T(s,'6,900원은 어떻게 나왔나',{x:bx,y:y+0.56,w:bw,h:0.28,fontSize:12,bold:true});
+ const step=(yy,nn,t1,t2)=>{C(s,bx,yy+0.02,0.24,K); T(s,nn,{x:bx,y:yy+0.02,w:0.24,h:0.24,fontSize:8.5,bold:true,color:W,align:'center'}); T(s,t1,{x:bx+0.32,y:yy,w:bw-0.32,h:0.28,fontSize:10,bold:true}); T(s,t2,{x:bx+0.32,y:yy+0.27,w:bw-0.32,h:0.22,fontSize:8.5,color:G});};
+ step(y+0.95,'1','초록베베 판매가에서 출발','닭안심 다짐육 180g 10,500원 → 105g이면 6,125원');
+ step(y+1.56,'2','초록마을이 살 수 있는 값을 구한다','6,900원 ÷ 1.1(부가세) × 0.65(유통마진 35%)');
+ const by=y+2.12; [[4077,GR,'매입 상한 4,077원',1],[2196,LGR,'유통마진 35%'],[627,BE,'세']].reduce((px,a)=>{const ww=a[0]*k; s.addShape(p.ShapeType.rect,{x:px,y:by,w:ww-0.03,h:0.32,fill:{color:a[1]},line:{color:a[1]}}); T(s,a[2],{x:px,y:by,w:ww-0.03,h:0.32,fontSize:a[3]?9.5:8,bold:!!a[3],align:'center'}); return px+ww;},bx);
+ step(y+2.56,'3','만드는 값이 그 안에 들어오는지 본다','원물 105g 276~317원 + 익힘 · 소분 + 제조마진');
+ const oy=y+3.12; s.addShape(p.ShapeType.rect,{x:bx,y:oy,w:4152*k,h:0.26,fill:{color:K},line:{color:K}});
+ T(s,'추정 매입가 3,977~4,152원',{x:bx+0.08,y:oy,w:4152*k-0.1,h:0.26,fontSize:8.8,bold:true,color:W});
+ s.addShape(p.ShapeType.line,{x:bx+4077*k-0.015,y:by-0.04,w:0,h:oy+0.3-by+0.04,line:{color:RED,width:1,dashType:'dash'}});
+ T(s,[{text:'연평균 원물가 기준 '},{text:'마진 35% 충족',options:{bold:true}},{text:' (최고가일 땐 75원 초과)'}],{x:bx,y:oy+0.36,w:bw,h:0.24,fontSize:8.3});
+ // 2x2
+ const gx=7.35,gw=2.65,gh=1.93,gg=0.15;
+ [['2','채소','1단계 보조','유기농 단호박 토핑 팩','4,900원','15g × 7일 · 냉동','매입 상한 2,895원 · 추정 2,280~2,490원',1],
+  ['3','믹스','1단계 확장','닭안심 + 단호박 하루 키트','9,900원','30g × 7일 · 냉동','매입 상한 5,850원 · 추정 5,420~5,710원',2],
+  ['3','믹스','2단계','초록 보양 죽 토핑','가격 미정','80g 한 끼 · 완조리','원가 확인 뒤 같은 식으로 정한다',3,G],
+  ['4','기타','1단계 매대용','유기농 현미 칭찬 퍼프','2,900원','40g · 상온','매입 상한 1,714원 · 추정 1,450~1,580원',4]].forEach((a,i)=>{const cx=gx+(i%2)*(gw+gg),cy=y+Math.floor(i/2)*(gh+gg+0.01);
+  RR(s,cx,cy,gw,gh,W,0.18); tag(cx+0.12,cy+0.1,a[0],a[1],a[2],a[8]);
+  const h2=0.84,w2=h2*D[a[7]][0]/D[a[7]][1]; s.addImage({path:'art/pk'+(a[7]+1)+'.png',x:cx+gw/2-w2/2,y:cy+0.5,w:w2,h:h2});
+  T(s,a[3],{x:cx+0.08,y:cy+1.36,w:gw-0.16,h:0.22,fontSize:10,bold:true,align:'center'});
+  T(s,[{text:a[4],options:{bold:true,fontSize:11.5,color:a[8]?G:K}},{text:'   '+a[5],options:{color:G}}],{x:cx+0.08,y:cy+1.56,w:gw-0.16,h:0.2,fontSize:8,align:'center'});
+  T(s,a[6],{x:cx+0.08,y:cy+1.74,w:gw-0.16,h:0.16,fontSize:7.2,color:G,align:'center'});});
+ SRCR(1.3,7.05,10.6,'초록반려 상품 기획·홍보 방안 v6 추가 1 (승우): 초록베베 판매가 환산 · 축산물품질평가원, aT 1년 원물가 · DART 2025 펫푸드 ODM 공시. 이미지는 AI 컨셉 시안, 가격은 안');}
+sowhat(s,[{text:'다섯 가지를 한꺼번에 내지 않는다. 닭안심으로 시작해 '},hl('판매 데이터를 보며 단계별로'),{text:' 넓힌다'}]);
 }
 {
 s=base(2,'3.4','가격: g당으로 싸우지 않고, 정가는 지키고 할인은 짧게',[{text:'g당 가격은 반려견 전용 큐브보다 비싸다. 그래서 '},hl('하루 1,000원대'),{text:'로 말하고, 할인은 6주 중 2주만 한다.'}],null);
