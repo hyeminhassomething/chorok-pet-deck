@@ -22,7 +22,9 @@ class Slide{
   addShape(type,o){
     let st=box(o)+`background:#${o.fill?o.fill.color:'transparent'};`;
     const m=Math.min(o.w,o.h);
-    if(type==='line'){const ds=o.line.dashType?'dashed':'solid';st=box({x:o.x,y:o.y,w:o.w||0.0001,h:o.h||0.0001})+(o.w?`border-top:1px ${ds} #${o.line.color};`:`border-left:1px ${ds} #${o.line.color};`)+'background:none;';}
+    if(type==='line'&&o.w&&o.h){/*DIAG*/const L=Math.hypot(o.w,o.h),ang=Math.atan2(o.flipV?-o.h:o.h,o.w)*180/Math.PI,y0=o.flipV?o.y+o.h:o.y;
+      st=`left:${pct(o.x,W)};top:${pct(y0,H)};width:${pct(L,W)};height:0;border-top:${pt(o.line.width||1)} solid #${o.line.color};transform-origin:0 0;transform:rotate(${ang.toFixed(3)}deg);background:none;`;}
+    else if(type==='line'){const ds=o.line.dashType?'dashed':'solid';st=box({x:o.x,y:o.y,w:o.w||0.0001,h:o.h||0.0001})+(o.w?`border-top:1px ${ds} #${o.line.color};`:`border-left:1px ${ds} #${o.line.color};`)+'background:none;';}
     else if(type==='triangle'){st+='clip-path:polygon(50% 0,100% 100%,0 100%);';}
     else if(type==='ellipse'){st+='border-radius:50%;'; if(o.line&&o.line.width>2) st+=`border:${pt(o.line.width)} solid #${o.line.color};box-sizing:border-box;`;}
     else if(type==='roundRect'){st+=`border-radius:${cq(o.rectRadius!==undefined?o.rectRadius:m*0.1667)};`;}

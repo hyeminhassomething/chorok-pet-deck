@@ -174,30 +174,45 @@ sowhat(s,SWx);
 }
 {
 // 2.2
-s=base(1,'2.2','반려는 안 팔린 것이 아니라, 입고가 끊겨 못 판 것이다',[{text:'시장은 커졌는데 초록마을의 반려 매출은 사라졌다. 수요가 아니라 '},hl('공급이 끊긴 것'),{text:'이다.'}],'매장 입출고 자료 2024.12~2026.10 (재고는 추정치) · 직영 영수증 2025.1~8 · 회원 월별 매출 · KREI · KB 2025');
-// left panel
-RR(s,1.3,2.2,6.0,3.9,W,0.25);
-RR(s,1.5,2.38,0.95,0.34,GR,0.17); T(s,'근거 1',{x:1.5,y:2.38,w:0.95,h:0.34,fontSize:11.5,bold:true,align:'center'});
-T(s,'판매보다 입고가 먼저 끊겼다',{x:2.6,y:2.36,w:4.5,h:0.38,fontSize:16,bold:true});
-T(s,'반려 상품 월 입고 수량',{x:1.6,y:2.85,w:3,h:0.26,fontSize:10.5,color:G});
-[['2025.8','287개',1.75,BE],['2025.9','35개',0.3,GR],['2026.2~','0개',0.05,GR]].forEach((a,i)=>{const x=1.75+i*1.15;
-  s.addShape(p.ShapeType.round2SameRect,{x,y:5.5-a[2],w:0.85,h:a[2],fill:{color:a[3]},line:{color:a[3]}});
-  T(s,i?[hl(a[1])]:a[1],{x:x-0.2,y:5.5-a[2]-0.42,w:1.25,h:0.38,fontSize:16,bold:true,align:'center'});
-  T(s,a[0],{x:x-0.2,y:5.55,w:1.25,h:0.3,fontSize:11,color:G,align:'center'});});
-[['11.8만 원','끊기기 전 점포당 월 판매\n(2025.4, 홍보 없이)'],['2% → 86%','재고가 0인 비율\n(2025.1~3 → 2026.10)']].forEach((a,i)=>{const yy=3.0+i*1.4;
-  s.addShape(p.ShapeType.line,{x:5.15,y:yy,w:1.95,h:0,line:{color:LN,width:0.75}});
-  T(s,i?[hl(a[0])]:a[0],{x:5.15,y:yy+0.1,w:2.0,h:0.45,fontSize:21,bold:true});
-  T(s,a[1],{x:5.15,y:yy+0.58,w:2.0,h:0.5,fontSize:10.5,color:G,valign:'top'});});
-// right cards
-[['근거 2 · 내부','사던 사람은 그대로 남아 있다',[['89.7%','회원 매출 중 4060'],['26%','반려만 사러 온 영수증'],['67%','닭가슴살·오리안심 2종의 간식 판매 비중']]],
- ['근거 2 · 외부','시장은 한 마리에 더 쓰는 쪽으로 간다',[['1.8배','펫푸드 시장 6년 성장'],['13.5만 원','반려견 1마리 월 양육비'],['26.8%','9세 이상 반려견']]]].forEach((c,i)=>{const yy=2.2+i*2.0;
-  RR(s,7.5,yy,5.3,1.9,i?LGR:W,0.25);
-  RR(s,7.7,yy+0.16,1.45,0.34,GR,0.17); T(s,c[0],{x:7.7,y:yy+0.16,w:1.45,h:0.34,fontSize:11.5,bold:true,align:'center'});
-  T(s,c[1],{x:9.3,y:yy+0.14,w:3.4,h:0.38,fontSize:15,bold:true});
-  c[2].forEach((d,j)=>{const xx=7.7+j*1.7;
-    T(s,d[0],{x:xx,y:yy+0.66,w:1.65,h:0.48,fontSize:21,bold:true});
-    T(s,d[1],{x:xx,y:yy+1.14,w:1.6,h:0.6,fontSize:10.5,color:i?K:G,valign:'top'});});});
-sowhat(s,[{text:'살 사람도, 시장도 그대로다. '},hl('끊기지 않는 공급'),{text:'만 있으면 다시 시험할 가치가 있다'}]);
+const IN=[1505,455,480,590,785,645,418,505,287,35,58,32,50,50,42,15,3,8,0,0,0,0,0];
+const SA=[290,475,445,620,735,650,565,538,462,275,182,130,95,85,48,52,43,22,25,6,4,6,5];
+const OOS=[2,2,2.5,2.5,4.5,4.5,7.5,12.5,20,32,42,50,55,61.5,67,71,75.5,78,80.5,82.5,85,86,86];
+const TT2='반려는 안 팔린 것이 아니라, 입고가 끊겨 못 판 것이다';
+const LD2=[{text:'시장은 커졌는데 초록마을의 반려 매출은 사라졌다. 수요가 아니라 '},hl('공급이 끊긴 것'),{text:'이다.'}];
+const SR2='매장 입출고 자료 2024.12~2026.10 (직영, 매장 간 이동 포함). 재고는 입출고로 다시 만든 추정치. 그림은 백지 PPT 14쪽(분석 노트북 5-3장)을 옮겨 그림';
+const SW2=[{text:"'반려는 안 팔린다'가 아니라 "},hl("'공급이 끊겨 못 팔았다'"),{text:'. 공급만 이어지면 다시 시험할 가치가 있다'}];
+const seg=(x1,y1,x2,y2,c,wd)=>{const up=y2<y1; s.addShape(p.ShapeType.line,{x:x1,y:Math.min(y1,y2),w:x2-x1,h:Math.abs(y2-y1)||0.0001,flipV:up,line:{color:c,width:wd||2}});};
+const strip=(y)=>{RR(s,1.3,y,11.5,0.46,W,0.2); T(s,[{text:'살 사람과 시장은 그대로:  ',options:{color:G}},{text:'회원 매출 중 4060 89.7%',options:{bold:true}},{text:'  ·  '},{text:'반려만 사러 온 방문 26%',options:{bold:true}},{text:'  ·  '},{text:'펫푸드 시장 6년 사이 1.8배',options:{bold:true}}],{x:1.5,y,w:11.1,h:0.46,fontSize:11,align:'center'});};
+
+// ===== A: 덱 스타일로 다시 그림
+s=base(1,'2.2',TT2,LD2,SR2);
+{const cx=1.75,cw=6.9,b=5.2,k=2.75/1505,st=cw/23,X=i=>cx+st*(i+0.5),DK='2E7D3A';
+ T(s,'그림. 반려 8종 월 입고 수량(막대)과 판매 수량(선), 직영',{x:1.3,y:2.02,w:7,h:0.28,fontSize:11.5,color:G});
+ // 입고 끊긴 뒤 구간
+ s.addShape(p.ShapeType.rect,{x:X(9)-st/2,y:2.4,w:st*14,h:b-2.4,fill:{color:W},line:{color:W}});
+ T(s,'팔 물건이 없던 기간',{x:X(9)-st/2,y:2.45,w:st*14,h:0.28,fontSize:11,color:G,align:'center'});
+ s.addShape(p.ShapeType.line,{x:cx,y:b,w:cw,h:0,line:{color:K,width:0.75}});
+ IN.forEach((v,i)=>{if(v>0) s.addShape(p.ShapeType.rect,{x:X(i)-st*0.33,y:b-v*k,w:st*0.66,h:v*k,fill:{color:i<9?BE:GR},line:{color:i<9?BE:GR}});});
+ for(let i=0;i<22;i++) seg(X(i),b-SA[i]*k,X(i+1),b-SA[i+1]*k,DK,2.25);
+ SA.forEach((v,i)=>C(s,X(i)-0.045,b-v*k-0.045,0.09,DK));
+ ['24.12','25.04','25.08','25.12','26.04','26.08'].forEach((t,j)=>T(s,t,{x:X(j*4)-0.4,y:b+0.04,w:0.8,h:0.24,fontSize:9.5,color:G,align:'center'}));
+ // 주석
+ s.addShape(p.ShapeType.line,{x:X(9)-st/2,y:2.4,w:0,h:b-2.4,line:{color:K,width:0.75,dashType:'dash'}});
+ RR(s,X(9)-st/2+0.1,2.85,2.55,0.62,HL,0.16); T(s,[{text:'2025.9 입고 급감\n',options:{fontSize:10}},{text:'287개 → 35개',options:{bold:true,fontSize:15}}],{x:X(9)-st/2+0.22,y:2.85,w:2.4,h:0.62,fontSize:10});
+ T(s,[{text:'2025.4 정점\n',options:{bold:true}},{text:'월 801만 원 · 68곳'}],{x:X(4)-0.2,y:b-735*k-0.72,w:1.8,h:0.5,fontSize:9.5});
+ T(s,'막대 = 입고,  선 = 판매',{x:cx+0.45,y:2.45,w:2.2,h:0.24,fontSize:9.5,color:G});
+ // 오른쪽: 결품
+ RR(s,9.0,2.2,3.8,3.3,W,0.22);
+ T(s,'재고가 0인 비율 (매장 × 상품 × 날)',{x:9.2,y:2.3,w:3.4,h:0.28,fontSize:11,color:G});
+ T(s,[{text:'2% → ',options:{color:G}},hl('86%')],{x:9.2,y:2.6,w:3.4,h:0.62,fontSize:30,bold:true});
+ const ox=9.3,ow=3.2,ob=5.05,ok=1.5/100,ost=ow/22;
+ s.addShape(p.ShapeType.line,{x:ox,y:ob,w:ow,h:0,line:{color:LN,width:0.75}});
+ for(let i=0;i<22;i++) seg(ox+ost*i,ob-OOS[i]*ok,ox+ost*(i+1),ob-OOS[i+1]*ok,DK,2.25);
+ C(s,ox-0.05,ob-OOS[0]*ok-0.05,0.1,DK); C(s,ox+ow-0.05,ob-86*ok-0.05,0.1,DK);
+ T(s,'2025.1~3',{x:ox-0.1,y:ob+0.04,w:1,h:0.22,fontSize:9,color:G}); T(s,'2026.10',{x:ox+ow-0.9,y:ob+0.04,w:1,h:0.22,fontSize:9,color:G,align:'right'});
+ strip(5.62);}
+sowhat(s,SW2);
+
 }
 {
 const FA='A39F94';
