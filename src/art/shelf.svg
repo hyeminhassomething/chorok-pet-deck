@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" font-family="Pretendard, sans-serif">
+<rect x="0" y="594" width="900" height="46" fill="#E5E1D7"/>
+<rect x="20" y="70" width="255" height="524" rx="10" fill="#fff" stroke="#BDB9AE" stroke-width="2"/>
+<rect x="20" y="28" width="255" height="46" rx="10" fill="#E5E1D7"/><text x="147.5" y="58" text-anchor="middle" font-size="19" font-weight="700" fill="#111">생활용품 · 세제 · 위생용품</text>
+<rect x="28" y="192" width="239" height="8" fill="#BDB9AE"/>
+<rect x="49" y="122" width="28" height="70" rx="8" fill="#CFE3F2"/><rect x="58" y="108" width="10" height="16" rx="3" fill="#8a8a85"/>
+<rect x="106" y="122" width="28" height="70" rx="8" fill="#DCD3EC"/><rect x="114" y="108" width="10" height="16" rx="3" fill="#8a8a85"/>
+<rect x="162" y="122" width="28" height="70" rx="8" fill="#F2DDCB"/><rect x="171" y="108" width="10" height="16" rx="3" fill="#8a8a85"/>
+<rect x="218" y="122" width="28" height="70" rx="8" fill="#D5E8D4"/><rect x="227" y="108" width="10" height="16" rx="3" fill="#8a8a85"/>
+<rect x="28" y="310" width="239" height="8" fill="#BDB9AE"/>
+<rect x="38" y="244" width="50" height="66" rx="5" fill="#DCD3EC"/>
+<rect x="94" y="244" width="50" height="66" rx="5" fill="#F2DDCB"/>
+<rect x="150" y="244" width="50" height="66" rx="5" fill="#D5E8D4"/>
+<rect x="207" y="244" width="50" height="66" rx="5" fill="#EADFC8"/>
+<rect x="28" y="428" width="239" height="8" fill="#BDB9AE"/>
+<rect x="49" y="358" width="28" height="70" rx="8" fill="#CFE3F2"/><rect x="58" y="344" width="10" height="16" rx="3" fill="#8a8a85"/>
+<rect x="106" y="358" width="28" height="70" rx="8" fill="#DCD3EC"/><rect x="114" y="344" width="10" height="16" rx="3" fill="#8a8a85"/>
+<rect x="162" y="358" width="28" height="70" rx="8" fill="#F2DDCB"/><rect x="171" y="344" width="10" height="16" rx="3" fill="#8a8a85"/>
+<rect x="218" y="358" width="28" height="70" rx="8" fill="#D5E8D4"/><rect x="227" y="344" width="10" height="16" rx="3" fill="#8a8a85"/>
+<rect x="28" y="546" width="239" height="8" fill="#BDB9AE"/>
+<rect x="38" y="480" width="50" height="66" rx="5" fill="#CFE3F2"/>
+<rect x="94" y="480" width="50" height="66" rx="5" fill="#DCD3EC"/>
+<rect x="150" y="480" width="50" height="66" rx="5" fill="#F2DDCB"/>
+<rect x="207" y="480" width="50" height="66" rx="5" fill="#D5E8D4"/>
+<rect x="605" y="70" width="275" height="524" rx="10" fill="#fff" stroke="#BDB9AE" stroke-width="2"/>
+<rect x="605" y="28" width="275" height="46" rx="10" fill="#E5E1D7"/><text x="742.5" y="58" text-anchor="middle" font-size="19" font-weight="700" fill="#111">견과 · 건강식품</text>
+<rect x="613" y="192" width="259" height="8" fill="#BDB9AE"/>
+<path d="M627,192 L623,130 Q651,116 678,130 L674,192 Z" fill="#E8D3B0"/>
+<path d="M688,192 L684,130 Q712,116 740,130 L736,192 Z" fill="#D9BF94"/>
+<path d="M750,192 L746,130 Q773,116 801,130 L797,192 Z" fill="#EADFC8"/>
+<path d="M811,192 L807,130 Q834,116 862,130 L858,192 Z" fill="#D9BF94"/>
+<rect x="613" y="310" width="259" height="8" fill="#BDB9AE"/>
+<rect x="623" y="244" width="55" height="66" rx="5" fill="#F2DDCB"/>
+<rect x="684" y="244" width="55" height="66" rx="5" fill="#EADFC8"/>
+<rect x="746" y="244" width="55" height="66" rx="5" fill="#E8D3B0"/>
+<rect x="807" y="244" width="55" height="66" rx="5" fill="#F2DDCB"/>
+<rect x="613" y="428" width="259" height="8" fill="#BDB9AE"/>
+<path d="M627,428 L623,366 Q651,352 678,366 L674,428 Z" fill="#D9BF94"/>
+<path d="M688,428 L684,366 Q712,352 740,366 L736,428 Z" fill="#E8D3B0"/>
+<path d="M750,428 L746,366 Q773,352 801,366 L797,428 Z" fill="#EADFC8"/>
+<path d="M811,428 L807,366 Q834,352 862,366 L858,428 Z" fill="#D9BF94"/>
+<rect x="613" y="546" width="259" height="8" fill="#BDB9AE"/>
+<rect x="623" y="480" width="55" height="66" rx="5" fill="#EADFC8"/>
+<rect x="684" y="480" width="55" height="66" rx="5" fill="#F2DDCB"/>
+<rect x="746" y="480" width="55" height="66" rx="5" fill="#E8D3B0"/>
+<rect x="807" y="480" width="55" height="66" rx="5" fill="#EADFC8"/>
+<rect x="295" y="70" width="290" height="524" rx="10" fill="#F3FBF2" stroke="#2E7D3A" stroke-width="4"/>
+<rect x="295" y="28" width="290" height="46" rx="10" fill="#2E7D3A"/><text x="440.0" y="58" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">초록반려 매대</text>
+<rect x="303" y="192" width="274" height="8" fill="#BDB9AE"/>
+<rect x="313" y="120" width="59" height="72" rx="6" fill="#91E092"/><rect x="313" y="120" width="59" height="20" rx="6" fill="#2E7D3A"/><rect x="320" y="150" width="45" height="30" rx="3" fill="#fff" opacity="0.75"/>
+<rect x="378" y="120" width="59" height="72" rx="6" fill="#F8B36A"/><rect x="378" y="120" width="59" height="20" rx="6" fill="#2E7D3A"/><rect x="385" y="150" width="45" height="30" rx="3" fill="#fff" opacity="0.75"/>
+<rect x="443" y="120" width="59" height="72" rx="6" fill="#9CC3E6"/><rect x="443" y="120" width="59" height="20" rx="6" fill="#2E7D3A"/><rect x="450" y="150" width="45" height="30" rx="3" fill="#fff" opacity="0.75"/>
+<rect x="508" y="120" width="59" height="72" rx="6" fill="#91E092"/><rect x="508" y="120" width="59" height="20" rx="6" fill="#2E7D3A"/><rect x="515" y="150" width="45" height="30" rx="3" fill="#fff" opacity="0.75"/>
+<rect x="303" y="310" width="274" height="8" fill="#BDB9AE"/>
+<rect x="313" y="238" width="59" height="72" rx="6" fill="#E8D3B0"/><rect x="313" y="238" width="59" height="20" rx="6" fill="#2E7D3A"/><rect x="320" y="268" width="45" height="30" rx="3" fill="#fff" opacity="0.75"/>
+<rect x="378" y="238" width="59" height="72" rx="6" fill="#E5DCC8"/><rect x="378" y="238" width="59" height="20" rx="6" fill="#2E7D3A"/><rect x="385" y="268" width="45" height="30" rx="3" fill="#fff" opacity="0.75"/>
+<rect x="443" y="238" width="59" height="72" rx="6" fill="#E8D3B0"/><rect x="443" y="238" width="59" height="20" rx="6" fill="#2E7D3A"/><rect x="450" y="268" width="45" height="30" rx="3" fill="#fff" opacity="0.75"/>
+<rect x="508" y="238" width="59" height="72" rx="6" fill="#E5DCC8"/><rect x="508" y="238" width="59" height="20" rx="6" fill="#2E7D3A"/><rect x="515" y="268" width="45" height="30" rx="3" fill="#fff" opacity="0.75"/>
+<rect x="303" y="428" width="274" height="8" fill="#BDB9AE"/>
+<rect x="313" y="362" width="81" height="66" rx="5" fill="#D9F56B"/>
+<rect x="400" y="362" width="81" height="66" rx="5" fill="#D9F56B"/>
+<rect x="486" y="362" width="81" height="66" rx="5" fill="#D9F56B"/>
+<rect x="303" y="546" width="274" height="8" fill="#BDB9AE"/>
+<rect x="313" y="480" width="81" height="66" rx="5" fill="#CFE3F2"/>
+<rect x="400" y="480" width="81" height="66" rx="5" fill="#F2DDCB"/>
+<rect x="486" y="480" width="81" height="66" rx="5" fill="#CFE3F2"/>
+<rect x="318" y="6" width="244" height="0" />
+</svg>
