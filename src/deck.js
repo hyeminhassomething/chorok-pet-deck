@@ -2,7 +2,7 @@ const pptxgen=require('pptxgenjs');
 const BG='F6F4F0',GR='91E092',LGR='CFF0CB',BE='E5E1D7',HL='D9F56B',K='111111',G='6B6B66',W='FFFFFF',LN='BDB9AE';
 const F='Pretendard';
 const p=new pptxgen(); p.layout='LAYOUT_WIDE'; p.title='초록반려 원물 토핑';
-const SEC=[['01','내부 분석'],['02','외부 시장'],['03','상품'],['04','마케팅'],['05','검증']];
+const SEC=[['01','내부 분석'],['02','외부 시장'],['03','상품'],['04','마케팅'],['05','기대효과']];
 let PG=0;
 const FT='SEBANG Gothic';
 const T=(s,t,o)=>s.addText(t,Object.assign({fontFace:(o.fontSize>=19?FT:F),color:K,margin:0,valign:'middle',isTextBox:true},o));
@@ -43,7 +43,7 @@ T(s,'2026년 12월 4일\n[팀원 이름]',{x:0.9,y:6.05,w:5,h:0.7,fontSize:13,va
 s=p.addSlide(); PG++; s.background={color:BG};
 T(s,'오늘의 발표 순서',{x:0,y:0.7,w:13.333,h:0.8,fontSize:32,align:'center'});
 s.addShape(p.ShapeType.line,{x:1.2,y:4.3,w:10.9,h:0,line:{color:K,width:0.75}});
-[['01','초록마을 내부 분석','예전 반려 상품 · 영수증\n왜 끊겼나'],['02','외부 시장 분석','시장 · 타깃 · SWOT'],['03','상품 라인업','원물 토핑 정의 · 초록베베\n상품군 예시 · 가격'],['04','마케팅','펫페어 · 온라인(인스타그램)\n오프라인(매장)'],['05','검증과 예산','파일럿 6곳 · 판정 기준\n500만 원 이내']].forEach((a,i)=>{const x=1.45+i*2.18;
+[['01','초록마을 내부 분석','예전 반려 상품 · 영수증\n왜 끊겼나'],['02','외부 시장 분석','시장 · 타깃 · SWOT'],['03','상품 라인업','원물 토핑 정의 · 초록베베\n상품군 예시 · 가격'],['04','마케팅','펫페어 · 온라인(인스타그램)\n오프라인(매장)'],['05','기대효과','예상 매출과 이익\n매출 밖의 효과']].forEach((a,i)=>{const x=1.45+i*2.18;
   C(s,x+0.25,1.9,1.7,i%2?LGR:GR); T(s,a[0],{x:x+0.25,y:1.9,w:1.7,h:1.7,fontSize:34,bold:true,align:'center'});
   C(s,x+1.04,4.24,0.12,K);
   T(s,a[1],{x:x-0.1,y:4.6,w:2.4,h:0.45,fontSize:17,bold:true,align:'center'});
@@ -509,30 +509,33 @@ s=base(3,'4.4',"오프라인: 매장 안에서 '먹어도 되나요?'에 답한�
  SRCR(1.3,5.98,11.5,'검색 근거: 네이버 블로그 제목 · 자동완성 917개 (2026-11 자체 수집), 내부 영수증 2,711건 (상원) · 방법 1 · 2는 팀 제안. 가운데는 AI로 만든 개념 이미지이며 QR은 실제로 찍히지 않는다');}
 sowhat(s,[{text:'스티커 한 장과 포스터 한 장. '},hl('큰 돈을 들이지 않고'),{text:' 매장 전체가 초록반려를 알린다'}]);
 }
-// ===== 5 검증과 예산
-s=base(4,'5','검증과 예산: 작게 쓰고, 숫자로 판정한다',[{text:'비슷한 직영 매장을 '},hl('6곳씩 짝지어'),{text:' 출시 전후의 순증만 본다. 파일럿 예산은 500만 원 이내, 설비 투자 0원.'}],null);
-{// 스텝
- [['후보 선별','상권 점수 상위\n직영 운영 매장'],['유사 매장 짝짓기','매출·객수·반려·냉동·베베\n5개 조건 균등화'],['파일럿 운영','시험 6곳 vs 대조 6곳\n12주 (6주 × 2회 행사)'],['출시 전후 비교','시험점 변화 − 대조점 변화\n순증 매출만 분리'],['최종 판정','월 11만 원 이상 확대\n5.5만 원 미만 중단 검토']].forEach((a,i)=>{const x=1.3+i*2.32,w=2.2,last=i===4;
-  s.addShape(p.ShapeType.homePlate,{x,y:2.12,w,h:0.4,fill:{color:last?HL:(i===2?GR:LGR)},line:{color:last?HL:(i===2?GR:LGR)}});
-  T(s,[{text:'STEP '+(i+1)+'  ',options:{fontSize:8.5}},{text:a[0],options:{bold:true}}],{x:x+0.12,y:2.12,w:w-0.3,h:0.4,fontSize:10.5});
-  T(s,a[1],{x:x+0.06,y:2.56,w:w-0.1,h:0.44,fontSize:8.8,color:last?K:G,bold:last,valign:'top'});});
- SRCR(1.3,3.02,7,'직영 매장 판매 자료, 유사 매장 매칭 설계 (승우·상원, 백지 PPT 31쪽). 통계 세부는 부록 A2');
- // 판정 지표
- T(s,'표 6. 판정 지표와 사전 합의 기준',{x:1.3,y:3.3,w:5,h:0.24,fontSize:10.5,color:G});
- RR(s,1.3,3.56,6.9,0.24,GR,0.08); T(s,'지표',{x:1.4,y:3.56,w:1.5,h:0.24,fontSize:9,bold:true}); T(s,'기준',{x:2.95,y:3.56,w:2.9,h:0.24,fontSize:9,bold:true}); T(s,'근거',{x:5.85,y:3.56,w:2.3,h:0.24,fontSize:9,bold:true});
- [['매장당 반려 매출','월 11만 원 이상 확대 / 5.5만 원 미만 중단 검토','2025.4 공급 정상기 점당 월 11.8만 원',1],['상온 동반 구매',"'반려만' 비중(26%) 감소, 상온 매출 증가",'생활용품·견과 옆 진열과 상온 쿠폰'],['7일 내 재구매율','체험팩·주간 팩 구매자의 재방문 추적','주간 팩 15g × 7 = 7일 소비 주기'],['채널별 유입 효율','병원·당근·밴드·강사모 쿠폰 코드별 회수 건수','비용 효율이 높은 채널 선별'],['타깃 연령 · 반려종','구매자 연령대, 강아지·고양이 구매 비율','50대 단골과 3040 확장 확인']].forEach((r,i)=>{const yy=3.82+i*0.36;
-  if(r[3]) RR(s,1.3,yy,6.9,0.36,HL,0.06);
-  T(s,r[0],{x:1.4,y:yy,w:1.5,h:0.36,fontSize:9.5,bold:true}); T(s,r[1],{x:2.95,y:yy,w:2.85,h:0.36,fontSize:8.6}); T(s,r[2],{x:5.85,y:yy,w:2.3,h:0.36,fontSize:8.3,color:r[3]?K:G});
-  if(i<4) s.addShape(p.ShapeType.line,{x:1.3,y:yy+0.36,w:6.9,h:0,line:{color:LN,width:0.75}});});
- SRCR(1.3,5.66,6.9,'백지 PPT 31쪽. 매장 수(6 vs 6)가 작아 미세한 차이는 구분하기 어렵다. 순증 방향과 재구매 구조 확인에 집중');
- // 예산·기대효과
- RR(s,8.4,3.3,4.4,2.8,W,0.2);
- T(s,'단계별 기대효과 (가정)',{x:8.56,y:3.38,w:4,h:0.26,fontSize:10.5,bold:true});
- [['1단계 파일럿','직영 6개점 · 3개월','283만 원','약 99만 원',1],['2단계 직영 확대','직영 34개점 · 연간','6,422만 원','약 2,248만 원'],['3단계 가맹 확장','핵심 가맹 120개점 · 연간','2.27억 원','약 8,490만 원']].forEach((r,i)=>{const yy=3.7+i*0.56;
-  RR(s,8.56,yy,4.08,0.5,r[4]?HL:BG,0.12); T(s,r[0],{x:8.68,y:yy+0.02,w:1.7,h:0.24,fontSize:10,bold:true}); T(s,r[1],{x:8.68,y:yy+0.25,w:1.9,h:0.2,fontSize:8.2,color:r[4]?K:G});
-  T(s,[{text:'매출 ',options:{fontSize:8.2}},{text:r[2],options:{bold:true}}],{x:10.4,y:yy+0.02,w:2.15,h:0.24,fontSize:10.5,align:'right'}); T(s,'이익 '+r[3],{x:10.4,y:yy+0.25,w:2.15,h:0.2,fontSize:8.2,align:'right',color:r[4]?K:G});});
- T(s,[{text:'파일럿 예산 ',options:{}},{text:'500만 원 이내',options:{bold:true}},{text:' · 설비 투자 0원'}],{x:8.56,y:5.4,w:4.08,h:0.26,fontSize:10.5});
- SRCR(8.56,5.68,4.1,'과거 반려 8종 직영 실적(점당 월 9.9~13.1만 원) 하방선. 마진 35%, 증분 동반구매 +20%는 가정 (승우·혜민, 백지 PPT 32쪽)');}
-sowhat(s,[{text:'판정은 '},hl('월 11만 원 / 5.5만 원'),{text:' 기준으로, 순증 매출과 7일 내 재구매율로 한다'}]);
-T(s,'본사 확인 2건: ① 최종 OEM 매입 단가 실견적  ② 파일럿에서 동반 구매 실측',{x:1.3,y:7.08,w:10.6,h:0.3,fontSize:9.5,color:G});
+// ===== 5 기대효과
+{const DG='2E7D3A',RED='D62828';
+s=base(4,'5','기대효과: 예전 실적만 되찾아도 연 4,900만 원',[{text:'새 상품의 판매 예측이 아니라, '},hl('이미 팔렸던 실적'),{text:'을 기준선으로 놓고 계산했다. 가정은 모두 적었다.'}],null);
+{// 왼쪽: 계산
+ RR(s,1.3,2.08,7.25,4.02,W,0.22); T(s,'예상 매출과 이익 (직영 기준, 연간)',{x:1.48,y:2.16,w:5,h:0.3,fontSize:12,bold:true});
+ // 식
+ const fy=2.58; [['매장 1곳 · 월','반려 매출'],['×'],['71곳','반려를 팔았던 직영'],['×'],['12개월',''],['='],['연 매출','부가세 포함'],['→'],['매출총이익','÷ 1.1 × 35%']].reduce((x,a)=>{const op=a.length===1,w=op?0.3:(a[0].length>5?1.25:0.95);
+  if(op) T(s,a[0],{x,y:fy,w,h:0.5,fontSize:14,bold:true,align:'center',fontFace:F}); else {RR(s,x,fy,w,0.5,BG,0.1); T(s,a[0],{x,y:fy+0.03,w,h:0.26,fontSize:9.5,bold:true,align:'center'}); T(s,a[1],{x,y:fy+0.27,w,h:0.2,fontSize:6.8,color:G,align:'center'});}
+  return x+w+0.04;},1.48);
+ // 시나리오 2개
+ const k=4.0/10054;
+ [['기준선','예전 평균 그대로','5.8만 원',4942,1572,BE,'직영 71곳 정상 판매기 평균 (판매 0원인 달 포함)'],['정점 수준','공급이 정상이던 달','11.8만 원',10054,3199,GR,'2025-04 정점: 월 801만 원 ÷ 68곳',1]].forEach((a,i)=>{const yy=3.3+i*1.02,on=a[7];
+  T(s,a[0],{x:1.48,y:yy,w:1.25,h:0.28,fontSize:12,bold:true}); T(s,a[1],{x:1.48,y:yy+0.27,w:1.3,h:0.2,fontSize:8,color:G});
+  T(s,a[2],{x:2.72,y:yy,w:0.95,h:0.3,fontSize:11,bold:true}); T(s,'매장 · 월',{x:2.72,y:yy+0.27,w:0.95,h:0.2,fontSize:7.5,color:G});
+  s.addShape(p.ShapeType.rect,{x:3.7,y:yy+0.03,w:a[3]*k,h:0.28,fill:{color:a[5]},line:{color:a[5]}}); s.addShape(p.ShapeType.rect,{x:3.7,y:yy+0.03,w:a[4]*k,h:0.28,fill:{color:on?DG:'A39F94'},line:{color:on?DG:'A39F94'}});
+  T(s,on?[hl('연 '+(a[3]>=10000?'1억 54만 원':a[3].toLocaleString()+'만 원'))]:'연 '+a[3].toLocaleString()+'만 원',{x:3.7+a[3]*k+0.08-(on?1.75:0),y:yy+(on?0.34:0.02),w:1.7,h:0.3,fontSize:on?12:11,bold:true,align:on?'right':'left'});
+  if(on) T(s,'이익 '+a[4].toLocaleString()+'만 원',{x:3.76,y:yy+0.03,w:1.6,h:0.28,fontSize:8.3,bold:true,color:W}); else T(s,'이익 '+a[4].toLocaleString()+'만 원',{x:3.7+a[3]*k+1.55,y:yy+0.02,w:1.6,h:0.3,fontSize:9.5,bold:true,color:G});
+  T(s,'근거: '+a[6],{x:3.7,y:yy+(on?0.36:0.34),w:on?2.3:4.6,h:0.2,fontSize:7.3,color:RED});});
+ s.addShape(p.ShapeType.line,{x:1.48,y:5.34,w:6.9,h:0,line:{color:LN,width:0.75}});
+ T(s,[{text:'얼마나 팔아야 하나  ',options:{bold:true}},{text:'닭안심 팩(6,900원)으로 환산하면 매장 한 곳에서 '},{text:'월 8~17팩',options:{bold:true}},{text:', 주 2~4팩이다'}],{x:1.48,y:5.4,w:6.9,h:0.26,fontSize:9.3});
+ T(s,[{text:'파일럿  ',options:{bold:true}},{text:'6곳 × 3개월이면 매출 104만~212만 원. 파일럿은 벌기 위한 것이 아니라 확인하는 단계다'}],{x:1.48,y:5.66,w:6.9,h:0.26,fontSize:9.3});
+ // 오른쪽: 기대효과
+ RR(s,8.7,2.08,4.1,4.02,LGR,0.22); T(s,'매출 밖의 기대효과',{x:8.88,y:2.16,w:3.7,h:0.3,fontSize:12,bold:true});
+ [['72.5%','반려 영수증이 다른 상품과 함께 담긴다','반려 손님은 장바구니 손님','내부 영수증 직영 71곳 (상원)'],['7~8년','노령견으로 사는 기간이 곧 구매 기간','한 번 잡은 고객이 오래 남는다','국립축산과학원 인터뷰, 머니투데이 2024-06-23'],['60~180명','펫페어 단계별 전환 단골 (추정)','매장에 없던 2030이 들어온다','투트랙 손익 시뮬레이션, 전환율 15~20% 가정'],['폐기 0개','예전 반려 상품의 소진율 100.9%','들여놓은 만큼 팔려 재고 부담이 작다','내부 입출고 자료 (상원)']].forEach((a,i)=>{const yy=2.56+i*0.86;
+  RR(s,8.88,yy,3.74,0.78,W,0.14); T(s,a[0],{x:8.98,y:yy+0.04,w:1.2,h:0.4,fontSize:a[0].length>5?11.5:14,bold:true,fontFace:F}); T(s,a[1],{x:10.16,y:yy+0.05,w:2.4,h:0.22,fontSize:8.3,bold:true}); T(s,a[2],{x:10.16,y:yy+0.27,w:2.4,h:0.2,fontSize:8,color:G});
+  T(s,'출처: '+a[3],{x:8.98,y:yy+0.52,w:3.56,h:0.2,fontSize:6.8,color:RED});});
+ SRCR(1.3,6.1,11.5,'기준선 5.8만 원 · 71곳: 내부 판매 원장 (상원) · 정점 11.8만 원: 백지 PPT · 유통마진 35%: v6 추가 1 (승우). 이익은 매출총이익이며 마케팅비 · 물류비 차감 전');}
+sowhat(s,[{text:'직영 전체로 넓히면, 파일럿 예산 500만 원은 '},hl('약 2~4개월 치 이익'),{text:'으로 회수된다'}]);
+}
 p.writeFile({fileName:'초록반려_발표_19장.pptx'}).then(()=>console.log('ok',PG));
