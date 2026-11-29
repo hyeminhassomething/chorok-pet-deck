@@ -419,24 +419,24 @@ sowhat(s,[{text:'매장에서 기다려서는 못 만난다. 2030이 모이는 '
 // ===== 4.2 펫페어 ②
 s=base(3,'4.2','펫페어 ②: 어떻게 운영할 것인가',[{text:'처음부터 큰 부스를 내지 않는다. '},hl('조건을 넘을 때마다 한 단계씩'),{text:' 넓히고, 현장에서 바로 매장으로 잇는다.'}],null);
 {T(s,'세 단계의 누적 손익 (만 원)',{x:1.3,y:2.02,w:6,h:0.24,fontSize:10.5,color:G});
- const z=4.3,k=0.0058,cw=2.2,gp=0.72;
- [['A-1 로컬','직영점 주말 시식 데이\n+ 당근 · 동물병원 쿠폰','30만 원','60명',[11.8,94.8,144.0],'1단계',GR,1],
-  ['A-2 협찬','메가주 · 펫쇼 웰컴키트\n체험팩 500개','106.3만 원','75명',[-79.2,-15.5,21.4],'2단계',LGR],
-  ['B 단독 부스','케이펫페어 조립부스\n(세텍 200 / aT 240 + 운영 50)','250~290만 원','180명',[-150,0,95.7],'3단계',BE]].forEach((a,i)=>{const x=1.3+i*(cw+gp),w=cw,on=a[7];
+ const z=4.46,k=0.0048,cw=2.2,gp=0.72;
+ [['A-1 로컬','직영점 주말 시식 데이\n+ 당근 · 동물병원 쿠폰','30만 원','60명',[11.8,94.8,144.0],'1단계',GR,1,'2027년 3~5월','파일럿 8주 동안 주말마다'],
+  ['A-2 협찬','메가주 · 펫쇼 웰컴키트\n체험팩 500개','106.3만 원','75명',[-79.2,-15.5,21.4],'2단계',LGR,0,'2027년 11월 (예상)','메가주 일산 · 2026년은 11.20~22'],
+  ['B 단독 부스','케이펫페어 조립부스\n(세텍 200 / aT 240 + 운영 50)','250~290만 원','180명',[-150,0,95.7],'3단계',BE,0,'2028년 3월 (예상)','케이펫페어 세텍 · 2026년은 3.20~22']].forEach((a,i)=>{const x=1.3+i*(cw+gp),w=cw,on=a[7];
   RR(s,x,2.3,w,3.74,W,0.2); RR(s,x+0.12,2.42,1.15,0.3,a[6],0.15); T(s,a[0],{x:x+0.12,y:2.42,w:1.15,h:0.3,fontSize:10.5,bold:true,align:'center'});
   T(s,a[5],{x:x+1.3,y:2.42,w:w-1.42,h:0.3,fontSize:9,color:G,align:'right'});
-  T(s,a[1],{x:x+0.14,y:2.76,w:w-0.24,h:0.4,fontSize:8.3,valign:'top'});
+  T(s,a[8],{x:x+0.14,y:2.76,w:w-0.24,h:0.26,fontSize:11.5,bold:true,color:DG}); T(s,a[9],{x:x+0.14,y:3.01,w:w-0.24,h:0.18,fontSize:7.5,color:G}); T(s,a[1],{x:x+0.14,y:3.22,w:w-0.24,h:0.36,fontSize:7.8,valign:'top'});
   s.addShape(p.ShapeType.line,{x:x+0.16,y:z,w:w-0.32,h:0,line:{color:K,width:0.75}});
   a[4].forEach((v,j)=>{const bx=x+0.3+j*0.6,hh=Math.max(Math.abs(v)*k,0.02),neg=v<0;
    s.addShape(p.ShapeType.rect,{x:bx,y:neg?z:z-hh,w:0.42,h:hh,fill:{color:neg?BE:(on?GR:LGR)},line:{color:neg?BE:(on?GR:LGR)}});
    const lab=(i===2&&j===0)?'−150대':(i===2&&j===1)?'흑자 전환':(v>0?'+':'−')+Math.abs(v);
    T(s,(on&&j===2)?[hl(lab)]:lab,{x:bx-0.24,y:neg?(hh>0.3?z+hh-0.24:z+hh+0.02):z-hh-0.24,w:0.9,h:0.22,fontSize:(on&&j===2)?11:8.5,bold:true,color:neg?G:K,align:'center'});});
-  ['1회차','6개월','12개월'].forEach((t,j)=>T(s,t,{x:x+0.3+j*0.6-0.14,y:5.24,w:0.7,h:0.2,fontSize:7.8,color:G,align:'center'}));
+  ['1회차','6개월','12개월'].forEach((t,j)=>T(s,t,{x:x+0.3+j*0.6-0.14,y:5.27,w:0.7,h:0.2,fontSize:7.8,color:G,align:'center'}));
   s.addShape(p.ShapeType.line,{x:x+0.14,y:5.48,w:w-0.28,h:0,line:{color:LN,width:0.75}});
   T(s,[{text:'투입 ',options:{color:G}},{text:a[2],options:{bold:true}}],{x:x+0.1,y:5.52,w:w-0.2,h:0.24,fontSize:9.3,align:'center'}); T(s,[{text:'전환 단골 ',options:{color:G}},{text:a[3],options:{bold:true}}],{x:x+0.1,y:5.75,w:w-0.2,h:0.24,fontSize:9.3,align:'center'});
   if(i<2){const gx=x+w+0.03,gw=gp-0.06; s.addShape(p.ShapeType.rightArrow,{x:gx+gw/2-0.16,y:3.5,w:0.32,h:0.32,fill:{color:K},line:{color:K}});
-   T(s,i?'협찬\n성과\n확인 후':'매장당\n월 11만 원\n통과 시',{x:gx-0.06,y:3.88,w:gw+0.12,h:0.7,fontSize:8.6,bold:true,color:RED,align:'center'});}});
- SRCR(1.3,6.07,7.9,'투트랙 손익 시뮬레이션 (전환율 15~20% 가정), 백지 PPT 29쪽 · 조건과 B 비용: v6 추가 2 (승우). 전환 단골과 손익은 모두 추정치');
+   T(s,i?'협찬\n성과\n확인 후':'2027.6 판정\n매장당\n월 11만 원\n통과 시',{x:gx-0.08,y:3.88,w:gw+0.16,h:0.9,fontSize:8.6,bold:true,color:RED,align:'center'});}});
+ SRCR(1.3,6.07,7.9,'손익: 투트랙 시뮬레이션 (전환율 15~20% 가정), 추정치 · 일정: 통합 로드맵 (상원) + 케이펫페어 공식 2026 전시일정. 2027년 이후 개최일은 미발표라 전년 기준 예상');
  // 오른쪽: 설문지 + 교환권
  const sx=9.55,sw=3.25; paper(sx,2.08,sw,2.36);
  T(s,'현장 설문',{x:sx+0.18,y:2.16,w:1.6,h:0.3,fontSize:12.5,bold:true}); T(s,'10문항 · 1분',{x:sx+0.18,y:2.44,w:1.6,h:0.2,fontSize:8,color:G});
@@ -444,10 +444,16 @@ s=base(3,'4.2','펫페어 ②: 어떻게 운영할 것인가',[{text:'처음부�
  dash(sx+0.18,2.76,sw-0.36);
  ['반려견: 종 · 나이 · 체중 · 알러지','지금 먹이는 사료와 토핑, 월 지출','좋아하는 단백질, 주간 팩 적정가','가까운 초록마을 매장'].forEach((t,i)=>{const yy=2.86+i*0.34; s.addShape(p.ShapeType.rect,{x:sx+0.2,y:yy+0.05,w:0.16,h:0.16,fill:{color:K},line:{color:K}}); s.addShape(p.ShapeType.rect,{x:sx+0.215,y:yy+0.065,w:0.13,h:0.13,fill:{color:W},line:{color:W}}); T(s,t,{x:sx+0.46,y:yy,w:sw-0.6,h:0.26,fontSize:9});});
  s.addShape(p.ShapeType.downArrow,{x:sx+sw/2-0.15,y:4.5,w:0.3,h:0.26,fill:{color:K},line:{color:K}});
- RR(s,sx,4.82,sw,0.92,HL,0.14); s.addShape(p.ShapeType.line,{x:sx+0.95,y:4.9,w:0,h:0.76,line:{color:K,width:0.75,dashType:'dash'}});
- T(s,'교환권',{x:sx,y:4.82,w:0.95,h:0.92,fontSize:10,bold:true,align:'center'});
- T(s,'초록마을 매장 교환권',{x:sx+1.08,y:4.9,w:sw-1.15,h:0.32,fontSize:12,bold:true}); T(s,'가까운 매장에서 체험팩으로 바꾼다',{x:sx+1.08,y:5.24,w:sw-1.15,h:0.24,fontSize:8.3});
- T(s,[{text:'→ '},hl('첫 방문으로 잇는다')],{x:sx,y:5.8,w:sw,h:0.28,fontSize:11.5,bold:true,align:'center'});}
+ {const CG='1F3122',ty=4.8,th=1.0,px=sx+1.05; RR(s,sx,ty,sw,th,CG,0.1);
+  // 티켓 모양: 절취선 위아래 홈, 양 끝 반원 홈, 절취 점선
+  C(s,px-0.11,ty-0.11,0.22,BG); C(s,px-0.11,ty+th-0.11,0.22,BG); C(s,sx-0.13,ty+th/2-0.13,0.26,BG); C(s,sx+sw-0.13,ty+th/2-0.13,0.26,BG);
+  s.addShape(p.ShapeType.line,{x:px,y:ty+0.14,w:0,h:th-0.28,line:{color:W,width:1,dashType:'dash'}});
+  s.addImage({path:'art/cm_mark.png',x:sx+0.2,y:ty+0.16,w:0.68,h:0.68});
+  const lh=0.3,lw2=lh*3.4439; s.addImage({path:'art/banryeo_white.png',x:px+0.18,y:ty+0.14,w:lw2,h:lh});
+  T(s,'매장 교환권',{x:px+0.18+lw2+0.1,y:ty+0.14,w:1.2,h:0.3,fontSize:11.5,bold:true,color:W});
+  T(s,'가까운 초록마을 매장에서 체험팩으로 교환',{x:px+0.18,y:ty+0.5,w:sw-1.4,h:0.2,fontSize:7.2,color:W});
+  T(s,'NO. 0001  ·  1인 1매',{x:px+0.18,y:ty+0.72,w:sw-1.4,h:0.18,fontSize:6.5,color:'B9C7B5'});}
+ T(s,[{text:'→ '},hl('첫 방문으로 잇는다')],{x:sx,y:5.84,w:sw,h:0.26,fontSize:11.5,bold:true,align:'center'});}
 sowhat(s,[{text:'비용 · 만나는 사람 · 매장 전환을 함께 놓고 보면, 펫페어는 '},hl('2030에게 닿는 가장 효율적인 방법'),{text:'이다'}]);
 
 // ===== 4.3 온라인
