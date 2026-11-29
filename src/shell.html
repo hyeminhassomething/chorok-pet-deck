@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>초록반려 원물 토핑 발표</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap">
+<style>
+@font-face{font-family:'SEBANG Gothic';font-weight:400;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2104@1.0/SEBANG_Gothic_Regular.woff') format('woff');}
+@font-face{font-family:'SEBANG Gothic';font-weight:700;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2104@1.0/SEBANG_Gothic_Bold.woff') format('woff');}
+*{box-sizing:border-box}
+html,body{margin:0;background:#2E3A32;}
+.deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;}
+.frame{height:100vh;display:flex;align-items:center;justify-content:center;scroll-snap-align:start;padding:1.5vh 1.5vw;}
+.stage{position:relative;width:min(97vw,calc(97vh * 16 / 9));aspect-ratio:16/9;container-type:inline-size;overflow:hidden;word-break:keep-all;line-height:1.25;}
+.sh{position:absolute;}
+.tx{position:absolute;display:flex;flex-direction:column;white-space:pre-wrap;}
+.tx>div{width:100%;}
+.tb{position:absolute;border-collapse:collapse;table-layout:fixed;}
+.tb td{padding:0 0.9cqw;border-bottom:1px solid #BDB9AE;vertical-align:middle;white-space:pre-wrap;}
+.hint{position:fixed;right:14px;bottom:10px;color:#cfd8cf;font:12px 'Pretendard',sans-serif;opacity:.7}
+@media print{html,body{background:#fff}.deck{height:auto;overflow:visible}.frame{height:auto;padding:0;page-break-after:always}.stage{width:100vw}.hint{display:none}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+<!--SLIDES-->
+</main>
+<div class="hint">↑ ↓ 또는 스페이스로 넘기기</div>
+<script>
+// 키보드로 한 장씩 넘기기
+const deck=document.getElementById('deck');
+addEventListener('keydown',e=>{
+  const h=innerHeight;
+  if(['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();deck.scrollBy({top:h,behavior:'smooth'});}
+  if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();deck.scrollBy({top:-h,behavior:'smooth'});}
+});
+</script>
+</body>
+</html>

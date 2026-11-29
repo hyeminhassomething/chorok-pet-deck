@@ -3,391 +3,732 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>초록반려 발표 슬라이드</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<title>초록반려 원물 토핑 발표</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap">
 <style>
-/* 레이아웃: 16:9 슬라이드를 가로로 넘기는 덱. 왼쪽 위 장 번호와 꼬리표, 큰 한 줄 메시지, 아래 근거. */
-:root{
-  color-scheme: light;
-  --green:#1B7A3E;      /* 초록마을 dark green (팀 양식 테마색) */
-  --lime:#8CC63F;       /* light green */
-  --deep:#2E3A32;       /* 짙은 바탕 */
-  --tint:#E4F2E1;       /* 옅은 초록 면 */
-  --paper:#FFFFFF;
-  --ink:#1F2A23;
-  --muted:#5F6B63;
-  --rule:#D3DCD5;
-  --base:#848E86;       /* 차트의 비교 기준(전체) */
-  --stage:#EEF3EE;
-  --display:"IBM Plex Sans KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{background:var(--stage);color:var(--ink);font-family:var(--body);word-break:keep-all;overflow-wrap:break-word;display:flex;flex-direction:column}
-.deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
-.deck::-webkit-scrollbar{display:none}
-.frame{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:grid;place-items:center;padding:12px 16px}
-.stage{width:min(100%,calc((100vh - 96px) * 16 / 9));width:min(100%,calc((100dvh - 96px) * 16 / 9));aspect-ratio:16/9;container-type:inline-size;box-shadow:0 6px 28px rgba(30,60,40,.14);border-radius:6px;overflow:hidden;background:var(--paper)}
-.slide{width:100%;height:100%;font-size:1.25cqw;padding:2.6em 3.2em 2em;display:flex;flex-direction:column;gap:1.1em;position:relative;background:var(--paper)}
-.slide.dark{background:var(--deep);color:#fff}
-.tag{display:flex;align-items:center;gap:.7em;font-size:.82em;font-weight:700;color:var(--green);letter-spacing:.02em}
-.tag b{display:inline-grid;place-items:center;min-width:1.9em;height:1.9em;padding:0 .4em;border-radius:1em;background:var(--green);color:#fff;font-family:var(--display)}
-.dark .tag{color:var(--lime)} .dark .tag b{background:var(--lime);color:var(--deep)}
-h2{font-family:var(--display);font-weight:700;font-size:2.15em;line-height:1.28;text-wrap:balance;letter-spacing:-.01em}
-h2 em{font-style:normal;color:var(--green)} .dark h2 em{color:var(--lime)}
-.lead{font-size:1.02em;color:var(--muted);line-height:1.6;max-width:46em}
-.dark .lead{color:#C9D6CC}
-.body{flex:1;min-height:0;display:grid;gap:1.6em;align-items:stretch}
-.c2{grid-template-columns:1.15fr 1fr} .c2b{grid-template-columns:1fr 1.15fr} .c3{grid-template-columns:repeat(3,1fr)}
-.src{font-size:.68em;color:var(--muted);line-height:1.5}
-.dark .src{color:#A9B8AD}
-.pageno{position:absolute;right:3.2em;bottom:1.9em;font-size:.7em;color:var(--muted);font-variant-numeric:tabular-nums}
-.panel{background:var(--tint);border-radius:.8em;padding:1.3em 1.5em;display:flex;flex-direction:column;gap:.7em}
-.panel.line{background:transparent;border:1px solid var(--rule)}
-.panel h3{font-family:var(--display);font-size:1.05em;font-weight:700;color:var(--green)}
-.panel p,.panel li{font-size:.92em;line-height:1.6}
-ul{list-style:none;display:flex;flex-direction:column;gap:.45em}
-ul.dot li{padding-left:1em;position:relative}
-ul.dot li::before{content:"";position:absolute;left:0;top:.62em;width:.38em;height:.38em;border-radius:50%;background:var(--green)}
-.big{font-family:var(--display);font-weight:700;font-size:4.6em;line-height:1;color:var(--green);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.big small{font-size:.36em;font-weight:600;margin-left:.15em}
-.cap{font-size:.88em;color:var(--muted);line-height:1.5}
-.sowhat{background:var(--green);color:#fff;border-radius:.7em;padding:.85em 1.3em;font-weight:500;font-size:.98em;line-height:1.5}
-.sowhat b{color:#E6F6C9}
-.chip{display:inline-block;border:1px solid var(--green);color:var(--green);border-radius:2em;padding:.22em .8em;font-size:.8em;font-weight:500;background:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:.45em}
-/* 막대 */
-.bars{display:flex;flex-direction:column;gap:.75em}
-.row{display:grid;grid-template-columns:6.2em 1fr;gap:.8em;align-items:center;font-size:.9em}
-.row .lab{font-weight:500}
-.pair{display:flex;flex-direction:column;gap:.22em}
-.bar{height:1.05em;border-radius:0 .28em .28em 0;background:var(--base);position:relative;min-width:2px}
-.bar.g{background:var(--green)}
-.bar span{position:absolute;left:calc(100% + .45em);top:50%;transform:translateY(-50%);font-size:.86em;white-space:nowrap;color:var(--ink);font-variant-numeric:tabular-nums}
-.legend{display:flex;gap:1.2em;font-size:.78em;color:var(--muted)}
-.legend i{display:inline-block;width:.9em;height:.9em;border-radius:.2em;background:var(--base);margin-right:.4em;vertical-align:-.1em}
-.legend i.g{background:var(--green)}
-/* 세로 막대 */
-.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4em;align-items:end;height:100%;border-bottom:2px solid var(--ink);padding:0 .6em}
-.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:.4em}
-.col .v{font-weight:700;font-size:.95em;font-variant-numeric:tabular-nums;text-align:center}
-.col .b{width:70%;background:var(--base);border-radius:.3em .3em 0 0}
-.col.on .b{background:var(--green)} .col.on .v{color:var(--green)}
-.colnames{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4em;padding:.5em .6em 0;font-size:.82em;text-align:center;color:var(--muted)}
-.colnames b{color:var(--green)}
-table{border-collapse:collapse;width:100%;font-size:.86em}
-th,td{text-align:left;padding:.55em .7em;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.45}
-th{font-weight:700;color:var(--green);border-bottom:2px solid var(--green)}
-/* 넘김 */
-.nav{flex:none;display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 16px 14px;font-size:14px;color:var(--muted)}
-.nav button{font:inherit;border:1px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:6px 16px;cursor:pointer}
-.nav button:hover{background:var(--tint)}
-.nav button:focus-visible,.deck:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-.nav output{min-width:5em;text-align:center;font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion:no-preference){.deck{scroll-behavior:smooth}}
+@font-face{font-family:'SEBANG Gothic';font-weight:400;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2104@1.0/SEBANG_Gothic_Regular.woff') format('woff');}
+@font-face{font-family:'SEBANG Gothic';font-weight:700;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2104@1.0/SEBANG_Gothic_Bold.woff') format('woff');}
+*{box-sizing:border-box}
+html,body{margin:0;background:#2E3A32;}
+.deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;}
+.frame{height:100vh;display:flex;align-items:center;justify-content:center;scroll-snap-align:start;padding:1.5vh 1.5vw;}
+.stage{position:relative;width:min(97vw,calc(97vh * 16 / 9));aspect-ratio:16/9;container-type:inline-size;overflow:hidden;word-break:keep-all;line-height:1.25;}
+.sh{position:absolute;}
+.tx{position:absolute;display:flex;flex-direction:column;white-space:pre-wrap;}
+.tx>div{width:100%;}
+.tb{position:absolute;border-collapse:collapse;table-layout:fixed;}
+.tb td{padding:0 0.9cqw;border-bottom:1px solid #BDB9AE;vertical-align:middle;white-space:pre-wrap;}
+.hint{position:fixed;right:14px;bottom:10px;color:#cfd8cf;font:12px 'Pretendard',sans-serif;opacity:.7}
+@media print{html,body{background:#fff}.deck{height:auto;overflow:visible}.frame{height:auto;padding:0;page-break-after:always}.stage{width:100vw}.hint{display:none}}
 </style>
 </head>
 <body>
-<main class="deck" id="deck" tabindex="0" aria-label="초록반려 슬라이드">
+<main class="deck" id="deck">
+<section class="frame" id="s1"><div class="stage" style="background:#F6F4F0">
+<div class="sh" style="left:51.751%;top:-21.333%;width:78.002%;height:138.667%;background:#91E092;border-radius:50%;"></div>
+<div class="sh" style="left:60.002%;top:16.000%;width:37.501%;height:66.667%;background:#E5E1D7;border-radius:50%;border:0.625cqw solid #FFFFFF;box-sizing:border-box;"></div>
+<div class="tx" style="left:60.002%;top:16.000%;width:37.501%;height:66.667%;font-size:1.875cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>[사진 자리]</div></div>
+<div class="tx" style="left:6.750%;top:13.333%;width:45.001%;height:34.667%;font-size:6.875cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:flex-start;text-align:left;"><div><span style="background:#D9F56B;font-weight:700;">초록반려</span><span style="font-weight:700;"><br>원물 토핑</span></div></div>
+<div class="tx" style="left:6.750%;top:49.333%;width:45.001%;height:12.000%;font-size:1.875cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:left;"><div>먹던 사료 위에 얹는 원물 한 가지,<br>매장 단골의 반려견부터 시작합니다.</div></div>
+<div class="tx" style="left:6.750%;top:73.333%;width:37.501%;height:5.333%;font-size:1.563cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>초록마을 × CODE 산학협력 6조</div></div>
+<div class="sh" style="left:6.750%;top:79.333%;width:27.001%;height:0.001%;border-top:1px solid #111111;background:none;"></div>
+<div class="tx" style="left:6.750%;top:80.667%;width:37.501%;height:9.333%;font-size:1.354cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:left;"><div>2026년 12월 4일<br>[팀원 이름]</div></div>
+</div></section>
 
-<!-- 0 간지 -->
-<section class="frame"><div class="stage"><div class="slide dark" style="justify-content:center;gap:1.6em">
-  <div class="tag"><b>Ⅱ</b>초록반려</div>
-  <h2 style="font-size:3em">가족의 먹거리를 고르던 손으로,<br><em>이제 개 밥도 고른다</em></h2>
-  <p class="lead">누가 사는지에서 시작해 무엇을, 어떻게 알릴지까지 여섯 걸음으로 갑니다.</p>
-  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:.7em;margin-top:.6em">
-    <div class="step"><b>1</b>회생 중에도 오는 사람</div>
-    <div class="step"><b>2</b>그 사람은 3050 보호자</div>
-    <div class="step"><b>3</b>보호의 범위가 개까지</div>
-    <div class="step"><b>4</b>고급화의 빈자리</div>
-    <div class="step"><b>5</b>단골이 먼저 담았다</div>
-    <div class="step"><b>6</b>묻는 말에 답한다</div>
-  </div>
-  <style>.step{border-top:2px solid var(--lime);padding-top:.7em;font-size:.86em;line-height:1.45;color:#E7EFE8}.step b{display:block;font-family:var(--display);color:var(--lime);font-size:1.5em;margin-bottom:.15em}</style>
-  <div class="pageno" style="color:#A9B8AD">0 / 10</div>
-</div></div></section>
+<section class="frame" id="s2"><div class="stage" style="background:#F6F4F0">
+<div class="tx" style="left:0.000%;top:9.333%;width:100.000%;height:10.667%;font-size:3.333cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;"><div>오늘의 발표 순서</div></div>
+<div class="sh" style="left:9.000%;top:57.333%;width:81.752%;height:0.001%;border-top:1px solid #111111;background:none;"></div>
+<div class="sh" style="left:12.750%;top:25.333%;width:12.750%;height:22.667%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:12.750%;top:25.333%;width:12.750%;height:22.667%;font-size:3.542cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>03</div></div>
+<div class="sh" style="left:18.675%;top:56.533%;width:0.900%;height:1.600%;background:#111111;border-radius:50%;"></div>
+<div class="tx" style="left:10.125%;top:61.333%;width:18.000%;height:6.000%;font-size:1.771cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>초록마을 내부 분석</div></div>
+<div class="tx" style="left:10.125%;top:68.000%;width:18.000%;height:10.667%;font-size:1.302cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>고객 진단 · 반려 영수증<br>장바구니 · 타깃</div></div>
+<div class="sh" style="left:29.101%;top:25.333%;width:12.750%;height:22.667%;background:#CFF0CB;border-radius:50%;"></div>
+<div class="tx" style="left:29.101%;top:25.333%;width:12.750%;height:22.667%;font-size:3.542cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>04</div></div>
+<div class="sh" style="left:35.026%;top:56.533%;width:0.900%;height:1.600%;background:#111111;border-radius:50%;"></div>
+<div class="tx" style="left:26.476%;top:61.333%;width:18.000%;height:6.000%;font-size:1.771cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>외부 시장 분석</div></div>
+<div class="tx" style="left:26.476%;top:68.000%;width:18.000%;height:10.667%;font-size:1.302cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>펫푸드 시장 · 가격 사다리<br>2030 보호자 · SWOT</div></div>
+<div class="sh" style="left:45.451%;top:25.333%;width:12.750%;height:22.667%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:45.451%;top:25.333%;width:12.750%;height:22.667%;font-size:3.542cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>05</div></div>
+<div class="sh" style="left:51.376%;top:56.533%;width:0.900%;height:1.600%;background:#111111;border-radius:50%;"></div>
+<div class="tx" style="left:42.826%;top:61.333%;width:18.000%;height:6.000%;font-size:1.771cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>상품 라인업</div></div>
+<div class="tx" style="left:42.826%;top:68.000%;width:18.000%;height:10.667%;font-size:1.302cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>원물 토핑 정의 · 초록베베<br>상품군 · 가격 · 진열</div></div>
+<div class="sh" style="left:61.802%;top:25.333%;width:12.750%;height:22.667%;background:#CFF0CB;border-radius:50%;"></div>
+<div class="tx" style="left:61.802%;top:25.333%;width:12.750%;height:22.667%;font-size:3.542cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>06</div></div>
+<div class="sh" style="left:67.727%;top:56.533%;width:0.900%;height:1.600%;background:#111111;border-radius:50%;"></div>
+<div class="tx" style="left:59.176%;top:61.333%;width:18.000%;height:6.000%;font-size:1.771cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>마케팅</div></div>
+<div class="tx" style="left:59.176%;top:68.000%;width:18.000%;height:10.667%;font-size:1.302cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>키워드 · IMC<br>동네 커뮤니티 · 펫페어</div></div>
+<div class="sh" style="left:78.152%;top:25.333%;width:12.750%;height:22.667%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:78.152%;top:25.333%;width:12.750%;height:22.667%;font-size:3.542cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>07</div></div>
+<div class="sh" style="left:84.077%;top:56.533%;width:0.900%;height:1.600%;background:#111111;border-radius:50%;"></div>
+<div class="tx" style="left:75.527%;top:61.333%;width:18.000%;height:6.000%;font-size:1.771cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>검증과 예산</div></div>
+<div class="tx" style="left:75.527%;top:68.000%;width:18.000%;height:10.667%;font-size:1.302cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>파일럿 6곳 · 판정 기준<br>500만 원 이내</div></div>
+<div class="tx" style="left:91.502%;top:94.400%;width:5.250%;height:4.000%;font-size:1.146cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div>2</div></div>
+</div></section>
 
-<!-- 1 장면 -->
-<section class="frame"><div class="stage"><div class="slide">
-  <div class="tag"><b>1</b>장면 <span class="chip">공통 도입으로 제안</span></div>
-  <h2>회생절차 중에도 <em>일주일에 두세 번</em> 매장에 오는 사람이 있다</h2>
-  <div class="body c2">
-    <div class="panel" style="justify-content:center;gap:1em">
-      <p style="font-family:var(--display);font-size:1.7em;font-weight:600;line-height:1.45;color:var(--deep)">“이유식 만들 때부터 왔으니 벌써 7~8년이 됐네요.”</p>
-      <p class="cap">서울 장안동 매장의 41세 단골. 큰아이가 여덟 살이다.<br>주간경향, 2026년 4월 27일</p>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:.9em;justify-content:center">
-      <div class="panel line"><h3>이 사람이 보여 주는 것</h3>
-        <ul class="dot">
-          <li>아이 먹거리 때문에 들어왔고, 아이가 큰 뒤에도 남았다</li>
-          <li>가격이 조금 높아도 가족이 먹는 것은 여기서 산다</li>
-          <li>30대에 들어와 40대가 된 단골. 3050 보호자의 실제 얼굴이다</li>
-        </ul></div>
-      <div class="sowhat">초록반려는 새 손님을 찾는 일이 아니다. <b>이미 오는 사람의 장바구니에 한 가지를 더하는 일</b>이다.</div>
-    </div>
-  </div>
-  <p class="src">출처: 주간경향 「물린 돈 260억, 회사를 통째로 사기로 했다…‘초록마을’ 구출작전」(2026-04-27). 기사 속 고객은 반려동물을 언급하지 않았다. 단골의 모습을 보여 주는 장면으로만 쓴다.</p>
-  <div class="pageno">1 / 10</div>
-</div></div></section>
+<section class="frame" id="s3"><div class="stage" style="background:#F6F4F0">
+<div class="sh" style="left:4.650%;top:0.000%;width:0.001%;height:100.000%;border-left:1px solid #111111;background:none;"></div>
+<div class="sh" style="left:0.975%;top:3.600%;width:2.850%;height:5.067%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:0.750%;top:4.000%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>03</div></div>
+<div class="tx" style="left:0.750%;top:9.600%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>04</div></div>
+<div class="tx" style="left:0.750%;top:15.200%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>05</div></div>
+<div class="tx" style="left:0.750%;top:20.800%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>06</div></div>
+<div class="tx" style="left:0.750%;top:26.400%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>07</div></div>
+<div class="tx" style="left:-2.850%;top:86.000%;width:10.500%;height:4.000%;transform:rotate(270deg);font-size:0.938cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>내부 분석</div></div>
+<div class="tx" style="left:9.750%;top:5.067%;width:15.000%;height:4.000%;font-size:1.354cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>3.1</div></div>
+<div class="tx" style="left:9.750%;top:9.067%;width:86.252%;height:9.600%;font-size:3.125cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:left;"><div>30대는 와도 남지 않고, 50·60대는 남는다</div></div>
+<div class="tx" style="left:9.750%;top:18.933%;width:86.252%;height:6.667%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>30대 신규 회원의 재구매는 <span style="background:#D9F56B;font-weight:700;">1년 뒤 11.0%</span>로 떨어진다. 60세 이상은 연 12회 이상 구매 고객이 <span style="background:#D9F56B;font-weight:700;">30.2%</span>다.</div></div>
+<div class="tx" style="left:9.750%;top:94.400%;width:79.502%;height:4.000%;font-size:0.990cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>출처: 회원 코호트 잔존 · 구매 빈도, 2023-11~2026-10</div></div>
+<div class="tx" style="left:91.502%;top:94.400%;width:5.250%;height:4.000%;font-size:1.146cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div>3</div></div>
+<div class="tx" style="left:9.750%;top:28.000%;width:52.501%;height:4.000%;font-size:1.250cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>표 1. 연령대별 재구매 잔존과 구매 빈도</div></div>
+<table class="tb" style="left:9.750%;top:32.667%;width:86.252%;"><colgroup><col style="width:16.52%"><col style="width:11.74%"><col style="width:11.74%"><col style="width:11.74%"><col style="width:11.74%"><col style="width:20.00%"><col style="width:16.52%"></colgroup><tr style="height:4.650cqw"><td style="font-size:1.458cqw;text-align:left;background:#91E092;font-family:'SEBANG Gothic','Pretendard',sans-serif;font-weight:700;">연령대</td><td style="font-size:1.458cqw;text-align:center;background:#91E092;font-family:'SEBANG Gothic','Pretendard',sans-serif;font-weight:700;">1개월</td><td style="font-size:1.458cqw;text-align:center;background:#91E092;font-family:'SEBANG Gothic','Pretendard',sans-serif;font-weight:700;">3개월</td><td style="font-size:1.458cqw;text-align:center;background:#91E092;font-family:'SEBANG Gothic','Pretendard',sans-serif;font-weight:700;">6개월</td><td style="font-size:1.458cqw;text-align:center;background:#91E092;font-family:'SEBANG Gothic','Pretendard',sans-serif;font-weight:700;">12개월</td><td style="font-size:1.458cqw;text-align:center;background:#91E092;font-family:'SEBANG Gothic','Pretendard',sans-serif;font-weight:700;">연 12회 이상 비중</td><td style="font-size:1.458cqw;text-align:center;background:#91E092;font-family:'SEBANG Gothic','Pretendard',sans-serif;font-weight:700;">연 구매액</td></tr><tr style="height:4.650cqw"><td style="font-size:1.563cqw;text-align:left;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:700;">30~39세</td><td style="font-size:1.563cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">44.2%</td><td style="font-size:1.563cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">28.3%</td><td style="font-size:1.563cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">20.2%</td><td style="font-size:1.563cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;"><span style="background:#D9F56B;font-weight:700;">11.0%</span></td><td style="font-size:1.563cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">16.7%</td><td style="font-size:1.563cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">18.3만 원</td></tr><tr style="height:4.650cqw"><td style="font-size:1.563cqw;text-align:left;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:700;">40~49세</td><td style="font-size:1.563cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">30.9%</td><td style="font-size:1.563cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">19.8%</td><td style="font-size:1.563cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">15.2%</td><td style="font-size:1.563cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">10.2%</td><td style="font-size:1.563cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">16.0%</td><td style="font-size:1.563cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">21.9만 원</td></tr><tr style="height:4.650cqw"><td style="font-size:1.563cqw;text-align:left;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:700;">50~59세</td><td style="font-size:1.563cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">33.1%</td><td style="font-size:1.563cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">20.5%</td><td style="font-size:1.563cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">15.7%</td><td style="font-size:1.563cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">12.5%</td><td style="font-size:1.563cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">22.0%</td><td style="font-size:1.563cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">34.2만 원</td></tr><tr style="height:4.650cqw"><td style="font-size:1.563cqw;text-align:left;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:700;">60세 이상</td><td style="font-size:1.563cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">39.7%</td><td style="font-size:1.563cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">24.4%</td><td style="font-size:1.563cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">19.2%</td><td style="font-size:1.563cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">15.5%</td><td style="font-size:1.563cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;"><span style="background:#D9F56B;font-weight:700;">30.2%</span></td><td style="font-size:1.563cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;"><span style="background:#D9F56B;font-weight:700;">48.0만 원</span></td></tr></table>
+<div class="sh" style="left:9.750%;top:76.267%;width:42.001%;height:5.600%;background:#CFF0CB;border-radius:1.575cqw;"></div>
+<div class="tx" style="left:9.750%;top:76.267%;width:42.001%;height:5.600%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>30대: 연령 확인 신규 회원의 52.2%, 매출 비중은 8.7%</div></div>
+<div class="sh" style="left:54.001%;top:76.267%;width:42.001%;height:5.600%;background:#CFF0CB;border-radius:1.575cqw;"></div>
+<div class="tx" style="left:54.001%;top:76.267%;width:42.001%;height:5.600%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>50대 이상: 연령 확인 회원 매출의 66.3%</div></div>
+<div class="sh" style="left:9.750%;top:84.000%;width:86.252%;height:8.267%;background:#FFFFFF;border-radius:2.325cqw;"></div>
+<div class="tx" style="left:11.250%;top:84.000%;width:83.252%;height:8.267%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>남는 고객에게는 <span style="background:#D9F56B;font-weight:700;">살 것을 더하고</span>, 떠나는 고객에게는 남을 이유를 만든다</div></div>
+</div></section>
 
-<!-- 2 고객 -->
-<section class="frame"><div class="stage"><div class="slide">
-  <div class="tag"><b>2</b>고객</div>
-  <h2>반려 상품을 산 4건 중 3건은 <em>3050 보호자</em>였다</h2>
-  <div class="body c2b">
-    <div style="display:flex;flex-direction:column;gap:1em;justify-content:center">
-      <div><div class="big">74.5<small>%</small></div>
-        <p class="cap">반려 구매 영수증 중 30~50대 비중.<br>같은 기간 전체 영수증에서는 60.5%다.</p></div>
-      <div class="panel"><h3>따로 사러 오지 않고, 장 보며 담았다</h3>
-        <ul class="dot">
-          <li>반려 영수증 평균 44,650원. 전체 평균은 약 22,000원</li>
-          <li>72.1%가 다른 상품과 함께 샀다</li>
-          <li>80g 8,000~10,000원 간식이 거의 정가에 팔렸다</li>
-        </ul></div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:.9em;justify-content:center">
-      <div class="legend"><span><i class="g"></i>반려 구매 영수증</span><span><i></i>전체 영수증</span></div>
-      <div class="bars" id="ageBars"></div>
-      <p class="cap">50대가 끌고 간다. 40대는 평균 수준이고, 30대는 매장에서 평균보다 덜 산다. 그래서 핵심은 50대, 넓혀 갈 층은 30~40대로 잡는다.</p>
-    </div>
-  </div>
-  <p class="src">출처: 초록마을 직영 영수증 2024-12-21~2026-10, 반려 구매 4,372건. 연령 비중은 연령이 확인된 회원 기준(미상·비회원 제외). 6조 집계.</p>
-  <div class="pageno">2 / 10</div>
-</div></div></section>
+<section class="frame" id="s4"><div class="stage" style="background:#F6F4F0">
+<div class="sh" style="left:4.650%;top:0.000%;width:0.001%;height:100.000%;border-left:1px solid #111111;background:none;"></div>
+<div class="sh" style="left:0.975%;top:3.600%;width:2.850%;height:5.067%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:0.750%;top:4.000%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>03</div></div>
+<div class="tx" style="left:0.750%;top:9.600%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>04</div></div>
+<div class="tx" style="left:0.750%;top:15.200%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>05</div></div>
+<div class="tx" style="left:0.750%;top:20.800%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>06</div></div>
+<div class="tx" style="left:0.750%;top:26.400%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>07</div></div>
+<div class="tx" style="left:-2.850%;top:86.000%;width:10.500%;height:4.000%;transform:rotate(270deg);font-size:0.938cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>내부 분석</div></div>
+<div class="tx" style="left:9.750%;top:5.067%;width:15.000%;height:4.000%;font-size:1.354cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>3.2</div></div>
+<div class="tx" style="left:9.750%;top:9.067%;width:86.252%;height:9.600%;font-size:3.125cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:left;"><div>과거 반려 상품은 50대 단골이 두 배 장바구니로 샀다</div></div>
+<div class="tx" style="left:9.750%;top:94.400%;width:79.502%;height:4.000%;font-size:0.990cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>출처: 직영 영수증 · 온라인 주문 영수증 2025.1~8 (반려 재입고 중단 전). 연령은 결제 회원 나이</div></div>
+<div class="tx" style="left:91.502%;top:94.400%;width:5.250%;height:4.000%;font-size:1.146cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div>4</div></div>
+<div class="tx" style="left:9.750%;top:20.000%;width:48.001%;height:12.000%;font-size:1.563cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:left;"><div>2024년 12월부터 외부 브랜드 반려 상품 8종을 팔았다.<br>영수증은 <span style="background:#D9F56B;font-weight:700;">50대 평균의 2배</span>, 4건 중 3건은 함께 구매였다.</div></div>
+<div class="sh" style="left:9.750%;top:36.667%;width:45.001%;height:12.267%;background:#FFFFFF;border-radius:3.450cqw;"></div>
+<div class="sh" style="left:10.650%;top:38.133%;width:5.250%;height:9.333%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:17.250%;top:36.667%;width:21.751%;height:12.267%;font-size:1.510cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>매장 반려 구매자 중 50대</div></div>
+<div class="tx" style="left:36.751%;top:36.667%;width:16.875%;height:12.267%;font-size:1.250cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div><span style="background:#D9F56B;font-weight:700;font-size:2.500cqw;font-family:'SEBANG Gothic','Pretendard',sans-serif;">30%</span><span style="font-size:1.250cqw;color:#6B6B66;">  전체 18%</span></div></div>
+<div class="sh" style="left:9.750%;top:51.333%;width:45.001%;height:12.267%;background:#FFFFFF;border-radius:3.450cqw;"></div>
+<div class="sh" style="left:10.650%;top:52.800%;width:5.250%;height:9.333%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:17.250%;top:51.333%;width:21.751%;height:12.267%;font-size:1.510cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>다른 상품과 함께 구매</div></div>
+<div class="tx" style="left:36.751%;top:51.333%;width:16.875%;height:12.267%;font-size:1.250cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div><span style="background:#D9F56B;font-weight:700;font-size:2.500cqw;font-family:'SEBANG Gothic','Pretendard',sans-serif;">74%</span><span style="font-size:1.250cqw;color:#6B6B66;"></span></div></div>
+<div class="sh" style="left:9.750%;top:66.000%;width:45.001%;height:12.267%;background:#FFFFFF;border-radius:3.450cqw;"></div>
+<div class="sh" style="left:10.650%;top:67.467%;width:5.250%;height:9.333%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:17.250%;top:66.000%;width:21.751%;height:12.267%;font-size:1.510cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>온라인 반려 구매자 중 20·30대</div></div>
+<div class="tx" style="left:36.751%;top:66.000%;width:16.875%;height:12.267%;font-size:1.250cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div><span style="background:#D9F56B;font-weight:700;font-size:2.500cqw;font-family:'SEBANG Gothic','Pretendard',sans-serif;">18%</span><span style="font-size:1.250cqw;color:#6B6B66;">  매장 5%</span></div></div>
+<div class="sh" style="left:60.002%;top:52.000%;width:16.500%;height:48.000%;background:#E5E1D7;border-radius:2.751cqw 2.751cqw 0 0;"></div>
+<div class="tx" style="left:60.002%;top:55.333%;width:16.500%;height:8.000%;font-size:2.396cqw;color:#6B6B66;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;"><div>24,738원</div></div>
+<div class="tx" style="left:60.002%;top:86.000%;width:16.500%;height:8.000%;font-size:1.250cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>매장 50대<br>전체 영수증 평균</div></div>
+<div class="sh" style="left:78.752%;top:17.333%;width:18.000%;height:82.667%;background:#91E092;border-radius:3.001cqw 3.001cqw 0 0;"></div>
+<div class="tx" style="left:78.752%;top:22.000%;width:18.000%;height:10.667%;font-size:3.229cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>49,700원</div></div>
+<div class="tx" style="left:78.752%;top:86.000%;width:18.000%;height:8.000%;font-size:1.250cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>매장 50대<br>반려 영수증 평균</div></div>
+<div class="tx" style="left:60.002%;top:42.667%;width:16.500%;height:7.333%;font-size:1.146cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:left;"><div>그림 1. 매장 50대<br>영수증 평균 금액</div></div>
+</div></section>
 
-<!-- 3 시장 -->
-<section class="frame"><div class="stage"><div class="slide">
-  <div class="tag"><b>3</b>시장</div>
-  <h2>보호의 범위가 개까지 넓어진다. <em>개는 늘지 않고 나이가 든다</em></h2>
-  <div class="body c3">
-    <div class="panel line"><div class="big" style="font-size:3.2em">556<small>만</small> → 546<small>만</small></div>
-      <h3>반려견 수는 처음으로 줄었다</h3><p>2024년 조사에서 첫 감소. 시장은 마릿수로 크지 않는다.</p></div>
-    <div class="panel"><div class="big" style="font-size:3.2em">84.7<small>%</small></div>
-      <h3>노령견 가구는 무언가를 바꾼다</h3><p>가장 많이 하는 일이 사료 교체(50.4%), 그다음이 영양제(42.0%)다. 9세 이상 반려견은 26.8%.</p></div>
-    <div class="panel line"><div class="big" style="font-size:3.2em">1.33<small>조</small> → 2.36<small>조</small></div>
-      <h3>그런데 펫푸드 시장은 커진다</h3><p>2018년에서 2024년까지 연평균 10.3% 성장. 같은 개에게 더 좋은 것을 먹이는 돈이다.</p></div>
-  </div>
-  <div class="sowhat">가족의 먹거리를 고르던 3050 보호자에게, <b>나이 든 개의 밥</b>이 새로 고를 것이 됐다.</div>
-  <p class="src">출처: KB경영연구소 한국 반려동물 보고서(데일리벳·코메디닷컴 인용), 이투데이, 한국농촌경제연구원 R2025-12(데일리벳 인용). 노령견 가구 수치는 2021년 조사.</p>
-  <div class="pageno">3 / 10</div>
-</div></div></section>
+<section class="frame" id="s5"><div class="stage" style="background:#F6F4F0">
+<div class="sh" style="left:4.650%;top:0.000%;width:0.001%;height:100.000%;border-left:1px solid #111111;background:none;"></div>
+<div class="sh" style="left:0.975%;top:3.600%;width:2.850%;height:5.067%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:0.750%;top:4.000%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>03</div></div>
+<div class="tx" style="left:0.750%;top:9.600%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>04</div></div>
+<div class="tx" style="left:0.750%;top:15.200%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>05</div></div>
+<div class="tx" style="left:0.750%;top:20.800%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>06</div></div>
+<div class="tx" style="left:0.750%;top:26.400%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>07</div></div>
+<div class="tx" style="left:-2.850%;top:86.000%;width:10.500%;height:4.000%;transform:rotate(270deg);font-size:0.938cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>내부 분석</div></div>
+<div class="tx" style="left:9.750%;top:5.067%;width:15.000%;height:4.000%;font-size:1.354cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>3.3</div></div>
+<div class="tx" style="left:9.750%;top:9.067%;width:86.252%;height:9.600%;font-size:3.125cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:left;"><div>수요는 있었고, 공급이 끊겼다</div></div>
+<div class="tx" style="left:9.750%;top:18.933%;width:86.252%;height:6.667%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>반려 영수증 4건 중 1건은 반려 상품만 사러 온 방문이었다. 판매는 <span style="background:#D9F56B;font-weight:700;">입고가 끊긴 뒤</span>에 줄었다.</div></div>
+<div class="tx" style="left:9.750%;top:94.400%;width:79.502%;height:4.000%;font-size:0.990cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>출처: 직영 영수증 2025.1~8 · 매장 입출고 자료 2024.12~2026.10 (재고는 입출고로 다시 만든 추정치)</div></div>
+<div class="tx" style="left:91.502%;top:94.400%;width:5.250%;height:4.000%;font-size:1.146cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div>5</div></div>
+<div class="sh" style="left:11.250%;top:30.667%;width:24.751%;height:44.000%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:11.250%;top:36.667%;width:24.751%;height:17.333%;font-size:6.875cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>26%</div></div>
+<div class="tx" style="left:11.250%;top:53.333%;width:24.751%;height:5.333%;font-size:1.563cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>반려만 사러 온 영수증</div></div>
+<div class="tx" style="left:9.000%;top:76.000%;width:29.251%;height:4.667%;font-size:1.302cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>소분류 46개 중 3위 (중앙값 18%)</div></div>
+<div class="tx" style="left:45.001%;top:28.000%;width:37.501%;height:4.000%;font-size:1.250cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>그림 2. 반려 상품 월 입고 수량</div></div>
+<div class="sh" style="left:46.501%;top:40.667%;width:9.750%;height:33.333%;background:#E5E1D7;border-radius:1.625cqw 1.625cqw 0 0;"></div>
+<div class="tx" style="left:45.001%;top:34.000%;width:12.750%;height:6.000%;font-size:1.979cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>287개</div></div>
+<div class="tx" style="left:45.001%;top:74.667%;width:12.750%;height:4.667%;font-size:1.302cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>2025.8</div></div>
+<div class="sh" style="left:59.626%;top:67.333%;width:9.750%;height:6.667%;background:#91E092;border-radius:0.625cqw 0.625cqw 0 0;"></div>
+<div class="tx" style="left:58.126%;top:60.667%;width:12.750%;height:6.000%;font-size:1.979cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div><span style="background:#D9F56B;font-weight:700;">35개</span></div></div>
+<div class="tx" style="left:58.126%;top:74.667%;width:12.750%;height:4.667%;font-size:1.302cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>2025.9</div></div>
+<div class="sh" style="left:72.752%;top:72.933%;width:9.750%;height:1.067%;background:#91E092;border-radius:0.100cqw 0.100cqw 0 0;"></div>
+<div class="tx" style="left:71.252%;top:66.267%;width:12.750%;height:6.000%;font-size:1.979cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div><span style="background:#D9F56B;font-weight:700;">0개</span></div></div>
+<div class="tx" style="left:71.252%;top:74.667%;width:12.750%;height:4.667%;font-size:1.302cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>2026.2~</div></div>
+<div class="sh" style="left:84.002%;top:36.000%;width:12.750%;height:33.333%;background:#FFFFFF;border-radius:1.875cqw;"></div>
+<div class="tx" style="left:84.002%;top:37.333%;width:12.750%;height:4.667%;font-size:1.302cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>결품 비율</div></div>
+<div class="tx" style="left:84.002%;top:42.000%;width:12.750%;height:8.000%;font-size:2.500cqw;color:#6B6B66;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;"><div>2%</div></div>
+<div class="sh" style="left:88.877%;top:50.000%;width:3.000%;height:5.333%;background:#91E092;clip-path:polygon(25% 0,75% 0,75% 50%,100% 50%,50% 100%,0 50%,25% 50%);"></div>
+<div class="tx" style="left:84.002%;top:56.000%;width:12.750%;height:9.333%;font-size:3.333cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;"><div><span style="background:#D9F56B;font-weight:700;">86%</span></div></div>
+<div class="sh" style="left:9.750%;top:84.000%;width:86.252%;height:8.267%;background:#FFFFFF;border-radius:2.325cqw;"></div>
+<div class="tx" style="left:11.250%;top:84.000%;width:83.252%;height:8.267%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>'반려는 안 팔린다'가 아니라 <span style="background:#D9F56B;font-weight:700;">'공급이 끊겨 못 팔았다'</span> → 다시 시험할 가치가 있다</div></div>
+</div></section>
 
-<!-- 4 고급화 -->
-<section class="frame"><div class="stage"><div class="slide">
-  <div class="tag"><b>4</b>경쟁</div>
-  <h2>시장은 고급화로 답했다. <em>내용은 가져오고, 방식은 뺀다</em></h2>
-  <div class="body c2" style="grid-template-columns:1fr 1fr">
-    <div class="panel"><h3>가져올 것: 고급화의 내용</h3>
-      <ul class="dot">
-        <li><b>원료가 보인다.</b> 무엇이 얼마나 들었는지 앞면에 적는다</li>
-        <li><b>노령견에 맞춘다.</b> 이가 약해도 먹는 부드러운 입자</li>
-        <li><b>안심할 수 있다.</b> 초록마을이 사람 먹거리로 고르던 원물</li>
-      </ul>
-      <div class="chips" style="margin-top:.3em"><span class="chip">노령견 세분화</span><span class="chip">초개인화</span><span class="chip">휴먼그레이드</span></div>
-      <p class="cap">풀무원·대상 등 대기업이 7세 이상 제품을 내고, 진단형 맞춤 화식이 늘고 있다.</p></div>
-    <div class="panel line"><h3 style="color:var(--muted)">뺄 것: 고급화의 방식</h3>
-      <ul class="dot">
-        <li>진단 키트와 설문. 비용이 크고 표시 규제에 걸리기 쉽다</li>
-        <li>정기배송 전용. 매장에서 장 보는 고객과 맞지 않는다</li>
-        <li>사료 전량 교체. 하루 약 2,600원이 든다</li>
-        <li>‘사람이 먹는 그대로’ 표현. 2028년부터 입증해야 쓸 수 있다</li>
-      </ul></div>
-  </div>
-  <div class="sowhat">우리 자리는 <b>매일 먹일 수 있는 프리미엄</b>이다. 사료는 그대로 두고 한 숟갈만 얹는다.</div>
-  <p class="src">출처: 이투데이·인사이트(노령견 제품), 각 브랜드 공식몰(2026-11 조회), 사료 등의 기준 및 규격 별표 15의2(2028-09 시행 예정).</p>
-  <div class="pageno">4 / 10</div>
-</div></div></section>
+<section class="frame" id="s6"><div class="stage" style="background:#F6F4F0">
+<div class="sh" style="left:4.650%;top:0.000%;width:0.001%;height:100.000%;border-left:1px solid #111111;background:none;"></div>
+<div class="sh" style="left:0.975%;top:3.600%;width:2.850%;height:5.067%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:0.750%;top:4.000%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>03</div></div>
+<div class="tx" style="left:0.750%;top:9.600%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>04</div></div>
+<div class="tx" style="left:0.750%;top:15.200%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>05</div></div>
+<div class="tx" style="left:0.750%;top:20.800%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>06</div></div>
+<div class="tx" style="left:0.750%;top:26.400%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>07</div></div>
+<div class="tx" style="left:-2.850%;top:86.000%;width:10.500%;height:4.000%;transform:rotate(270deg);font-size:0.938cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>내부 분석</div></div>
+<div class="tx" style="left:9.750%;top:5.067%;width:15.000%;height:4.000%;font-size:1.354cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>3.4</div></div>
+<div class="tx" style="left:9.750%;top:9.067%;width:86.252%;height:9.600%;font-size:3.125cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:left;"><div>같이 담은 것은 닭가슴살, 타깃은 두 층으로</div></div>
+<div class="tx" style="left:9.750%;top:18.933%;width:86.252%;height:6.667%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>장바구니 크기와 나이를 맞춰 비교하면 반려 장바구니에만 뚜렷한 원물은 <span style="background:#D9F56B;font-weight:700;">닭가슴살·닭안심</span> 하나다.</div></div>
+<div class="tx" style="left:9.750%;top:94.400%;width:79.502%;height:4.000%;font-size:0.990cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>출처: 직영 영수증 2025.1~8, 반려 영수증 3,345건. 배수 = 연령대·담은 상품 수가 같은 일반 영수증 대비 · 2026 케이펫페어 서울 결과보고서</div></div>
+<div class="tx" style="left:91.502%;top:94.400%;width:5.250%;height:4.000%;font-size:1.146cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div>6</div></div>
+<div class="tx" style="left:9.750%;top:28.000%;width:37.501%;height:4.000%;font-size:1.250cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>그림 3. 반려 장바구니 동반 구매 배수</div></div>
+<div class="sh" style="left:11.250%;top:40.000%;width:9.750%;height:34.667%;background:#91E092;border-radius:1.625cqw 1.625cqw 0 0;"></div>
+<div class="tx" style="left:9.750%;top:33.333%;width:12.750%;height:6.000%;font-size:2.292cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div><span style="background:#D9F56B;font-weight:700;">2.14배</span></div></div>
+<div class="tx" style="left:9.375%;top:75.333%;width:13.500%;height:4.667%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>닭가슴살·닭안심</div></div>
+<div class="sh" style="left:23.626%;top:58.667%;width:9.750%;height:16.000%;background:#E5E1D7;border-radius:1.500cqw 1.500cqw 0 0;"></div>
+<div class="tx" style="left:22.126%;top:52.000%;width:12.750%;height:6.000%;font-size:1.667cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>0.99배</div></div>
+<div class="tx" style="left:21.751%;top:75.333%;width:13.500%;height:4.667%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>단호박</div></div>
+<div class="sh" style="left:36.001%;top:59.733%;width:9.750%;height:14.933%;background:#E5E1D7;border-radius:1.400cqw 1.400cqw 0 0;"></div>
+<div class="tx" style="left:34.501%;top:53.067%;width:12.750%;height:6.000%;font-size:1.667cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>0.92배</div></div>
+<div class="tx" style="left:34.126%;top:75.333%;width:13.500%;height:4.667%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>다짐육</div></div>
+<div class="sh" style="left:51.751%;top:29.333%;width:44.251%;height:23.333%;background:#FFFFFF;border-radius:1.500cqw;"></div>
+<div class="sh" style="left:53.251%;top:32.000%;width:7.125%;height:5.600%;background:#91E092;border-radius:1.575cqw;"></div>
+<div class="tx" style="left:53.251%;top:32.000%;width:7.125%;height:5.600%;font-size:1.354cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>핵심</div></div>
+<div class="tx" style="left:61.502%;top:31.600%;width:33.001%;height:6.400%;font-size:1.979cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>매장 단골 50대 보호자</div></div>
+<div class="tx" style="left:53.251%;top:38.933%;width:41.251%;height:8.000%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:left;"><div>반려 구매 1위 연령 (30%, 전체 18%)<br>영수증 평균이 50대 평균의 2배</div></div>
+<div class="tx" style="left:53.251%;top:47.067%;width:41.251%;height:4.000%;font-size:1.250cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>만나는 곳: 매장 · 동물병원 · 당근 · 밴드</div></div>
+<div class="sh" style="left:51.751%;top:55.333%;width:44.251%;height:23.333%;background:#FFFFFF;border-radius:1.500cqw;"></div>
+<div class="sh" style="left:53.251%;top:58.000%;width:7.125%;height:5.600%;background:#CFF0CB;border-radius:1.575cqw;"></div>
+<div class="tx" style="left:53.251%;top:58.000%;width:7.125%;height:5.600%;font-size:1.354cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>확장</div></div>
+<div class="tx" style="left:61.502%;top:57.600%;width:33.001%;height:6.400%;font-size:1.979cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>2030 보호자</div></div>
+<div class="tx" style="left:53.251%;top:64.933%;width:41.251%;height:8.000%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:left;"><div>온라인 반려 구매자의 18% (매장 5%)<br>케이펫페어 서울 참관객의 55.1%</div></div>
+<div class="tx" style="left:53.251%;top:73.067%;width:41.251%;height:4.000%;font-size:1.250cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>만나는 곳: 펫페어 · SNS · 온라인</div></div>
+<div class="sh" style="left:9.750%;top:84.000%;width:86.252%;height:8.267%;background:#FFFFFF;border-radius:2.325cqw;"></div>
+<div class="tx" style="left:11.250%;top:84.000%;width:83.252%;height:8.267%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>1호 원물은 <span style="background:#D9F56B;font-weight:700;">닭가슴살·닭안심</span>, 핵심은 매장 단골 50대, 확장은 2030</div></div>
+</div></section>
 
-<!-- 5 빈자리 -->
-<section class="frame"><div class="stage"><div class="slide">
-  <div class="tag"><b>5</b>가격</div>
-  <h2>하루 비용으로 보면 <em>1,000원대가 비어 있다</em></h2>
-  <div class="body c2">
-    <div style="display:flex;flex-direction:column;min-height:0">
-      <p class="cap" style="margin-bottom:.6em">5kg 노령 소형견의 하루 먹이 비용(원)</p>
-      <div style="flex:1;min-height:0"><div class="cols">
-        <div class="col"><div class="v">약 216</div><div class="b" style="height:8%"></div></div>
-        <div class="col on"><div class="v">1,050~1,380</div><div class="b" style="height:47%"></div></div>
-        <div class="col"><div class="v">약 1,720</div><div class="b" style="height:66%"></div></div>
-        <div class="col"><div class="v">약 2,600</div><div class="b" style="height:100%"></div></div>
-      </div></div>
-      <div class="colnames"><span>저가 대용량 사료</span><span><b>사료 + 초록반려 토핑</b></span><span>처방식 사료</span><span>맞춤 화식 전량</span></div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:.9em;justify-content:center">
-      <div class="panel"><h3>사료를 바꾸지 않아서 가능한 가격</h3>
-        <p>먹던 사료에 하루 15g만 얹는다. 한 달로는 3만~4만 원대로, 처방식(약 5.2만 원)과 화식(약 7.8만 원)보다 낮다.</p></div>
-      <div class="panel line"><h3 style="color:var(--muted)">말할 때 조심할 것</h3>
-        <p>g당 가격은 우리가 더 비싸다(100g 5,500~7,800원, 화식은 1,300~3,600원). ‘싸다’고 하지 않고 <b>‘하루 1,000원대’</b>로만 말한다.</p></div>
-      <p class="cap">비슷한 원물 간식은 온라인에 있다. 동네 매장에서 장 보며 매일 사는 형태가 드물다.</p>
-    </div>
-  </div>
-  <p class="src">출처: 각 브랜드 공식몰·오픈마켓 2026-11 조회. 급여량은 가정(건사료 90g, 화식 2팩, 토핑 15g). 토핑 값은 초록베베 다진 채소 45g 가격 기준.</p>
-  <div class="pageno">5 / 10</div>
-</div></div></section>
+<section class="frame" id="s7"><div class="stage" style="background:#F6F4F0">
+<div class="sh" style="left:4.650%;top:0.000%;width:0.001%;height:100.000%;border-left:1px solid #111111;background:none;"></div>
+<div class="tx" style="left:0.750%;top:4.000%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>03</div></div>
+<div class="sh" style="left:0.975%;top:9.200%;width:2.850%;height:5.067%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:0.750%;top:9.600%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>04</div></div>
+<div class="tx" style="left:0.750%;top:15.200%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>05</div></div>
+<div class="tx" style="left:0.750%;top:20.800%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>06</div></div>
+<div class="tx" style="left:0.750%;top:26.400%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>07</div></div>
+<div class="tx" style="left:-2.850%;top:86.000%;width:10.500%;height:4.000%;transform:rotate(270deg);font-size:0.938cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>외부 시장</div></div>
+<div class="tx" style="left:9.750%;top:5.067%;width:15.000%;height:4.000%;font-size:1.354cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>4.1</div></div>
+<div class="tx" style="left:9.750%;top:9.067%;width:86.252%;height:9.600%;font-size:3.125cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:left;"><div>펫푸드 시장은 크고, 개는 늘지 않고 나이가 든다</div></div>
+<div class="tx" style="left:9.750%;top:18.933%;width:86.252%;height:6.667%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>성장은 더 많은 개가 아니라 <span style="background:#D9F56B;font-weight:700;">같은 개에게 더 좋은 것</span>에서 나온다.</div></div>
+<div class="tx" style="left:9.750%;top:94.400%;width:79.502%;height:4.000%;font-size:0.990cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>출처: KREI (2018~2024) · KB 2025 한국 반려동물 보고서 · 농식품부 2024 국민의식조사</div></div>
+<div class="tx" style="left:91.502%;top:94.400%;width:5.250%;height:4.000%;font-size:1.146cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div>7</div></div>
+<div class="sh" style="left:10.500%;top:28.000%;width:27.001%;height:48.000%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:10.500%;top:42.000%;width:27.001%;height:10.667%;font-size:3.958cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>2.36조 원</div></div>
+<div class="tx" style="left:10.500%;top:52.667%;width:27.001%;height:5.333%;font-size:1.458cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>국내 펫푸드 시장 (2024)</div></div>
+<div class="tx" style="left:10.500%;top:58.000%;width:27.001%;height:8.000%;font-size:1.198cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>2018년 1.33조 원에서<br>연 10.3% 성장</div></div>
+<div class="sh" style="left:42.751%;top:32.000%;width:22.501%;height:40.000%;background:#CFF0CB;border-radius:50%;"></div>
+<div class="tx" style="left:42.751%;top:42.000%;width:22.501%;height:10.667%;font-size:3.125cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>546만 마리</div></div>
+<div class="tx" style="left:42.751%;top:52.667%;width:22.501%;height:5.333%;font-size:1.458cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>반려견 수</div></div>
+<div class="tx" style="left:42.751%;top:58.000%;width:22.501%;height:8.000%;font-size:1.198cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>556만 마리에서<br>2024년 첫 감소</div></div>
+<div class="sh" style="left:70.502%;top:34.667%;width:19.500%;height:34.667%;background:#CFF0CB;border-radius:50%;"></div>
+<div class="tx" style="left:70.502%;top:42.000%;width:19.500%;height:10.667%;font-size:3.125cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>26.8%</div></div>
+<div class="tx" style="left:70.502%;top:52.667%;width:19.500%;height:5.333%;font-size:1.458cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>9세 이상 반려견</div></div>
+<div class="tx" style="left:70.502%;top:58.000%;width:19.500%;height:8.000%;font-size:1.198cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>반려가구는 591만 가구</div></div>
+<div class="sh" style="left:9.750%;top:84.000%;width:86.252%;height:8.267%;background:#FFFFFF;border-radius:2.325cqw;"></div>
+<div class="tx" style="left:11.250%;top:84.000%;width:83.252%;height:8.267%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>마리 수는 정체, 연령은 상승 → 식단을 '바꾸는' 수요가 아니라 <span style="background:#D9F56B;font-weight:700;">'더하는' 수요</span></div></div>
+</div></section>
 
-<!-- 6 장바구니 -->
-<section class="frame"><div class="stage"><div class="slide">
-  <div class="tag"><b>6</b>장바구니</div>
-  <h2>단골은 이미 <em>닭안심을 함께 담고</em> 있었다</h2>
-  <div class="body c2">
-    <div style="display:flex;flex-direction:column;gap:1em;justify-content:center">
-      <p class="cap">반려 상품과 함께 담긴 정도(1배 = 평소와 같음). 연령과 장바구니 크기를 맞춘 뒤의 값</p>
-      <div class="bars" id="liftBars"></div>
-      <p class="cap">장바구니가 큰 손님이라 대부분의 품목이 함께 담겨 보인다. 크기를 맞추고 나면 닭안심·닭가슴살만 남는다.</p>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:.9em;justify-content:center">
-      <div class="panel"><div class="big" style="font-size:3.4em">2.14<small>배</small></div>
-        <h3>개에게 줄 생고기를 스스로 사고 있었다</h3>
-        <p>다른 닭고기는 1.02배다. 사람 식단용보다 반려용에 가깝다는 신호다.</p></div>
-      <div class="panel line"><h3>그래서 정한 것</h3>
-        <ul class="dot"><li>토핑 1호 원물은 닭안심·닭가슴살</li><li>진열은 냉동 닭안심 옆</li><li>반려만 사 간 손님이 26%. 더 담게 할 여지가 있다</li></ul></div>
-    </div>
-  </div>
-  <p class="src">출처: 초록마을 직영 영수증 장바구니 분석(6조 성훈·혜민). 단호박·고구마는 보정 전 1.61배·1.35배였으나 보정 후 0.99배.</p>
-  <div class="pageno">6 / 10</div>
-</div></div></section>
+<section class="frame" id="s8"><div class="stage" style="background:#F6F4F0">
+<div class="sh" style="left:4.650%;top:0.000%;width:0.001%;height:100.000%;border-left:1px solid #111111;background:none;"></div>
+<div class="tx" style="left:0.750%;top:4.000%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>03</div></div>
+<div class="sh" style="left:0.975%;top:9.200%;width:2.850%;height:5.067%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:0.750%;top:9.600%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>04</div></div>
+<div class="tx" style="left:0.750%;top:15.200%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>05</div></div>
+<div class="tx" style="left:0.750%;top:20.800%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>06</div></div>
+<div class="tx" style="left:0.750%;top:26.400%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>07</div></div>
+<div class="tx" style="left:-2.850%;top:86.000%;width:10.500%;height:4.000%;transform:rotate(270deg);font-size:0.938cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>외부 시장</div></div>
+<div class="tx" style="left:9.750%;top:5.067%;width:15.000%;height:4.000%;font-size:1.354cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>4.2</div></div>
+<div class="tx" style="left:9.750%;top:9.067%;width:86.252%;height:9.600%;font-size:3.125cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:left;"><div>하루 비용으로 보면 가운데가 비어 있다</div></div>
+<div class="tx" style="left:9.750%;top:18.933%;width:86.252%;height:6.667%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>저가 사료와 처방식·화식 사이, <span style="background:#D9F56B;font-weight:700;">'사료 + 토핑' 하루 1,000원대</span>가 빈 칸이다.</div></div>
+<div class="tx" style="left:9.750%;top:94.400%;width:79.502%;height:4.000%;font-size:0.990cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>출처: 각 브랜드 공식몰 · 오픈마켓 2026-11 조회. 5kg 노령 소형견, 건사료 하루 90g · 토핑 하루 15g 가정</div></div>
+<div class="tx" style="left:91.502%;top:94.400%;width:5.250%;height:4.000%;font-size:1.146cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div>8</div></div>
+<div class="tx" style="left:9.750%;top:28.000%;width:37.501%;height:4.000%;font-size:1.250cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>그림 4. 5kg 노령 소형견 하루 비용</div></div>
+<div class="sh" style="left:11.250%;top:71.600%;width:10.125%;height:3.067%;background:#E5E1D7;border-radius:0.288cqw 0.288cqw 0 0;"></div>
+<div class="tx" style="left:8.625%;top:65.200%;width:15.375%;height:5.600%;font-size:1.458cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>약 216원</div></div>
+<div class="tx" style="left:9.000%;top:75.333%;width:14.625%;height:4.667%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>저가 건사료</div></div>
+<div class="sh" style="left:24.001%;top:56.000%;width:10.125%;height:18.667%;background:#91E092;border-radius:1.688cqw 1.688cqw 0 0;"></div>
+<div class="tx" style="left:21.376%;top:49.600%;width:15.375%;height:5.600%;font-size:1.563cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div><span style="background:#D9F56B;font-weight:700;">약 1,200~1,490원</span></div></div>
+<div class="tx" style="left:21.751%;top:75.333%;width:14.625%;height:4.667%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>사료 + 초록 토핑</div></div>
+<div class="sh" style="left:36.751%;top:50.667%;width:10.125%;height:24.000%;background:#E5E1D7;border-radius:1.688cqw 1.688cqw 0 0;"></div>
+<div class="tx" style="left:34.126%;top:44.267%;width:15.375%;height:5.600%;font-size:1.458cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>약 1,720원</div></div>
+<div class="tx" style="left:34.501%;top:75.333%;width:14.625%;height:4.667%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>처방식</div></div>
+<div class="sh" style="left:49.501%;top:38.667%;width:10.125%;height:36.000%;background:#E5E1D7;border-radius:1.688cqw 1.688cqw 0 0;"></div>
+<div class="tx" style="left:46.876%;top:32.267%;width:15.375%;height:5.600%;font-size:1.458cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>약 2,600원</div></div>
+<div class="tx" style="left:47.251%;top:75.333%;width:14.625%;height:4.667%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>화식 전량</div></div>
+<div class="tx" style="left:63.002%;top:28.000%;width:30.001%;height:4.000%;font-size:1.250cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>표 2. 경쟁 세그먼트</div></div>
+<table class="tb" style="left:63.002%;top:32.667%;width:33.001%;"><colgroup><col style="width:43.18%"><col style="width:56.82%"></colgroup><tr style="height:4.500cqw"><td style="font-size:1.198cqw;text-align:left;background:#91E092;font-family:'SEBANG Gothic','Pretendard',sans-serif;font-weight:700;">세그먼트</td><td style="font-size:1.198cqw;text-align:center;background:#91E092;font-family:'SEBANG Gothic','Pretendard',sans-serif;font-weight:700;">대표</td></tr><tr style="height:4.500cqw"><td style="font-size:1.302cqw;text-align:left;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:700;">맞춤 화식·처방식</td><td style="font-size:1.302cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">하루 2,000원 이상</td></tr><tr style="height:4.500cqw"><td style="font-size:1.302cqw;text-align:left;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:700;">영양제·기능성 간식</td><td style="font-size:1.302cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">풀무원 아미오,<br>대상 닥터뉴토</td></tr><tr style="height:4.500cqw"><td style="font-size:1.302cqw;text-align:left;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:700;">원물 간식·토핑</td><td style="font-size:1.302cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">쉐프독·독특 60g<br>5,000원대</td></tr><tr style="height:4.500cqw"><td style="font-size:1.302cqw;text-align:left;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:700;">대용량 건사료</td><td style="font-size:1.302cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">저가</td></tr></table>
+<div class="tx" style="left:63.002%;top:74.000%;width:33.001%;height:6.667%;font-size:1.146cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:left;"><div>※ g당 가격은 우리 원물이 더 비싸다. 중저가는 하루 비용 기준에서만 성립</div></div>
+<div class="sh" style="left:9.750%;top:84.000%;width:86.252%;height:8.267%;background:#FFFFFF;border-radius:2.325cqw;"></div>
+<div class="tx" style="left:11.250%;top:84.000%;width:83.252%;height:8.267%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>가격 경쟁이 아니라 <span style="background:#D9F56B;font-weight:700;">'하루 1,000원대로 매일 얹는 한 가지'</span>로 말한다</div></div>
+</div></section>
 
-<!-- 7 검색 -->
-<section class="frame"><div class="stage"><div class="slide">
-  <div class="tag"><b>7</b>보호자의 말</div>
-  <h2>보호자는 인증을 검색하지 않는다. <em>“먹어도 되나요?”</em>를 묻는다</h2>
-  <div class="body c2b">
-    <div style="display:flex;flex-direction:column;gap:.8em;justify-content:center">
-      <div id="dots" aria-label="검색어 917개 중 인증 관련 3개" style="display:grid;grid-template-columns:repeat(42,1fr);gap:.16em"></div>
-      <p class="cap"><b style="color:var(--green)">917개 중 3개.</b> 반려견 식단 검색어에서 ‘유기농’, ‘무항생제’ 같은 인증 단어가 나온 횟수다.</p>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:.9em;justify-content:center">
-      <div class="panel"><h3>실제로 묻는 말</h3>
-        <div class="chips"><span class="chip">노견 사료</span><span class="chip">노견 식욕부진</span><span class="chip">이빨 빠짐</span><span class="chip">강아지 단호박 먹어도 되나요</span><span class="chip">사료 토핑</span><span class="chip">밥꾸</span></div>
-        <p>‘노견’이 돌봄 검색과 식단 검색을 잇는 가운데 단어다.</p></div>
-      <div class="panel line"><h3>블로그 제목에 많이 나온 말</h3>
-        <div class="bars" id="nounBars"></div></div>
-      <div class="sowhat">인증은 앞에 내세우는 말이 아니라 <b>믿는 근거</b>로 쓴다. 먼저 얼마나, 어떻게 주는지 답한다.</div>
-    </div>
-  </div>
-  <p class="src">출처: 네이버·다음·유튜브 자동완성 917개, 네이버 블로그 제목 691개(2026-11 자체 수집). 자동완성은 검색량이 아니라 노출 순위다.</p>
-  <div class="pageno">7 / 10</div>
-</div></div></section>
+<section class="frame" id="s9"><div class="stage" style="background:#F6F4F0">
+<div class="sh" style="left:4.650%;top:0.000%;width:0.001%;height:100.000%;border-left:1px solid #111111;background:none;"></div>
+<div class="tx" style="left:0.750%;top:4.000%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>03</div></div>
+<div class="sh" style="left:0.975%;top:9.200%;width:2.850%;height:5.067%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:0.750%;top:9.600%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>04</div></div>
+<div class="tx" style="left:0.750%;top:15.200%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>05</div></div>
+<div class="tx" style="left:0.750%;top:20.800%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>06</div></div>
+<div class="tx" style="left:0.750%;top:26.400%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>07</div></div>
+<div class="tx" style="left:-2.850%;top:86.000%;width:10.500%;height:4.000%;transform:rotate(270deg);font-size:0.938cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>외부 시장</div></div>
+<div class="tx" style="left:9.750%;top:5.067%;width:15.000%;height:4.000%;font-size:1.354cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>4.3</div></div>
+<div class="tx" style="left:9.750%;top:9.067%;width:86.252%;height:9.600%;font-size:3.125cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:left;"><div>매장 밖의 보호자: 펫페어 참관객 절반이 2030</div></div>
+<div class="tx" style="left:9.750%;top:18.933%;width:86.252%;height:6.667%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>매장에서는 거의 만나지 못하는 20·30대가 온라인과 펫페어에는 있다.</div></div>
+<div class="tx" style="left:9.750%;top:94.400%;width:79.502%;height:4.000%;font-size:0.990cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>출처: 직영 · 온라인 영수증 2025.1~8 · 2026 케이펫페어 서울 결과보고서 (2026.7.17~19, 참관객 16,734명)</div></div>
+<div class="tx" style="left:91.502%;top:94.400%;width:5.250%;height:4.000%;font-size:1.146cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div>9</div></div>
+<div class="tx" style="left:9.750%;top:28.000%;width:37.501%;height:4.000%;font-size:1.250cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>그림 5. 20·30대 비중</div></div>
+<div class="sh" style="left:12.750%;top:68.267%;width:12.750%;height:3.067%;background:#E5E1D7;border-radius:0.288cqw 0.288cqw 0 0;"></div>
+<div class="tx" style="left:11.250%;top:60.267%;width:15.750%;height:7.333%;font-size:2.500cqw;color:#6B6B66;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>5%</div></div>
+<div class="tx" style="left:10.875%;top:72.000%;width:16.500%;height:8.000%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>매장<br>반려 구매자</div></div>
+<div class="sh" style="left:29.251%;top:60.400%;width:12.750%;height:10.933%;background:#CFF0CB;border-radius:1.025cqw 1.025cqw 0 0;"></div>
+<div class="tx" style="left:27.751%;top:52.400%;width:15.750%;height:7.333%;font-size:2.500cqw;color:#6B6B66;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>18%</div></div>
+<div class="tx" style="left:27.376%;top:72.000%;width:16.500%;height:8.000%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>온라인<br>반려 구매자</div></div>
+<div class="sh" style="left:45.751%;top:38.000%;width:12.750%;height:33.333%;background:#91E092;border-radius:2.125cqw 2.125cqw 0 0;"></div>
+<div class="tx" style="left:44.251%;top:30.000%;width:15.750%;height:7.333%;font-size:3.542cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div><span style="background:#D9F56B;font-weight:700;">55.1%</span></div></div>
+<div class="tx" style="left:43.876%;top:72.000%;width:16.500%;height:8.000%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>케이펫페어 서울<br>참관객</div></div>
+<div class="sh" style="left:63.752%;top:29.333%;width:32.251%;height:10.400%;background:#FFFFFF;border-radius:2.925cqw;"></div>
+<div class="tx" style="left:65.627%;top:29.333%;width:14.250%;height:10.400%;font-size:1.250cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>참관객 연령</div></div>
+<div class="tx" style="left:76.502%;top:29.333%;width:18.375%;height:10.400%;font-size:1.458cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;font-weight:700;"><div>30대 35.0% · 20대 20.1%</div></div>
+<div class="sh" style="left:63.752%;top:41.600%;width:32.251%;height:10.400%;background:#FFFFFF;border-radius:2.925cqw;"></div>
+<div class="tx" style="left:65.627%;top:41.600%;width:14.250%;height:10.400%;font-size:1.250cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>참관객 성별</div></div>
+<div class="tx" style="left:76.502%;top:41.600%;width:18.375%;height:10.400%;font-size:1.458cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;font-weight:700;"><div>여성 69.1%</div></div>
+<div class="sh" style="left:63.752%;top:53.867%;width:32.251%;height:10.400%;background:#FFFFFF;border-radius:2.925cqw;"></div>
+<div class="tx" style="left:65.627%;top:53.867%;width:14.250%;height:10.400%;font-size:1.250cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>일반 참관객의 반려동물</div></div>
+<div class="tx" style="left:76.502%;top:53.867%;width:18.375%;height:10.400%;font-size:1.458cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;font-weight:700;"><div>강아지 77.7%</div></div>
+<div class="sh" style="left:63.752%;top:66.133%;width:32.251%;height:10.400%;background:#FFFFFF;border-radius:2.925cqw;"></div>
+<div class="tx" style="left:65.627%;top:66.133%;width:14.250%;height:10.400%;font-size:1.250cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>행사를 알게 된 경로</div></div>
+<div class="tx" style="left:76.502%;top:66.133%;width:18.375%;height:10.400%;font-size:1.458cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;font-weight:700;"><div>SNS 34.0% · 포털 30.9%</div></div>
+<div class="tx" style="left:9.750%;top:79.733%;width:86.252%;height:3.733%;font-size:1.094cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>※ 펫페어는 업계 종사자를 포함한 참관객 전체 기준, 매장·온라인은 반려 구매자 중 비중</div></div>
+<div class="sh" style="left:9.750%;top:84.000%;width:86.252%;height:8.267%;background:#FFFFFF;border-radius:2.325cqw;"></div>
+<div class="tx" style="left:11.250%;top:84.000%;width:83.252%;height:8.267%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>매장 단골로 시작하고, <span style="background:#D9F56B;font-weight:700;">2030은 펫페어와 온라인에서 만난다</span></div></div>
+</div></section>
 
-<!-- 8 상품 -->
-<section class="frame"><div class="stage"><div class="slide">
-  <div class="tag"><b>8</b>상품</div>
-  <h2>늘 먹던 사료 위에, <em>원물 한 가지</em>를 얹는다</h2>
-  <div class="body" style="grid-template-columns:1fr 1.7fr 1fr;align-items:center;gap:1em">
-    <div style="display:flex;flex-direction:column;gap:1.5em">
-      <div class="call r"><h3>원물 한 가지</h3><p>앞면에 원물 이름과 함량을 적는다</p></div>
-      <div class="call r"><h3>15g × 7팩</h3><p>한 주 분량. 다 먹으면 다시 장 보러 온다</p></div>
-      <div class="call r"><h3>고르는 단백질</h3><p>닭, 소, 오리 중 하나. 진단은 하지 않는다</p></div>
-    </div>
-    <svg viewBox="0 0 400 300" role="img" aria-label="사료 위에 닭안심 토핑을 얹은 그릇" style="width:100%;height:auto">
-      <ellipse cx="200" cy="262" rx="150" ry="16" fill="#E4F2E1"/>
-      <path d="M52 150 Q60 252 200 252 Q340 252 348 150 Z" fill="#1B7A3E"/>
-      <ellipse cx="200" cy="150" rx="148" ry="44" fill="#2E3A32"/>
-      <ellipse cx="200" cy="152" rx="134" ry="36" fill="#8A6A45"/>
-      <g fill="#A27E55"><circle cx="110" cy="150" r="9"/><circle cx="135" cy="166" r="9"/><circle cx="162" cy="174" r="9"/><circle cx="240" cy="176" r="9"/><circle cx="270" cy="166" r="9"/><circle cx="294" cy="150" r="9"/><circle cx="130" cy="138" r="8"/><circle cx="276" cy="138" r="8"/><circle cx="200" cy="180" r="9"/></g>
-      <g fill="#F4D9C6" stroke="#E2B99C" stroke-width="2"><rect x="158" y="118" width="34" height="26" rx="6" transform="rotate(-10 175 131)"/><rect x="200" y="112" width="36" height="28" rx="6" transform="rotate(8 218 126)"/><rect x="178" y="140" width="36" height="26" rx="6" transform="rotate(4 196 153)"/><rect x="222" y="138" width="30" height="24" rx="6" transform="rotate(-14 237 150)"/></g>
-      <g fill="#8CC63F"><circle cx="150" cy="150" r="6"/><circle cx="256" cy="124" r="6"/><circle cx="214" cy="170" r="5"/></g>
-      <text x="200" y="40" text-anchor="middle" font-family="IBM Plex Sans KR, Noto Sans KR, sans-serif" font-weight="700" font-size="22" fill="#1B7A3E">오늘의 한 숟갈</text>
-      <text x="200" y="64" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="13" fill="#5F6B63">먹던 사료 + 닭안심 15g</text>
-      <path d="M200 74 V104" stroke="#1B7A3E" stroke-width="2" fill="none"/><path d="M194 98 L200 106 L206 98" stroke="#1B7A3E" stroke-width="2" fill="none"/>
-    </svg>
-    <div style="display:flex;flex-direction:column;gap:1.5em">
-      <div class="call"><h3>시니어용 입자</h3><p>이가 약해도 먹도록 작고 부드럽게</p></div>
-      <div class="call"><h3>체중별 급여량표</h3><p>5kg이면 하루 1팩. 열량의 10% 안쪽</p></div>
-      <div class="call"><h3>‘기타사료’로 등록</h3><p>주식이 아니라 곁들임. 효능 표현은 쓰지 않는다</p></div>
-    </div>
-  </div>
-  <style>.call{border-left:2px solid var(--lime);padding-left:.9em}.call.r{border-left:0;border-right:2px solid var(--lime);padding:0 .9em 0 0;text-align:right}.call h3{font-family:var(--display);font-size:1.3em;color:var(--green)}.call p{font-size:.95em;color:var(--muted);line-height:1.5;margin-top:.2em}</style>
-  <div class="sowhat">주간 팩 6,900~8,900원(가설)으로 <b>하루 1,000원대</b>. 새 공장 없이 초록베베 냉동 원물 공급사가 포장만 바꿔 낸다.</div>
-  <p class="src">가격은 공급사 견적 전의 가설이다. 포장 변경 생산은 법제처 해석 21-0775에 기대며, 공급사 공장에 적용되는지 회사 확인이 필요하다. 수산물은 인증 표기를 따로 해야 해 1차에서 뺐다.</p>
-  <div class="pageno">8 / 10</div>
-</div></div></section>
+<section class="frame" id="s10"><div class="stage" style="background:#F6F4F0">
+<div class="sh" style="left:4.650%;top:0.000%;width:0.001%;height:100.000%;border-left:1px solid #111111;background:none;"></div>
+<div class="tx" style="left:0.750%;top:4.000%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>03</div></div>
+<div class="sh" style="left:0.975%;top:9.200%;width:2.850%;height:5.067%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:0.750%;top:9.600%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>04</div></div>
+<div class="tx" style="left:0.750%;top:15.200%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>05</div></div>
+<div class="tx" style="left:0.750%;top:20.800%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>06</div></div>
+<div class="tx" style="left:0.750%;top:26.400%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>07</div></div>
+<div class="tx" style="left:-2.850%;top:86.000%;width:10.500%;height:4.000%;transform:rotate(270deg);font-size:0.938cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>외부 시장</div></div>
+<div class="tx" style="left:9.750%;top:5.067%;width:15.000%;height:4.000%;font-size:1.354cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>4.4</div></div>
+<div class="tx" style="left:9.750%;top:9.067%;width:86.252%;height:9.600%;font-size:3.125cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:left;"><div>SWOT에서 카테고리 선택으로</div></div>
+<div class="tx" style="left:9.750%;top:18.933%;width:86.252%;height:6.667%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>주식(사료·화식 전량)과 기능(영양제)에는 들어가지 않고, <span style="background:#D9F56B;font-weight:700;">원물 토핑</span>으로 시작한다.</div></div>
+<div class="tx" style="left:9.750%;top:94.400%;width:79.502%;height:4.000%;font-size:0.990cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>출처: 직영 · 온라인 영수증, KB 반려동물 보고서, 사료관리법 · 수의사법</div></div>
+<div class="tx" style="left:91.502%;top:94.400%;width:5.250%;height:4.000%;font-size:1.146cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div>10</div></div>
+<div class="sh" style="left:9.750%;top:28.667%;width:24.751%;height:24.000%;background:#FFFFFF;border-radius:1.500cqw;"></div>
+<div class="sh" style="left:11.100%;top:31.067%;width:8.625%;height:5.333%;background:#91E092;border-radius:1.500cqw;"></div>
+<div class="tx" style="left:11.100%;top:31.067%;width:8.625%;height:5.333%;font-size:1.354cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>S 강점</div></div>
+<div class="tx" style="left:11.250%;top:38.000%;width:22.126%;height:13.333%;font-size:1.198cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:left;"><div>50대 단골이 이미 매장에서 반려 상품을 담는다<br>유기농·무항생제 원물, 초록베베 공급사</div></div>
+<div class="sh" style="left:35.626%;top:28.667%;width:24.751%;height:24.000%;background:#FFFFFF;border-radius:1.500cqw;"></div>
+<div class="sh" style="left:36.976%;top:31.067%;width:8.625%;height:5.333%;background:#E5E1D7;border-radius:1.500cqw;"></div>
+<div class="tx" style="left:36.976%;top:31.067%;width:8.625%;height:5.333%;font-size:1.354cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>W 약점</div></div>
+<div class="tx" style="left:37.126%;top:38.000%;width:22.126%;height:13.333%;font-size:1.198cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:left;"><div>반려 브랜드 인지도 없음<br>g당 가격은 사료보다 비쌈</div></div>
+<div class="sh" style="left:9.750%;top:54.667%;width:24.751%;height:24.000%;background:#FFFFFF;border-radius:1.500cqw;"></div>
+<div class="sh" style="left:11.100%;top:57.067%;width:8.625%;height:5.333%;background:#91E092;border-radius:1.500cqw;"></div>
+<div class="tx" style="left:11.100%;top:57.067%;width:8.625%;height:5.333%;font-size:1.354cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>O 기회</div></div>
+<div class="tx" style="left:11.250%;top:64.000%;width:22.126%;height:13.333%;font-size:1.198cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:left;"><div>노령견 보호자 84.7%가 식단을 바꾼다<br>토핑·밥꾸 검색, 중저가 토핑 칸 공백</div></div>
+<div class="sh" style="left:35.626%;top:54.667%;width:24.751%;height:24.000%;background:#FFFFFF;border-radius:1.500cqw;"></div>
+<div class="sh" style="left:36.976%;top:57.067%;width:8.625%;height:5.333%;background:#E5E1D7;border-radius:1.500cqw;"></div>
+<div class="tx" style="left:36.976%;top:57.067%;width:8.625%;height:5.333%;font-size:1.354cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>T 위협</div></div>
+<div class="tx" style="left:37.126%;top:64.000%;width:22.126%;height:13.333%;font-size:1.198cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:left;"><div>2028.9 표시 기준 강화<br>대기업 시니어 라인, 온라인 초저가 행사</div></div>
+<div class="sh" style="left:61.877%;top:50.000%;width:4.125%;height:6.667%;background:#91E092;clip-path:polygon(0 25%,50% 25%,50% 0,100% 50%,50% 100%,50% 75%,0 75%);"></div>
+<div class="tx" style="left:67.127%;top:26.400%;width:28.501%;height:3.333%;font-size:1.250cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>표 3. 카테고리 판단</div></div>
+<table class="tb" style="left:67.127%;top:30.000%;width:28.876%;"><colgroup><col style="width:59.74%"><col style="width:40.26%"></colgroup><tr style="height:4.500cqw"><td style="font-size:1.302cqw;text-align:left;background:#91E092;font-family:'SEBANG Gothic','Pretendard',sans-serif;font-weight:700;">후보</td><td style="font-size:1.302cqw;text-align:center;background:#91E092;font-family:'SEBANG Gothic','Pretendard',sans-serif;font-weight:700;">판단</td></tr><tr style="height:4.500cqw"><td style="font-size:1.406cqw;text-align:left;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:700;">사료</td><td style="font-size:1.406cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">✗</td></tr><tr style="height:4.500cqw"><td style="font-size:1.406cqw;text-align:left;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:700;">맞춤 화식 전량</td><td style="font-size:1.406cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">△ (2단계)</td></tr><tr style="height:4.500cqw"><td style="font-size:1.406cqw;text-align:left;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:700;"><span style="background:#D9F56B;font-weight:700;">원물 토핑</span></td><td style="font-size:1.406cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;"><span style="background:#D9F56B;font-weight:700;">○</span></td></tr><tr style="height:4.500cqw"><td style="font-size:1.406cqw;text-align:left;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:700;">단일 원료 간식</td><td style="font-size:1.406cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">○ / △</td></tr><tr style="height:4.500cqw"><td style="font-size:1.406cqw;text-align:left;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:700;">영양제형 토핑</td><td style="font-size:1.406cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">✗</td></tr></table>
+<div class="sh" style="left:9.750%;top:84.000%;width:86.252%;height:8.267%;background:#FFFFFF;border-radius:2.325cqw;"></div>
+<div class="tx" style="left:11.250%;top:84.000%;width:83.252%;height:8.267%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>초록마을에서 장을 보는 보호자에게, 초록반려는 <span style="background:#D9F56B;font-weight:700;">늘 먹던 사료 위에 얹는 원물 한 가지</span></div></div>
+</div></section>
 
-<!-- 9 마케팅 -->
-<section class="frame"><div class="stage"><div class="slide">
-  <div class="tag"><b>9</b>알리기</div>
-  <h2>광고비 대신 <em>매장, 동네, 병원</em>에서 묻는 말에 답한다</h2>
-  <div class="body" style="grid-template-columns:.8fr 1.6fr">
-    <div class="panel" style="justify-content:center">
-      <span class="chip" style="align-self:flex-start">먹어도 되나요? 카드</span>
-      <p style="font-family:var(--display);font-size:1.5em;font-weight:700;line-height:1.35;color:var(--deep)">닭안심,<br>줘도 되나요?</p>
-      <p style="font-family:var(--display);font-size:1.15em;font-weight:600;color:var(--green)">네, 이렇게 주세요.</p>
-      <p class="cap">뒷면에는 체중별 양과 주의할 점. 원물 6종을 한 장씩 만든다. 매장 진열대, 병원 대기실, 당근·밴드에 같은 카드를 쓴다.</p>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:.9em;justify-content:center">
-      <table>
-        <tr><th style="width:5.5em">단계</th><th>만나는 곳</th><th>하는 말</th></tr>
-        <tr><td><b>알게 됨</b></td><td>당근·밴드 동네 모임, 동물병원 대기실 카드</td><td>노견 밥, 한 숟갈이면 돼요</td></tr>
-        <tr><td><b>따져 봄</b></td><td>네이버 검색, 카드 뒷면</td><td>원물 한 가지, 함량 공개</td></tr>
-        <tr><td><b>삼</b></td><td>냉동 닭안심 옆 진열, 첫 주 체험팩 교환권</td><td>하루 1,000원대</td></tr>
-        <tr><td><b>다시 삼</b></td><td>7일 뒤 영수증 쿠폰, 앱 알림</td><td>다음 주는 소고기로</td></tr>
-        <tr><td><b>권함</b></td><td>산책 모임</td><td>친구에게 줄 체험팩</td></tr>
-      </table>
-      <div class="chips"><span class="chip">동물병원 12곳은 추천이 아니라 카드를 두는 곳</span><span class="chip">당근 모임 40대 27%·50대 23%</span><span class="chip">50대 밴드 이용자 427만 명</span><span class="chip">강사모 노견 체험단 30명</span></div>
-      <div class="sowhat">파일럿 3개월 예산은 <b>500만 원 이내</b>. 채널마다 쿠폰 코드를 달리해 어디서 왔는지 잰다.</div>
-    </div>
-  </div>
-  <p class="src">출처: 파이낸셜뉴스(당근 모임 연령), 아이뉴스24(밴드 이용자). 병원 할인 쿠폰과 건당 수수료는 수의사법상 유인 소지가 있어 하지 않는다.</p>
-  <div class="pageno">9 / 10</div>
-</div></div></section>
+<section class="frame" id="s11"><div class="stage" style="background:#F6F4F0">
+<div class="sh" style="left:4.650%;top:0.000%;width:0.001%;height:100.000%;border-left:1px solid #111111;background:none;"></div>
+<div class="tx" style="left:0.750%;top:4.000%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>03</div></div>
+<div class="tx" style="left:0.750%;top:9.600%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>04</div></div>
+<div class="sh" style="left:0.975%;top:14.800%;width:2.850%;height:5.067%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:0.750%;top:15.200%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>05</div></div>
+<div class="tx" style="left:0.750%;top:20.800%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>06</div></div>
+<div class="tx" style="left:0.750%;top:26.400%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>07</div></div>
+<div class="tx" style="left:-2.850%;top:86.000%;width:10.500%;height:4.000%;transform:rotate(270deg);font-size:0.938cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>상품</div></div>
+<div class="tx" style="left:9.750%;top:5.067%;width:15.000%;height:4.000%;font-size:1.354cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>5.1</div></div>
+<div class="tx" style="left:9.750%;top:9.067%;width:86.252%;height:9.600%;font-size:3.125cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:left;"><div>원물 토핑이란</div></div>
+<div class="tx" style="left:9.750%;top:18.933%;width:86.252%;height:6.667%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>한 가지 원물만을 살려 하루치씩 소분해, 먹던 사료 위에 매일 얹어 주는 보조 먹거리. 우리 팀이 정의한 상품 유형이다.</div></div>
+<div class="tx" style="left:9.750%;top:94.400%;width:79.502%;height:4.000%;font-size:0.990cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>출처: 직영 영수증 2025.1~8 · 네이버·다음·유튜브 자동완성 917개 (2026-11 자체 수집)</div></div>
+<div class="tx" style="left:91.502%;top:94.400%;width:5.250%;height:4.000%;font-size:1.146cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div>11</div></div>
+<div class="sh" style="left:15.750%;top:28.667%;width:18.750%;height:33.333%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:15.750%;top:28.667%;width:18.750%;height:33.333%;font-size:1.979cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>한 가지 원물<br>100%</div></div>
+<div class="tx" style="left:13.125%;top:63.333%;width:24.001%;height:8.667%;font-size:1.354cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>섞지 않고 양념하지 않은<br>원재료 하나</div></div>
+<div class="tx" style="left:11.625%;top:73.333%;width:27.001%;height:5.333%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div><span style="background:#D9F56B;font-weight:400;">닭가슴살·닭안심만 2.14배</span></div></div>
+<div class="sh" style="left:43.876%;top:28.667%;width:18.750%;height:33.333%;background:#CFF0CB;border-radius:50%;"></div>
+<div class="tx" style="left:43.876%;top:28.667%;width:18.750%;height:33.333%;font-size:1.979cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>하루치<br>소분</div></div>
+<div class="tx" style="left:41.251%;top:63.333%;width:24.001%;height:8.667%;font-size:1.354cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>15g × 7<br>요일대로 뜯어 한 팩씩</div></div>
+<div class="tx" style="left:39.751%;top:73.333%;width:27.001%;height:5.333%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div><span style="background:#D9F56B;font-weight:400;">블로그 제목 명사 1위 '급여' 73회</span></div></div>
+<div class="sh" style="left:72.002%;top:28.667%;width:18.750%;height:33.333%;background:#CFF0CB;border-radius:50%;"></div>
+<div class="tx" style="left:72.002%;top:28.667%;width:18.750%;height:33.333%;font-size:1.979cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>'먹어도 되나요'<br>카드</div></div>
+<div class="tx" style="left:69.377%;top:63.333%;width:24.001%;height:8.667%;font-size:1.354cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>줘도 되는지, 얼마나 주는지<br>원물별 한 장</div></div>
+<div class="tx" style="left:67.877%;top:73.333%;width:27.001%;height:5.333%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div><span style="background:#D9F56B;font-weight:400;">검색어 917개 중 인증어는 3개</span></div></div>
+<div class="sh" style="left:9.750%;top:84.000%;width:86.252%;height:8.267%;background:#FFFFFF;border-radius:2.325cqw;"></div>
+<div class="tx" style="left:11.250%;top:84.000%;width:83.252%;height:8.267%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>간식처럼 따로 주지 않고, 화식처럼 사료를 대체하지 않으며, 영양제처럼 기능을 내세우지 않는다</div></div>
+</div></section>
 
-<!-- 10 정리 -->
-<section class="frame"><div class="stage"><div class="slide">
-  <div class="tag"><b>10</b>정리</div>
-  <h2>이미 오는 3050 보호자에게, <em>매일 얹는 원물 한 가지</em>를</h2>
-  <div class="body" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1em">
-    <div class="panel"><h3>강점</h3><ul class="dot"><li>50대 단골이 이미 반려 상품을 담는다</li><li>인증 원물과 초록베베 공급사</li><li>동네 매장이라는 접점</li></ul></div>
-    <div class="panel line"><h3 style="color:var(--muted)">약점</h3><ul class="dot"><li>반려 브랜드로는 알려지지 않았다</li><li>g당 가격이 비싸다</li><li>냉동 진열 공간이 좁다</li></ul></div>
-    <div class="panel"><h3>기회</h3><ul class="dot"><li>노령견 가구 84.7%가 먹이를 바꾼다</li><li>매일 얹는 형태가 매장에는 드물다</li><li>당근·밴드에 3050이 모여 있다</li></ul></div>
-    <div class="panel line"><h3 style="color:var(--muted)">위협</h3><ul class="dot"><li>2028년 표시 기준 강화</li><li>대기업의 시니어 제품</li><li>온라인 초저가 행사</li></ul></div>
-  </div>
-  <div class="sowhat">회사에 확인할 두 가지: <b>공급사 공장의 사료 등록 가능 여부</b>, <b>동물병원 제휴 방식의 법무 검토</b>.</div>
-  <p class="src">파일럿 매장 선정, 검증 설계(파일럿 6곳과 대조 6곳), 손익은 이어지는 장에서 다룬다.</p>
-  <div class="pageno">10 / 10</div>
-</div></div></section>
+<section class="frame" id="s12"><div class="stage" style="background:#F6F4F0">
+<div class="sh" style="left:4.650%;top:0.000%;width:0.001%;height:100.000%;border-left:1px solid #111111;background:none;"></div>
+<div class="tx" style="left:0.750%;top:4.000%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>03</div></div>
+<div class="tx" style="left:0.750%;top:9.600%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>04</div></div>
+<div class="sh" style="left:0.975%;top:14.800%;width:2.850%;height:5.067%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:0.750%;top:15.200%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>05</div></div>
+<div class="tx" style="left:0.750%;top:20.800%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>06</div></div>
+<div class="tx" style="left:0.750%;top:26.400%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>07</div></div>
+<div class="tx" style="left:-2.850%;top:86.000%;width:10.500%;height:4.000%;transform:rotate(270deg);font-size:0.938cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>상품</div></div>
+<div class="tx" style="left:9.750%;top:5.067%;width:15.000%;height:4.000%;font-size:1.354cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>5.2</div></div>
+<div class="tx" style="left:9.750%;top:9.067%;width:86.252%;height:9.600%;font-size:3.125cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:left;"><div>초록베베 원물을 반려용 메뉴로 옮긴다</div></div>
+<div class="tx" style="left:9.750%;top:18.933%;width:86.252%;height:6.667%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>초록베베는 이미 무항생제 원물을 30g 큐브로 소분해 냉동으로 판다. 냉동 유통기한 365일.</div></div>
+<div class="tx" style="left:9.750%;top:94.400%;width:79.502%;height:4.000%;font-size:0.990cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>출처: 초록마을 온라인몰 초록베베 카테고리 (2026-11-29 확인)</div></div>
+<div class="tx" style="left:91.502%;top:94.400%;width:5.250%;height:4.000%;font-size:1.146cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div>12</div></div>
+<div class="sh" style="left:17.250%;top:28.000%;width:15.750%;height:28.000%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:17.250%;top:28.000%;width:15.750%;height:28.000%;font-size:1.250cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>[사진 자리]</div></div>
+<div class="tx" style="left:13.125%;top:57.333%;width:24.001%;height:4.267%;font-size:1.354cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>무항생제 다짐육 큐브</div></div>
+<div class="tx" style="left:13.125%;top:61.733%;width:24.001%;height:7.333%;font-size:2.500cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;"><div><span style="background:#D9F56B;font-weight:700;">단백질 토핑</span></div></div>
+<div class="tx" style="left:11.625%;top:69.600%;width:27.001%;height:10.000%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>닭안심 180g/6큐브 10,500원<br>닭고기 180g/6큐브 8,900원</div></div>
+<div class="sh" style="left:45.376%;top:28.000%;width:15.750%;height:28.000%;background:#CFF0CB;border-radius:50%;"></div>
+<div class="tx" style="left:45.376%;top:28.000%;width:15.750%;height:28.000%;font-size:1.250cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>[사진 자리]</div></div>
+<div class="tx" style="left:41.251%;top:57.333%;width:24.001%;height:4.267%;font-size:1.354cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>다진 생선 큐브</div></div>
+<div class="tx" style="left:41.251%;top:61.733%;width:24.001%;height:7.333%;font-size:2.500cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;"><div><span style="background:#D9F56B;font-weight:700;">생선 토핑</span></div></div>
+<div class="tx" style="left:39.751%;top:69.600%;width:27.001%;height:10.000%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>대구 · 광어 · 연어<br>90g/3큐브 7,300~13,500원</div></div>
+<div class="sh" style="left:73.502%;top:28.000%;width:15.750%;height:28.000%;background:#CFF0CB;border-radius:50%;"></div>
+<div class="tx" style="left:73.502%;top:28.000%;width:15.750%;height:28.000%;font-size:1.250cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>[사진 자리]</div></div>
+<div class="tx" style="left:69.377%;top:57.333%;width:24.001%;height:4.267%;font-size:1.354cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>유기농 채소 큐브</div></div>
+<div class="tx" style="left:69.377%;top:61.733%;width:24.001%;height:7.333%;font-size:2.500cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;"><div><span style="background:#D9F56B;font-weight:700;">채소 토핑</span></div></div>
+<div class="tx" style="left:67.877%;top:69.600%;width:27.001%;height:10.000%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>단호박 · 당근 · 브로콜리 · 양배추<br>45g/3큐브</div></div>
+<div class="sh" style="left:9.750%;top:84.000%;width:86.252%;height:8.267%;background:#FFFFFF;border-radius:2.325cqw;"></div>
+<div class="tx" style="left:11.250%;top:84.000%;width:83.252%;height:8.267%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>이미 있는 원료 · 소분 공정 · 냉동 유통을 쓴다. <span style="background:#D9F56B;font-weight:700;">설비 투자 0원</span></div></div>
+</div></section>
 
+<section class="frame" id="s13"><div class="stage" style="background:#F6F4F0">
+<div class="sh" style="left:4.650%;top:0.000%;width:0.001%;height:100.000%;border-left:1px solid #111111;background:none;"></div>
+<div class="tx" style="left:0.750%;top:4.000%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>03</div></div>
+<div class="tx" style="left:0.750%;top:9.600%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>04</div></div>
+<div class="sh" style="left:0.975%;top:14.800%;width:2.850%;height:5.067%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:0.750%;top:15.200%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>05</div></div>
+<div class="tx" style="left:0.750%;top:20.800%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>06</div></div>
+<div class="tx" style="left:0.750%;top:26.400%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>07</div></div>
+<div class="tx" style="left:-2.850%;top:86.000%;width:10.500%;height:4.000%;transform:rotate(270deg);font-size:0.938cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>상품</div></div>
+<div class="tx" style="left:9.750%;top:5.067%;width:15.000%;height:4.000%;font-size:1.354cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>5.3</div></div>
+<div class="tx" style="left:9.750%;top:9.067%;width:86.252%;height:9.600%;font-size:3.125cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:left;"><div>상품군: 기존 상품으로 확인하고, 주간 팩으로 간다</div></div>
+<div class="tx" style="left:9.750%;top:18.933%;width:86.252%;height:6.667%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>1호 주력 원물은 무항생제 <span style="background:#D9F56B;font-weight:700;">닭가슴살·닭안심</span>이다.</div></div>
+<div class="tx" style="left:9.750%;top:94.400%;width:79.502%;height:4.000%;font-size:0.990cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>출처: 초록마을 온라인몰 초록베베 실조회 (2026-11-29) · 법제처 21-0775. 가격은 안</div></div>
+<div class="tx" style="left:91.502%;top:94.400%;width:5.250%;height:4.000%;font-size:1.146cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div>13</div></div>
+<div class="sh" style="left:9.750%;top:29.333%;width:20.401%;height:50.000%;background:#FFFFFF;border-radius:1.500cqw;"></div>
+<div class="sh" style="left:10.875%;top:31.733%;width:18.150%;height:7.333%;background:#E5E1D7;clip-path:polygon(0 0,calc(100% - 2.063cqw) 0,100% 50%,calc(100% - 2.063cqw) 100%,0 100%);"></div>
+<div class="tx" style="left:12.000%;top:31.733%;width:15.750%;height:7.333%;font-size:1.563cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>0. 수요 검증</div></div>
+<div class="tx" style="left:11.250%;top:41.067%;width:17.250%;height:4.000%;font-size:1.250cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>2026.12~</div></div>
+<div class="tx" style="left:11.250%;top:46.000%;width:17.625%;height:16.667%;font-size:1.406cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:left;"><div>초록베베 기존 냉동 원물<br>+ 급여 안내 / 시식팩</div></div>
+<div class="tx" style="left:11.250%;top:69.333%;width:17.625%;height:6.667%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>7,900원~</div></div>
+<div class="sh" style="left:31.651%;top:29.333%;width:20.401%;height:50.000%;background:#FFFFFF;border-radius:1.500cqw;"></div>
+<div class="sh" style="left:32.776%;top:31.733%;width:18.150%;height:7.333%;background:#91E092;clip-path:polygon(0 0,calc(100% - 2.063cqw) 0,100% 50%,calc(100% - 2.063cqw) 100%,0 100%);"></div>
+<div class="tx" style="left:33.901%;top:31.733%;width:15.750%;height:7.333%;font-size:1.563cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>1. 주력 토핑</div></div>
+<div class="tx" style="left:33.151%;top:41.067%;width:17.250%;height:4.000%;font-size:1.250cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>2027 상반기</div></div>
+<div class="tx" style="left:33.151%;top:46.000%;width:17.625%;height:16.667%;font-size:1.406cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:left;"><div>무항생제 닭안심·닭가슴살<br>주간 토핑 팩 15g × 7</div></div>
+<div class="tx" style="left:33.151%;top:69.333%;width:17.625%;height:6.667%;font-size:1.979cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div><span style="background:#D9F56B;font-weight:700;">6,900~8,900원</span></div></div>
+<div class="sh" style="left:53.551%;top:29.333%;width:20.401%;height:50.000%;background:#FFFFFF;border-radius:1.500cqw;"></div>
+<div class="sh" style="left:54.676%;top:31.733%;width:18.150%;height:7.333%;background:#CFF0CB;clip-path:polygon(0 0,calc(100% - 2.063cqw) 0,100% 50%,calc(100% - 2.063cqw) 100%,0 100%);"></div>
+<div class="tx" style="left:55.801%;top:31.733%;width:15.750%;height:7.333%;font-size:1.563cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>1. 원물 간식</div></div>
+<div class="tx" style="left:55.051%;top:41.067%;width:17.250%;height:4.000%;font-size:1.250cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>2027 상반기</div></div>
+<div class="tx" style="left:55.051%;top:46.000%;width:17.625%;height:16.667%;font-size:1.406cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:left;"><div>무항생제 닭가슴살 동결건조 80g<br>첫 구매 체험팩 15g</div></div>
+<div class="tx" style="left:55.051%;top:69.333%;width:17.625%;height:6.667%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>12,900원 / 3,500원</div></div>
+<div class="sh" style="left:75.452%;top:29.333%;width:20.401%;height:50.000%;background:#FFFFFF;border-radius:1.500cqw;"></div>
+<div class="sh" style="left:76.577%;top:31.733%;width:18.150%;height:7.333%;background:#E5E1D7;clip-path:polygon(0 0,calc(100% - 2.063cqw) 0,100% 50%,calc(100% - 2.063cqw) 100%,0 100%);"></div>
+<div class="tx" style="left:77.702%;top:31.733%;width:15.750%;height:7.333%;font-size:1.563cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>2. 라인 확장</div></div>
+<div class="tx" style="left:76.952%;top:41.067%;width:17.250%;height:4.000%;font-size:1.250cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>파일럿 후</div></div>
+<div class="tx" style="left:76.952%;top:46.000%;width:17.625%;height:16.667%;font-size:1.406cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:left;"><div>냉동 화식 150g<br>흰살생선 토핑</div></div>
+<div class="tx" style="left:76.952%;top:69.333%;width:17.625%;height:6.667%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>6,900원~</div></div>
+<div class="sh" style="left:9.750%;top:84.000%;width:86.252%;height:8.267%;background:#FFFFFF;border-radius:2.325cqw;"></div>
+<div class="tx" style="left:11.250%;top:84.000%;width:83.252%;height:8.267%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>주간 팩은 <span style="background:#D9F56B;font-weight:700;">하루 15g, 7일분</span>. 다 쓰면 다시 사는 한 주 주기를 만든다</div></div>
+</div></section>
+
+<section class="frame" id="s14"><div class="stage" style="background:#F6F4F0">
+<div class="sh" style="left:4.650%;top:0.000%;width:0.001%;height:100.000%;border-left:1px solid #111111;background:none;"></div>
+<div class="tx" style="left:0.750%;top:4.000%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>03</div></div>
+<div class="tx" style="left:0.750%;top:9.600%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>04</div></div>
+<div class="sh" style="left:0.975%;top:14.800%;width:2.850%;height:5.067%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:0.750%;top:15.200%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>05</div></div>
+<div class="tx" style="left:0.750%;top:20.800%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>06</div></div>
+<div class="tx" style="left:0.750%;top:26.400%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>07</div></div>
+<div class="tx" style="left:-2.850%;top:86.000%;width:10.500%;height:4.000%;transform:rotate(270deg);font-size:0.938cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>상품</div></div>
+<div class="tx" style="left:9.750%;top:5.067%;width:15.000%;height:4.000%;font-size:1.354cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>5.4</div></div>
+<div class="tx" style="left:9.750%;top:9.067%;width:86.252%;height:9.600%;font-size:3.125cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:left;"><div>가격: 정가는 지키고, 할인은 짧게</div></div>
+<div class="tx" style="left:9.750%;top:18.933%;width:86.252%;height:6.667%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>이익은 <span style="background:#D9F56B;font-weight:700;">할인 15~25%</span>에서 가장 크고 35%를 넘으면 꺾인다. 정가 인상은 판매량에 거의 영향이 없었다.</div></div>
+<div class="tx" style="left:9.750%;top:94.400%;width:79.502%;height:4.000%;font-size:0.990cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>출처: 직영 영수증 2023.11~2025.6 상품 × 주 패널, 2주 행사 15,102건 · 예측 모델 · 인과 추정 · 시뮬레이션</div></div>
+<div class="tx" style="left:91.502%;top:94.400%;width:5.250%;height:4.000%;font-size:1.146cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div>14</div></div>
+<div class="tx" style="left:9.750%;top:28.000%;width:37.501%;height:4.000%;font-size:1.250cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>그림 6. 할인율별 이익 배수 (평소 주 = 1)</div></div>
+<div class="sh" style="left:11.250%;top:40.000%;width:9.000%;height:34.667%;background:#E5E1D7;border-radius:1.500cqw 1.500cqw 0 0;"></div>
+<div class="tx" style="left:10.125%;top:33.333%;width:11.250%;height:6.000%;font-size:1.771cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>2.00</div></div>
+<div class="tx" style="left:10.125%;top:75.333%;width:11.250%;height:4.667%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>5~15%</div></div>
+<div class="sh" style="left:22.501%;top:38.933%;width:9.000%;height:35.733%;background:#91E092;border-radius:1.500cqw 1.500cqw 0 0;"></div>
+<div class="tx" style="left:21.376%;top:32.267%;width:11.250%;height:6.000%;font-size:2.292cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div><span style="background:#D9F56B;font-weight:700;">2.06</span></div></div>
+<div class="tx" style="left:21.376%;top:75.333%;width:11.250%;height:4.667%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>15~25%</div></div>
+<div class="sh" style="left:33.751%;top:40.000%;width:9.000%;height:34.667%;background:#E5E1D7;border-radius:1.500cqw 1.500cqw 0 0;"></div>
+<div class="tx" style="left:32.626%;top:33.333%;width:11.250%;height:6.000%;font-size:1.771cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>2.00</div></div>
+<div class="tx" style="left:32.626%;top:75.333%;width:11.250%;height:4.667%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>25~35%</div></div>
+<div class="sh" style="left:45.001%;top:49.600%;width:9.000%;height:25.067%;background:#E5E1D7;border-radius:1.500cqw 1.500cqw 0 0;"></div>
+<div class="tx" style="left:43.876%;top:42.933%;width:11.250%;height:6.000%;font-size:1.771cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>1.45</div></div>
+<div class="tx" style="left:43.876%;top:75.333%;width:11.250%;height:4.667%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>35% 이상</div></div>
+<div class="sh" style="left:58.501%;top:29.333%;width:37.501%;height:10.400%;background:#FFFFFF;border-radius:2.925cqw;"></div>
+<div class="sh" style="left:59.401%;top:31.200%;width:9.000%;height:6.667%;background:#CFF0CB;border-radius:1.875cqw;"></div>
+<div class="tx" style="left:59.401%;top:31.200%;width:9.000%;height:6.667%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>정가</div></div>
+<div class="tx" style="left:69.752%;top:29.333%;width:25.501%;height:10.400%;font-size:1.458cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>상시 할인 없이 정가를 높게</div></div>
+<div class="sh" style="left:58.501%;top:41.600%;width:37.501%;height:10.400%;background:#FFFFFF;border-radius:2.925cqw;"></div>
+<div class="sh" style="left:59.401%;top:43.467%;width:9.000%;height:6.667%;background:#91E092;border-radius:1.875cqw;"></div>
+<div class="tx" style="left:59.401%;top:43.467%;width:9.000%;height:6.667%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>행사</div></div>
+<div class="tx" style="left:69.752%;top:41.600%;width:25.501%;height:10.400%;font-size:1.458cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>6주 중 2주만 20% (상한 25%)</div></div>
+<div class="sh" style="left:58.501%;top:53.867%;width:37.501%;height:10.400%;background:#FFFFFF;border-radius:2.925cqw;"></div>
+<div class="sh" style="left:59.401%;top:55.733%;width:9.000%;height:6.667%;background:#CFF0CB;border-radius:1.875cqw;"></div>
+<div class="tx" style="left:59.401%;top:55.733%;width:9.000%;height:6.667%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>신규</div></div>
+<div class="tx" style="left:69.752%;top:53.867%;width:25.501%;height:10.400%;font-size:1.458cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>첫 주 체험팩 1회로 연다</div></div>
+<div class="sh" style="left:58.501%;top:66.133%;width:37.501%;height:10.400%;background:#FFFFFF;border-radius:2.925cqw;"></div>
+<div class="sh" style="left:59.401%;top:68.000%;width:9.000%;height:6.667%;background:#CFF0CB;border-radius:1.875cqw;"></div>
+<div class="tx" style="left:59.401%;top:68.000%;width:9.000%;height:6.667%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>하루 비용</div></div>
+<div class="tx" style="left:69.752%;top:66.133%;width:25.501%;height:10.400%;font-size:1.458cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>토핑만 990~1,270원</div></div>
+<div class="sh" style="left:9.750%;top:84.000%;width:86.252%;height:8.267%;background:#FFFFFF;border-radius:2.325cqw;"></div>
+<div class="tx" style="left:11.250%;top:84.000%;width:83.252%;height:8.267%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>반려 간식은 과거에도 <span style="background:#D9F56B;font-weight:700;">할인 7%</span>로 1만 원 아래 2종이 가장 많이 팔렸다</div></div>
+</div></section>
+
+<section class="frame" id="s15"><div class="stage" style="background:#F6F4F0">
+<div class="sh" style="left:4.650%;top:0.000%;width:0.001%;height:100.000%;border-left:1px solid #111111;background:none;"></div>
+<div class="tx" style="left:0.750%;top:4.000%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>03</div></div>
+<div class="tx" style="left:0.750%;top:9.600%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>04</div></div>
+<div class="sh" style="left:0.975%;top:14.800%;width:2.850%;height:5.067%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:0.750%;top:15.200%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>05</div></div>
+<div class="tx" style="left:0.750%;top:20.800%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>06</div></div>
+<div class="tx" style="left:0.750%;top:26.400%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>07</div></div>
+<div class="tx" style="left:-2.850%;top:86.000%;width:10.500%;height:4.000%;transform:rotate(270deg);font-size:0.938cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>상품</div></div>
+<div class="tx" style="left:9.750%;top:5.067%;width:15.000%;height:4.000%;font-size:1.354cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>5.5</div></div>
+<div class="tx" style="left:9.750%;top:9.067%;width:86.252%;height:9.600%;font-size:3.125cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:left;"><div>진열: 매대만 놓아서는 아무 일도 없었다</div></div>
+<div class="tx" style="left:9.750%;top:18.933%;width:86.252%;height:6.667%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>매대 설치 뒤에도 손님 수와 상온 매출은 다른 매장과 같게 움직였다. <span style="background:#D9F56B;font-weight:700;">위치와 연결 장치</span>가 필요하다.</div></div>
+<div class="tx" style="left:9.750%;top:94.400%;width:79.502%;height:4.000%;font-size:0.990cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>출처: 직영 영수증 2025.1~8 장바구니 분석, 매대 설치 전후 비교. 매장 배치도가 없어 그림은 개념도</div></div>
+<div class="tx" style="left:91.502%;top:94.400%;width:5.250%;height:4.000%;font-size:1.146cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div>15</div></div>
+<div class="tx" style="left:9.750%;top:28.000%;width:37.501%;height:4.000%;font-size:1.250cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>그림 7. 진열 개념도 (상온 매대)</div></div>
+<div class="sh" style="left:9.750%;top:33.333%;width:16.500%;height:22.667%;background:#E5E1D7;border-radius:1.125cqw;"></div>
+<div class="tx" style="left:9.750%;top:33.333%;width:16.500%;height:22.667%;font-size:1.354cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>생활용품 · 세제<br>위생용품</div></div>
+<div class="sh" style="left:27.001%;top:33.333%;width:21.001%;height:22.667%;background:#91E092;border-radius:1.125cqw;"></div>
+<div class="tx" style="left:27.001%;top:33.333%;width:21.001%;height:22.667%;font-size:1.563cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>반려 간식 매대<br>POP · 급여량표 · 묶음가</div></div>
+<div class="sh" style="left:48.751%;top:33.333%;width:16.500%;height:22.667%;background:#E5E1D7;border-radius:1.125cqw;"></div>
+<div class="tx" style="left:48.751%;top:33.333%;width:16.500%;height:22.667%;font-size:1.354cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>견과 · 건강식품</div></div>
+<div class="sh" style="left:9.750%;top:58.667%;width:27.001%;height:10.000%;background:#FFFFFF;border-radius:2.775cqw;"></div>
+<div class="tx" style="left:9.750%;top:58.667%;width:27.001%;height:10.000%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>냉장 닭가슴살 옆: '먹어도 되나요' 카드</div></div>
+<div class="sh" style="left:38.251%;top:58.667%;width:27.001%;height:10.000%;background:#FFFFFF;border-radius:2.775cqw;"></div>
+<div class="tx" style="left:38.251%;top:58.667%;width:27.001%;height:10.000%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>계산대: '반려만' 영수증 → 상온 쿠폰</div></div>
+<div class="tx" style="left:9.750%;top:70.667%;width:55.501%;height:6.667%;font-size:1.146cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:left;"><div>※ 냉동 토핑은 냉동고에 둔다. 상온 매대에는 상온 간식과 안내를 둔다 [확인 필요]</div></div>
+<div class="tx" style="left:69.002%;top:28.667%;width:27.001%;height:4.667%;font-size:1.563cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>연결 장치</div></div>
+<div class="sh" style="left:69.002%;top:35.733%;width:4.500%;height:8.000%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:69.002%;top:35.733%;width:4.500%;height:8.000%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>1</div></div>
+<div class="tx" style="left:74.627%;top:34.667%;width:21.751%;height:5.600%;font-size:1.406cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>반려 간식 + 생활용품 묶음가</div></div>
+<div class="tx" style="left:74.627%;top:40.267%;width:21.751%;height:4.667%;font-size:1.198cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>반려 영수증 59%가 이미 상온 상품과 함께</div></div>
+<div class="sh" style="left:69.002%;top:50.133%;width:4.500%;height:8.000%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:69.002%;top:50.133%;width:4.500%;height:8.000%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>2</div></div>
+<div class="tx" style="left:74.627%;top:49.067%;width:21.751%;height:5.600%;font-size:1.406cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>'반려만' 영수증에 상온 쿠폰</div></div>
+<div class="tx" style="left:74.627%;top:54.667%;width:21.751%;height:4.667%;font-size:1.198cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>해당 영수증 26%</div></div>
+<div class="sh" style="left:69.002%;top:64.533%;width:4.500%;height:8.000%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:69.002%;top:64.533%;width:4.500%;height:8.000%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>3</div></div>
+<div class="tx" style="left:74.627%;top:63.467%;width:21.751%;height:5.600%;font-size:1.406cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>온라인 정기배송에 생수·세제 묶기</div></div>
+<div class="tx" style="left:74.627%;top:69.067%;width:21.751%;height:4.667%;font-size:1.198cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>반려만 주문 5%</div></div>
+<div class="sh" style="left:9.750%;top:84.000%;width:86.252%;height:8.267%;background:#FFFFFF;border-radius:2.325cqw;"></div>
+<div class="tx" style="left:11.250%;top:84.000%;width:83.252%;height:8.267%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>생활용품·견과 옆에 두고, <span style="background:#D9F56B;font-weight:700;">묶음과 쿠폰</span>으로 다음 구매를 잇는다</div></div>
+</div></section>
+
+<section class="frame" id="s16"><div class="stage" style="background:#F6F4F0">
+<div class="sh" style="left:4.650%;top:0.000%;width:0.001%;height:100.000%;border-left:1px solid #111111;background:none;"></div>
+<div class="tx" style="left:0.750%;top:4.000%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>03</div></div>
+<div class="tx" style="left:0.750%;top:9.600%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>04</div></div>
+<div class="tx" style="left:0.750%;top:15.200%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>05</div></div>
+<div class="sh" style="left:0.975%;top:20.400%;width:2.850%;height:5.067%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:0.750%;top:20.800%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>06</div></div>
+<div class="tx" style="left:0.750%;top:26.400%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>07</div></div>
+<div class="tx" style="left:-2.850%;top:86.000%;width:10.500%;height:4.000%;transform:rotate(270deg);font-size:0.938cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>마케팅</div></div>
+<div class="tx" style="left:9.750%;top:5.067%;width:15.000%;height:4.000%;font-size:1.354cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>6.1</div></div>
+<div class="tx" style="left:9.750%;top:9.067%;width:86.252%;height:9.600%;font-size:3.125cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:left;"><div>키워드: '먹어도 되나요'</div></div>
+<div class="tx" style="left:9.750%;top:18.933%;width:86.252%;height:6.667%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>보호자는 원료 등급이 아니라 <span style="background:#D9F56B;font-weight:700;">급여 방법과 안심</span>을 검색한다.</div></div>
+<div class="tx" style="left:9.750%;top:94.400%;width:79.502%;height:4.000%;font-size:0.990cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>출처: 네이버·다음·유튜브 자동완성 917개 (2026-11 자체 수집) · 네이버 데이터랩·쇼핑인사이트 (2026-11-26 조회)</div></div>
+<div class="tx" style="left:91.502%;top:94.400%;width:5.250%;height:4.000%;font-size:1.146cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div>16</div></div>
+<div class="sh" style="left:10.500%;top:29.333%;width:27.751%;height:49.333%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:10.500%;top:29.333%;width:27.751%;height:49.333%;font-size:4.167cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>먹어도<br>되나요?</div></div>
+<div class="sh" style="left:42.001%;top:30.000%;width:54.001%;height:10.667%;background:#FFFFFF;border-radius:3.000cqw;"></div>
+<div class="tx" style="left:43.876%;top:30.000%;width:24.001%;height:10.667%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div><span style="background:#D9F56B;font-weight:700;">3개 / 917개</span></div></div>
+<div class="tx" style="left:67.502%;top:30.000%;width:27.001%;height:10.667%;font-size:1.302cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div>검색어 중 인증어(유기농·무항생제)</div></div>
+<div class="sh" style="left:42.001%;top:42.667%;width:54.001%;height:10.667%;background:#FFFFFF;border-radius:3.000cqw;"></div>
+<div class="tx" style="left:43.876%;top:42.667%;width:24.001%;height:10.667%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div><span style="background:#D9F56B;font-weight:700;">급여 73 · 주의 26 · 거부 13</span></div></div>
+<div class="tx" style="left:67.502%;top:42.667%;width:27.001%;height:10.667%;font-size:1.302cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div>블로그 제목 상위 명사</div></div>
+<div class="sh" style="left:42.001%;top:55.333%;width:54.001%;height:10.667%;background:#FFFFFF;border-radius:3.000cqw;"></div>
+<div class="tx" style="left:43.876%;top:55.333%;width:24.001%;height:10.667%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div><span style="background:#D9F56B;font-weight:700;">닭가슴살</span></div></div>
+<div class="tx" style="left:67.502%;top:55.333%;width:27.001%;height:10.667%;font-size:1.302cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div>원재료 쇼핑 검색 1위 (전 연령)</div></div>
+<div class="sh" style="left:42.001%;top:68.667%;width:26.251%;height:11.333%;background:#CFF0CB;border-radius:1.500cqw;"></div>
+<div class="tx" style="left:42.001%;top:68.667%;width:26.251%;height:11.333%;font-size:1.354cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div><span style="font-size:1.146cqw;color:#6B6B66;">카드 앞면<br></span><span style="font-weight:700;">줘도 되나요? → 네, 이렇게</span></div></div>
+<div class="sh" style="left:69.752%;top:68.667%;width:26.251%;height:11.333%;background:#CFF0CB;border-radius:1.500cqw;"></div>
+<div class="tx" style="left:69.752%;top:68.667%;width:26.251%;height:11.333%;font-size:1.354cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div><span style="font-size:1.146cqw;color:#6B6B66;">카드 뒷면<br></span><span style="font-weight:700;">체중별 양 · 주의점</span></div></div>
+<div class="sh" style="left:9.750%;top:84.000%;width:86.252%;height:8.267%;background:#FFFFFF;border-radius:2.325cqw;"></div>
+<div class="tx" style="left:11.250%;top:84.000%;width:83.252%;height:8.267%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>인증은 검색 언어가 아니라 <span style="background:#D9F56B;font-weight:700;">신뢰의 근거</span>로 쓴다. 메시지는 급여 방법과 안심 먼저</div></div>
+</div></section>
+
+<section class="frame" id="s17"><div class="stage" style="background:#F6F4F0">
+<div class="sh" style="left:4.650%;top:0.000%;width:0.001%;height:100.000%;border-left:1px solid #111111;background:none;"></div>
+<div class="tx" style="left:0.750%;top:4.000%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>03</div></div>
+<div class="tx" style="left:0.750%;top:9.600%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>04</div></div>
+<div class="tx" style="left:0.750%;top:15.200%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>05</div></div>
+<div class="sh" style="left:0.975%;top:20.400%;width:2.850%;height:5.067%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:0.750%;top:20.800%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>06</div></div>
+<div class="tx" style="left:0.750%;top:26.400%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>07</div></div>
+<div class="tx" style="left:-2.850%;top:86.000%;width:10.500%;height:4.000%;transform:rotate(270deg);font-size:0.938cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>마케팅</div></div>
+<div class="tx" style="left:9.750%;top:5.067%;width:15.000%;height:4.000%;font-size:1.354cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>6.2</div></div>
+<div class="tx" style="left:9.750%;top:9.067%;width:86.252%;height:9.600%;font-size:3.125cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:left;"><div>IMC: 광고비 대신 매장 · 동네 · 병원으로 알린다</div></div>
+<div class="tx" style="left:9.750%;top:18.933%;width:86.252%;height:6.667%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>"그때 아이에게 먹이던 마음으로, 이제 우리 개에게"</div></div>
+<div class="tx" style="left:9.750%;top:94.400%;width:79.502%;height:4.000%;font-size:0.990cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>출처: 백지 PPT 28쪽 (IMC 설계안)</div></div>
+<div class="tx" style="left:91.502%;top:94.400%;width:5.250%;height:4.000%;font-size:1.146cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div>17</div></div>
+<div class="sh" style="left:12.000%;top:40.000%;width:81.752%;height:0.001%;border-top:1px solid #111111;background:none;"></div>
+<div class="sh" style="left:15.000%;top:31.333%;width:9.750%;height:17.333%;background:#CFF0CB;border-radius:50%;"></div>
+<div class="tx" style="left:15.000%;top:31.333%;width:9.750%;height:17.333%;font-size:1.771cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>인지</div></div>
+<div class="tx" style="left:10.500%;top:50.667%;width:18.750%;height:13.333%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>당근 · 밴드<br>병원 대기실 카드<br>펫페어 · SNS</div></div>
+<div class="sh" style="left:31.876%;top:31.333%;width:9.750%;height:17.333%;background:#CFF0CB;border-radius:50%;"></div>
+<div class="tx" style="left:31.876%;top:31.333%;width:9.750%;height:17.333%;font-size:1.771cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>고려</div></div>
+<div class="tx" style="left:27.376%;top:50.667%;width:18.750%;height:13.333%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>네이버 검색<br>카드 뒷면</div></div>
+<div class="sh" style="left:48.751%;top:31.333%;width:9.750%;height:17.333%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:48.751%;top:31.333%;width:9.750%;height:17.333%;font-size:1.771cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>구매</div></div>
+<div class="tx" style="left:44.251%;top:50.667%;width:18.750%;height:13.333%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>생활용품 · 견과 옆 진열<br>교환권</div></div>
+<div class="sh" style="left:65.627%;top:31.333%;width:9.750%;height:17.333%;background:#CFF0CB;border-radius:50%;"></div>
+<div class="tx" style="left:65.627%;top:31.333%;width:9.750%;height:17.333%;font-size:1.771cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>재구매</div></div>
+<div class="tx" style="left:61.127%;top:50.667%;width:18.750%;height:13.333%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>영수증 쿠폰<br>앱 푸시</div></div>
+<div class="sh" style="left:82.502%;top:31.333%;width:9.750%;height:17.333%;background:#CFF0CB;border-radius:50%;"></div>
+<div class="tx" style="left:82.502%;top:31.333%;width:9.750%;height:17.333%;font-size:1.771cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>추천</div></div>
+<div class="tx" style="left:78.002%;top:50.667%;width:18.750%;height:13.333%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>산책 모임<br>친구 체험팩</div></div>
+<div class="sh" style="left:9.750%;top:66.000%;width:42.751%;height:6.933%;background:#FFFFFF;border-radius:1.950cqw;"></div>
+<div class="sh" style="left:10.350%;top:67.067%;width:8.250%;height:4.800%;background:#91E092;border-radius:1.350cqw;"></div>
+<div class="tx" style="left:10.350%;top:67.067%;width:8.250%;height:4.800%;font-size:1.198cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>Paid</div></div>
+<div class="tx" style="left:19.500%;top:66.000%;width:32.251%;height:6.933%;font-size:1.250cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>당근 지역 광고(매장 반경), 네이버 검색 광고</div></div>
+<div class="sh" style="left:53.251%;top:66.000%;width:42.751%;height:6.933%;background:#FFFFFF;border-radius:1.950cqw;"></div>
+<div class="sh" style="left:53.851%;top:67.067%;width:8.250%;height:4.800%;background:#91E092;border-radius:1.350cqw;"></div>
+<div class="tx" style="left:53.851%;top:67.067%;width:8.250%;height:4.800%;font-size:1.198cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>Earned</div></div>
+<div class="tx" style="left:63.002%;top:66.000%;width:32.251%;height:6.933%;font-size:1.250cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>강사모 노견 체험단 30명, 산책 모임 후기</div></div>
+<div class="sh" style="left:9.750%;top:74.267%;width:42.751%;height:6.933%;background:#FFFFFF;border-radius:1.950cqw;"></div>
+<div class="sh" style="left:10.350%;top:75.333%;width:8.250%;height:4.800%;background:#91E092;border-radius:1.350cqw;"></div>
+<div class="tx" style="left:10.350%;top:75.333%;width:8.250%;height:4.800%;font-size:1.198cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>Shared</div></div>
+<div class="tx" style="left:19.500%;top:74.267%;width:32.251%;height:6.933%;font-size:1.250cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>당근 비즈프로필, 밴드, '먹어도 되나요' 카드</div></div>
+<div class="sh" style="left:53.251%;top:74.267%;width:42.751%;height:6.933%;background:#FFFFFF;border-radius:1.950cqw;"></div>
+<div class="sh" style="left:53.851%;top:75.333%;width:8.250%;height:4.800%;background:#91E092;border-radius:1.350cqw;"></div>
+<div class="tx" style="left:53.851%;top:75.333%;width:8.250%;height:4.800%;font-size:1.198cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>Owned</div></div>
+<div class="tx" style="left:63.002%;top:74.267%;width:32.251%;height:6.933%;font-size:1.250cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>매장 POP, 앱 푸시, 영수증 쿠폰, 병원 카드</div></div>
+<div class="sh" style="left:9.750%;top:84.000%;width:86.252%;height:8.267%;background:#FFFFFF;border-radius:2.325cqw;"></div>
+<div class="tx" style="left:11.250%;top:84.000%;width:83.252%;height:8.267%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>유료 광고는 <span style="background:#D9F56B;font-weight:700;">파일럿 매장 반경</span>에만 쓰고, 나머지는 진열 · 동네 모임 · 체험단으로 채운다</div></div>
+</div></section>
+
+<section class="frame" id="s18"><div class="stage" style="background:#F6F4F0">
+<div class="sh" style="left:4.650%;top:0.000%;width:0.001%;height:100.000%;border-left:1px solid #111111;background:none;"></div>
+<div class="tx" style="left:0.750%;top:4.000%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>03</div></div>
+<div class="tx" style="left:0.750%;top:9.600%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>04</div></div>
+<div class="tx" style="left:0.750%;top:15.200%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>05</div></div>
+<div class="sh" style="left:0.975%;top:20.400%;width:2.850%;height:5.067%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:0.750%;top:20.800%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>06</div></div>
+<div class="tx" style="left:0.750%;top:26.400%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>07</div></div>
+<div class="tx" style="left:-2.850%;top:86.000%;width:10.500%;height:4.000%;transform:rotate(270deg);font-size:0.938cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>마케팅</div></div>
+<div class="tx" style="left:9.750%;top:5.067%;width:15.000%;height:4.000%;font-size:1.354cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>6.3</div></div>
+<div class="tx" style="left:9.750%;top:9.067%;width:86.252%;height:9.600%;font-size:3.125cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:left;"><div>동네 커뮤니티: 50대가 이미 있는 모임에 들어간다</div></div>
+<div class="tx" style="left:9.750%;top:18.933%;width:86.252%;height:6.667%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>새 커뮤니티를 만들지 않는다. 채널마다 <span style="background:#D9F56B;font-weight:700;">쿠폰 코드</span>를 달아 어디서 왔는지 센다.</div></div>
+<div class="tx" style="left:9.750%;top:94.400%;width:79.502%;height:4.000%;font-size:0.990cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>출처: 파이낸셜뉴스 (당근 모임 연령) · 아이뉴스24 (밴드) · 백지 PPT 29쪽</div></div>
+<div class="tx" style="left:91.502%;top:94.400%;width:5.250%;height:4.000%;font-size:1.146cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div>18</div></div>
+<div class="sh" style="left:15.750%;top:28.667%;width:18.750%;height:33.333%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:15.750%;top:28.667%;width:18.750%;height:33.333%;font-size:2.083cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>동물병원<br>12곳</div></div>
+<div class="tx" style="left:12.375%;top:63.333%;width:25.501%;height:8.667%;font-size:1.354cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>대기실에 '먹어도 되나요' 카드<br>+ 매장 체험팩 교환권</div></div>
+<div class="tx" style="left:11.625%;top:73.333%;width:27.001%;height:5.333%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div><span style="background:#D9F56B;font-weight:400;">측정: 병원별 쿠폰 코드</span></div></div>
+<div class="sh" style="left:43.876%;top:28.667%;width:18.750%;height:33.333%;background:#CFF0CB;border-radius:50%;"></div>
+<div class="tx" style="left:43.876%;top:28.667%;width:18.750%;height:33.333%;font-size:2.083cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>당근 · 밴드<br>산책 모임</div></div>
+<div class="tx" style="left:40.501%;top:63.333%;width:25.501%;height:8.667%;font-size:1.354cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>시식팩 + 매장 교환 쿠폰<br>당근 비즈프로필 운영</div></div>
+<div class="tx" style="left:39.751%;top:73.333%;width:27.001%;height:5.333%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div><span style="background:#D9F56B;font-weight:400;">측정: 모임별 쿠폰 회수율</span></div></div>
+<div class="sh" style="left:72.002%;top:28.667%;width:18.750%;height:33.333%;background:#CFF0CB;border-radius:50%;"></div>
+<div class="tx" style="left:72.002%;top:28.667%;width:18.750%;height:33.333%;font-size:2.083cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>강사모<br>체험단 30명</div></div>
+<div class="tx" style="left:68.627%;top:63.333%;width:25.501%;height:8.667%;font-size:1.354cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>노령견 보호자에게<br>2주 체험팩 (60만 원)</div></div>
+<div class="tx" style="left:67.877%;top:73.333%;width:27.001%;height:5.333%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div><span style="background:#D9F56B;font-weight:400;">측정: 기호도 · 거부율 · 후기</span></div></div>
+<div class="sh" style="left:9.750%;top:84.000%;width:86.252%;height:8.267%;background:#FFFFFF;border-radius:2.325cqw;"></div>
+<div class="tx" style="left:11.250%;top:84.000%;width:83.252%;height:8.267%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>병원에서 매장 방향으로만 안내한다. 수수료와 효능 표현은 쓰지 않는다</div></div>
+</div></section>
+
+<section class="frame" id="s19"><div class="stage" style="background:#F6F4F0">
+<div class="sh" style="left:4.650%;top:0.000%;width:0.001%;height:100.000%;border-left:1px solid #111111;background:none;"></div>
+<div class="tx" style="left:0.750%;top:4.000%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>03</div></div>
+<div class="tx" style="left:0.750%;top:9.600%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>04</div></div>
+<div class="tx" style="left:0.750%;top:15.200%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>05</div></div>
+<div class="sh" style="left:0.975%;top:20.400%;width:2.850%;height:5.067%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:0.750%;top:20.800%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>06</div></div>
+<div class="tx" style="left:0.750%;top:26.400%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>07</div></div>
+<div class="tx" style="left:-2.850%;top:86.000%;width:10.500%;height:4.000%;transform:rotate(270deg);font-size:0.938cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>마케팅</div></div>
+<div class="tx" style="left:9.750%;top:5.067%;width:15.000%;height:4.000%;font-size:1.354cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>6.4</div></div>
+<div class="tx" style="left:9.750%;top:9.067%;width:86.252%;height:9.600%;font-size:3.125cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:left;"><div>펫페어: 로컬 시식으로 먼저 확인하고, 협찬으로 넓힌다</div></div>
+<div class="tx" style="left:9.750%;top:18.933%;width:86.252%;height:6.667%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>펫페어는 <span style="background:#D9F56B;font-weight:700;">2030 보호자</span>를 만나는 자리다. 비용이 작은 순서로 간다.</div></div>
+<div class="tx" style="left:9.750%;top:94.400%;width:79.502%;height:4.000%;font-size:0.990cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>출처: 투트랙 손익 시뮬레이션 (전환율 15~20% 가정) · 2026 케이펫페어 서울 결과보고서</div></div>
+<div class="tx" style="left:91.502%;top:94.400%;width:5.250%;height:4.000%;font-size:1.146cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div>19</div></div>
+<div class="tx" style="left:9.750%;top:28.000%;width:45.001%;height:4.000%;font-size:1.250cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>표 4. 오프라인 · 펫페어 투트랙 손익</div></div>
+<table class="tb" style="left:9.750%;top:32.667%;width:86.252%;"><colgroup><col style="width:13.04%"><col style="width:30.43%"><col style="width:10.87%"><col style="width:10.43%"><col style="width:11.30%"><col style="width:11.30%"><col style="width:12.61%"></colgroup><tr style="height:5.400cqw"><td style="font-size:1.198cqw;text-align:left;background:#91E092;font-family:'SEBANG Gothic','Pretendard',sans-serif;font-weight:700;">트랙</td><td style="font-size:1.198cqw;text-align:center;background:#91E092;font-family:'SEBANG Gothic','Pretendard',sans-serif;font-weight:700;">실행 방식</td><td style="font-size:1.198cqw;text-align:center;background:#91E092;font-family:'SEBANG Gothic','Pretendard',sans-serif;font-weight:700;">투입비</td><td style="font-size:1.198cqw;text-align:center;background:#91E092;font-family:'SEBANG Gothic','Pretendard',sans-serif;font-weight:700;">전환 단골</td><td style="font-size:1.198cqw;text-align:center;background:#91E092;font-family:'SEBANG Gothic','Pretendard',sans-serif;font-weight:700;">1회차</td><td style="font-size:1.198cqw;text-align:center;background:#91E092;font-family:'SEBANG Gothic','Pretendard',sans-serif;font-weight:700;">12개월</td><td style="font-size:1.198cqw;text-align:center;background:#91E092;font-family:'SEBANG Gothic','Pretendard',sans-serif;font-weight:700;">단계</td></tr><tr style="height:5.400cqw"><td style="font-size:1.302cqw;text-align:left;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:700;"><span style="background:#D9F56B;font-weight:700;">A-1 로컬</span></td><td style="font-size:1.302cqw;text-align:left;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">직영점 주말 시식 데이<br>+ 당근 · 동물병원 쿠폰</td><td style="font-size:1.302cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">30만 원</td><td style="font-size:1.302cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">60명</td><td style="font-size:1.302cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;"><span style="background:#D9F56B;font-weight:700;">+11.8만</span></td><td style="font-size:1.302cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">+144.0만</td><td style="font-size:1.302cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">1단계 즉시</td></tr><tr style="height:5.400cqw"><td style="font-size:1.302cqw;text-align:left;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:700;">A-2 협찬</td><td style="font-size:1.302cqw;text-align:left;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">펫페어 웰컴키트 체험팩 500개<br>+ 매장 교환권</td><td style="font-size:1.302cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">106.3만 원</td><td style="font-size:1.302cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">75명</td><td style="font-size:1.302cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">−79.2만</td><td style="font-size:1.302cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">+21.4만</td><td style="font-size:1.302cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">2단계 확장</td></tr><tr style="height:5.400cqw"><td style="font-size:1.302cqw;text-align:left;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:700;">B 단독 부스</td><td style="font-size:1.302cqw;text-align:left;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">케이펫페어 단독 부스<br>+ 현장 QR 설문</td><td style="font-size:1.302cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">250만 원</td><td style="font-size:1.302cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">180명</td><td style="font-size:1.302cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">−150만대</td><td style="font-size:1.302cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">+95.7만</td><td style="font-size:1.302cqw;text-align:center;background:#FFFFFF;font-family:'Pretendard','Noto Sans KR',sans-serif;">성과 후 검토</td></tr></table>
+<div class="sh" style="left:9.750%;top:73.333%;width:86.252%;height:7.333%;background:#CFF0CB;border-radius:2.025cqw;"></div>
+<div class="tx" style="left:11.250%;top:73.333%;width:83.252%;height:7.333%;font-size:1.250cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>현장 QR 설문 10문항: 반려종 · 연령 · 체중 / 현재 사료 · 토핑 · 월 지출 · 선호 단백질 · 주간 팩 적정가 / 가까운 매장 → 교환권 발급</div></div>
+<div class="sh" style="left:9.750%;top:84.000%;width:86.252%;height:8.267%;background:#FFFFFF;border-radius:2.325cqw;"></div>
+<div class="tx" style="left:11.250%;top:84.000%;width:83.252%;height:8.267%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>먼저 <span style="background:#D9F56B;font-weight:700;">A-1 (30만 원, 1회차 흑자)</span>, 파일럿 통과 후 A-2로 확장한다</div></div>
+</div></section>
+
+<section class="frame" id="s20"><div class="stage" style="background:#F6F4F0">
+<div class="sh" style="left:4.650%;top:0.000%;width:0.001%;height:100.000%;border-left:1px solid #111111;background:none;"></div>
+<div class="tx" style="left:0.750%;top:4.000%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>03</div></div>
+<div class="tx" style="left:0.750%;top:9.600%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>04</div></div>
+<div class="tx" style="left:0.750%;top:15.200%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>05</div></div>
+<div class="tx" style="left:0.750%;top:20.800%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>06</div></div>
+<div class="sh" style="left:0.975%;top:26.000%;width:2.850%;height:5.067%;background:#91E092;border-radius:50%;"></div>
+<div class="tx" style="left:0.750%;top:26.400%;width:3.300%;height:4.267%;font-size:1.146cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>07</div></div>
+<div class="tx" style="left:-2.850%;top:86.000%;width:10.500%;height:4.000%;transform:rotate(270deg);font-size:0.938cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>검증</div></div>
+<div class="tx" style="left:9.750%;top:5.067%;width:15.000%;height:4.000%;font-size:1.354cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>7</div></div>
+<div class="tx" style="left:9.750%;top:9.067%;width:86.252%;height:9.600%;font-size:3.125cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:left;"><div>검증과 예산: 작게 쓰고, 숫자로 판정한다</div></div>
+<div class="tx" style="left:9.750%;top:18.933%;width:86.252%;height:6.667%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>비슷한 직영 매장을 <span style="background:#D9F56B;font-weight:700;">6곳씩 짝지어</span> 출시 전후의 순증만 본다.</div></div>
+<div class="tx" style="left:9.750%;top:94.400%;width:79.502%;height:4.000%;font-size:0.990cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;"><div>출처: 직영 매장 판매 자료 · 유사 매장 매칭 설계 · 과거 반려 8종 직영 실적. 마진 35%는 가정</div></div>
+<div class="tx" style="left:91.502%;top:94.400%;width:5.250%;height:4.000%;font-size:1.146cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:right;"><div>20</div></div>
+<div class="sh" style="left:9.750%;top:28.667%;width:16.650%;height:8.000%;background:#CFF0CB;clip-path:polygon(0 0,calc(100% - 2.250cqw) 0,100% 50%,calc(100% - 2.250cqw) 100%,0 100%);"></div>
+<div class="tx" style="left:10.875%;top:28.667%;width:14.250%;height:8.000%;font-size:1.458cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>후보 선별</div></div>
+<div class="tx" style="left:10.500%;top:38.000%;width:15.750%;height:9.333%;font-size:1.198cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:left;"><div>상권 점수 상위<br>직영 매장</div></div>
+<div class="sh" style="left:27.151%;top:28.667%;width:16.650%;height:8.000%;background:#CFF0CB;clip-path:polygon(0 0,calc(100% - 2.250cqw) 0,100% 50%,calc(100% - 2.250cqw) 100%,0 100%);"></div>
+<div class="tx" style="left:28.276%;top:28.667%;width:14.250%;height:8.000%;font-size:1.458cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>짝짓기</div></div>
+<div class="tx" style="left:27.901%;top:38.000%;width:15.750%;height:9.333%;font-size:1.198cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:left;"><div>매출 · 객수 · 반려<br>냉동 · 베베 비중</div></div>
+<div class="sh" style="left:44.551%;top:28.667%;width:16.650%;height:8.000%;background:#91E092;clip-path:polygon(0 0,calc(100% - 2.250cqw) 0,100% 50%,calc(100% - 2.250cqw) 100%,0 100%);"></div>
+<div class="tx" style="left:45.676%;top:28.667%;width:14.250%;height:8.000%;font-size:1.458cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>파일럿 운영</div></div>
+<div class="tx" style="left:45.301%;top:38.000%;width:15.750%;height:9.333%;font-size:1.198cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:left;"><div>시험 6곳 vs 대조 6곳<br>12주</div></div>
+<div class="sh" style="left:61.952%;top:28.667%;width:16.650%;height:8.000%;background:#CFF0CB;clip-path:polygon(0 0,calc(100% - 2.250cqw) 0,100% 50%,calc(100% - 2.250cqw) 100%,0 100%);"></div>
+<div class="tx" style="left:63.077%;top:28.667%;width:14.250%;height:8.000%;font-size:1.458cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>전후 비교</div></div>
+<div class="tx" style="left:62.702%;top:38.000%;width:15.750%;height:9.333%;font-size:1.198cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:left;"><div>시험점 변화 −<br>대조점 변화</div></div>
+<div class="sh" style="left:79.352%;top:28.667%;width:16.650%;height:8.000%;background:#CFF0CB;clip-path:polygon(0 0,calc(100% - 2.250cqw) 0,100% 50%,calc(100% - 2.250cqw) 100%,0 100%);"></div>
+<div class="tx" style="left:80.477%;top:28.667%;width:14.250%;height:8.000%;font-size:1.458cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:left;font-weight:700;"><div>판정</div></div>
+<div class="tx" style="left:80.102%;top:38.000%;width:15.750%;height:9.333%;font-size:1.198cqw;color:#6B6B66;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:left;"><div>확대 / 수정 / 중단</div></div>
+<div class="sh" style="left:9.750%;top:50.000%;width:27.751%;height:30.667%;background:#FFFFFF;border-radius:1.500cqw;"></div>
+<div class="sh" style="left:11.250%;top:52.667%;width:24.751%;height:11.333%;background:#91E092;border-radius:1.500cqw;"></div>
+<div class="tx" style="left:11.250%;top:52.667%;width:24.751%;height:11.333%;font-size:2.708cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>월 11만 원</div></div>
+<div class="tx" style="left:11.250%;top:66.000%;width:24.751%;height:12.667%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>매장당 반려 매출이 넘으면 확대<br>5.5만 원 미만이면 중단 검토</div></div>
+<div class="sh" style="left:39.001%;top:50.000%;width:27.751%;height:30.667%;background:#FFFFFF;border-radius:1.500cqw;"></div>
+<div class="sh" style="left:40.501%;top:52.667%;width:24.751%;height:11.333%;background:#CFF0CB;border-radius:1.500cqw;"></div>
+<div class="tx" style="left:40.501%;top:52.667%;width:24.751%;height:11.333%;font-size:2.708cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>500만 원 이내</div></div>
+<div class="tx" style="left:40.501%;top:66.000%;width:24.751%;height:12.667%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>파일럿 3개월 예산<br>설비 투자 0원</div></div>
+<div class="sh" style="left:68.252%;top:50.000%;width:27.751%;height:30.667%;background:#FFFFFF;border-radius:1.500cqw;"></div>
+<div class="sh" style="left:69.752%;top:52.667%;width:24.751%;height:11.333%;background:#CFF0CB;border-radius:1.500cqw;"></div>
+<div class="tx" style="left:69.752%;top:52.667%;width:24.751%;height:11.333%;font-size:2.708cqw;color:#111111;font-family:'SEBANG Gothic','Pretendard',sans-serif;justify-content:center;text-align:center;font-weight:700;"><div>283만 원</div></div>
+<div class="tx" style="left:69.752%;top:66.000%;width:24.751%;height:12.667%;font-size:1.302cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:flex-start;text-align:center;"><div>1단계 예상 매출 (직영 6곳, 3개월)<br>2단계 직영 34곳 연 6,422만 원</div></div>
+<div class="sh" style="left:9.750%;top:84.000%;width:86.252%;height:8.267%;background:#FFFFFF;border-radius:2.325cqw;"></div>
+<div class="tx" style="left:11.250%;top:84.000%;width:83.252%;height:8.267%;font-size:1.667cqw;color:#111111;font-family:'Pretendard','Noto Sans KR',sans-serif;justify-content:center;text-align:center;"><div>판정 지표: 순증 매출 · <span style="background:#D9F56B;font-weight:700;">7일 내 재구매율</span> · 상온 동반 구매 · 구매자 연령</div></div>
+</div></section>
 </main>
-<nav class="nav" aria-label="슬라이드 넘김">
-  <button type="button" id="prev">이전</button>
-  <output id="count" aria-live="polite">0 / 10</output>
-  <button type="button" id="next">다음</button>
-</nav>
+<div class="hint">↑ ↓ 또는 스페이스로 넘기기</div>
 <script>
-(function(){
-  // 막대: 반려 vs 전체 (연령 확인 회원 기준, %)
-  var age=[["30대",6.0,10.1],["40대",23.6,23.1],["50대",44.9,27.3],["60세 이상",23.6,37.7]];
-  document.getElementById("ageBars").innerHTML=age.map(function(a){
-    return '<div class="row"><div class="lab">'+a[0]+'</div><div class="pair">'+
-      '<div class="bar g" style="width:'+(a[1]/50*82)+'%"><span><b>'+a[1].toFixed(1)+'%</b></span></div>'+
-      '<div class="bar" style="width:'+(a[2]/50*82)+'%"><span>'+a[2].toFixed(1)+'%</span></div></div></div>';}).join("");
-  var lift=[["닭안심·닭가슴살",2.14,1],["단호박·고구마",0.99,0],["초록베베 다짐육",0.92,0]];
-  document.getElementById("liftBars").innerHTML=lift.map(function(a){
-    return '<div class="row" style="grid-template-columns:8.6em 1fr"><div class="lab">'+a[0]+'</div>'+
-      '<div class="bar'+(a[2]?' g':'')+'" style="width:'+(a[1]/2.5*80)+'%;height:1.5em"><span>'+(a[2]?'<b>':'')+a[1].toFixed(2)+'배'+(a[2]?'</b>':'')+'</span></div></div>';}).join("");
-  var noun=[["급여",73],["주의",26],["거부",13],["알러지",13]];
-  document.getElementById("nounBars").innerHTML=noun.map(function(a){
-    return '<div class="row" style="grid-template-columns:3.6em 1fr"><div class="lab">'+a[0]+'</div>'+
-      '<div class="bar g" style="width:'+(a[1]/80*84)+'%"><span>'+a[1]+'회</span></div></div>';}).join("");
-  // 점 917개 중 3개
-  var hot={131:1,502:1,777:1},d="";
-  for(var i=0;i<917;i++){d+='<i style="aspect-ratio:1;border-radius:50%;background:'+(hot[i]?'var(--green)':'#D3DCD5')+(hot[i]?';transform:scale(1.9)':'')+'"></i>';}
-  document.getElementById("dots").innerHTML=d;
-  // 넘김
-  var deck=document.getElementById("deck"),frames=deck.querySelectorAll(".frame"),count=document.getElementById("count");
-  function cur(){return Math.round(deck.scrollLeft/deck.clientWidth);}
-  function go(n){n=Math.max(0,Math.min(frames.length-1,n));deck.scrollTo({left:n*deck.clientWidth});}
-  function upd(){count.textContent=cur()+" / "+(frames.length-1);}
-  document.getElementById("prev").addEventListener("click",function(){go(cur()-1);});
-  document.getElementById("next").addEventListener("click",function(){go(cur()+1);});
-  document.addEventListener("keydown",function(e){
-    if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();go(cur()+1);}
-    if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(cur()-1);}
-  });
-  deck.addEventListener("scroll",upd,{passive:true});upd();
-})();
+// 키보드로 한 장씩 넘기기
+const deck=document.getElementById('deck');
+addEventListener('keydown',e=>{
+  const h=innerHeight;
+  if(['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();deck.scrollBy({top:h,behavior:'smooth'});}
+  if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();deck.scrollBy({top:-h,behavior:'smooth'});}
+});
 </script>
 </body>
 </html>
