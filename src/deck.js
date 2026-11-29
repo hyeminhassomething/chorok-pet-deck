@@ -91,24 +91,39 @@ const row=(x,y,w,l,v,o={})=>{T(s,l,{x,y,w:w*0.62,h:0.3,fontSize:o.fs||11.5,color
   T(s,o.hl?[hl(v)]:v,{x:x+w*0.4,y,w:w*0.6,h:0.3,fontSize:o.vfs||o.fs||11.5,bold:o.vb!==false,align:'right',color:o.c||K});};
 const bars=(x,y,w)=>{let bx=x; [3,1,2,1,4,1,1,3,2,1,3,1,2,4,1,2,1,3,1,2,3,1,1,2].forEach((k,i)=>{const ww=k*w/47; if(i%2===0) s.addShape(p.ShapeType.rect,{x:bx,y,w:ww,h:0.3,fill:{color:K},line:{color:K}}); bx+=ww;});};
 
-// ===== A: 큰 영수증 한 장 + 옆 주석
+// ===== C: 영수증 + 그림
 s=base(0,'1.2','반려 영수증을 뜯어 보면, 50대 단골이 장 보며 같이 담았다',LEAD3,SRC3);
-{const x=1.6,w=4.3,y=2.1,ix=x+0.3,iw=w-0.6; paper(x,y,w,4.1);
+{const x=1.5,w=3.5,y=2.1,ix=x+0.28,iw=w-0.56; paper(x,y,w,4.1);
  T(s,'반려 영수증',{x:ix,y:y+0.12,w:iw,h:0.36,fontSize:17,bold:true,align:'center',fontFace:FT});
- T(s,'직영 매장 · 2025.1~8 · 3,345건 요약',{x:ix,y:y+0.48,w:iw,h:0.24,fontSize:9.5,color:G,align:'center'});
+ T(s,'직영 매장 · 2025.1~8 · 3,345건',{x:ix,y:y+0.48,w:iw,h:0.24,fontSize:9.5,color:G,align:'center'});
  dash(ix,y+0.8,iw);
- const R=[['구매자  50대','30%',1],['        40대 · 60세 이상','각 16%'],['        20·30대','5%'],null,['다른 상품과 함께 구매','74%',1],['반려만 구매','26%'],null,['닭가슴살·닭안심 동반','2.14배',1],['간식 판매 중 1만 원 아래 2종','67%',1]];
- let yy=y+0.88; const ys=[];
- R.forEach(r=>{ if(!r){dash(ix,yy+0.06,iw); yy+=0.14; return;} ys.push(yy); row(ix,yy,iw,r[0],r[1],{hl:r[2],fs:11.5,vfs:r[2]?13:11.5,c:r[2]?K:G,vb:!!r[2]}); yy+=0.3;});
- dash(ix,yy+0.06,iw);
- T(s,'1건 평균 합계',{x:ix,y:yy+0.14,w:2,h:0.42,fontSize:12.5,bold:true}); T(s,'49,700원',{x:ix+1.4,y:yy+0.12,w:iw-1.4,h:0.46,fontSize:23,bold:true,align:'right'});
- T(s,'50대 일반 영수증 24,738원',{x:ix,y:yy+0.56,w:iw,h:0.22,fontSize:9.5,color:G,align:'right'});
- [['누가 샀나','매장에서는 50대가 가장 많이 샀다','타깃 (2.3)',ys[0]],['어떻게 샀나','4건 중 3건은 장을 보면서 같이 담았다','다시 할 이유 (2.5)',ys[3]],['무엇과 담았나','반려 장바구니만의 신호는 닭가슴살·닭안심','1호 원물 (3.3) · 진열 (3.5)',ys[5]],['무엇이 팔렸나','닭가슴살 7,999원 · 오리안심 9,998원','가격 (3.4)',ys[6]]].forEach((a,i)=>{const ay=2.2+i*0.98;
-   s.addShape(p.ShapeType.line,{x:x+w+0.05,y:ay+0.42,w:0.7,h:0,line:{color:LN,width:0.75}});
-   RR(s,6.75,ay+0.02,1.45,0.32,GR,0.16); T(s,a[0],{x:6.75,y:ay+0.02,w:1.45,h:0.32,fontSize:11,bold:true,align:'center'});
-   T(s,a[1],{x:8.35,y:ay,w:4.5,h:0.36,fontSize:14.5,bold:true}); T(s,'→ '+a[2],{x:8.35,y:ay+0.38,w:4.4,h:0.28,fontSize:11,color:G});});}
+ [['반려 + 상온 상품','59%'],['반려 + 신선 상품','14%'],['반려만','26%']].forEach((r,j)=>row(ix,y+0.9+j*0.32,iw,r[0],r[1],{fs:11.5,c:G,vb:false}));
+ dash(ix,y+1.92,iw);
+ row(ix,y+2.0,iw,'다른 상품과 함께 구매','74%',{hl:1,fs:12,vfs:15,b:1});
+ dash(ix,y+2.42,iw);
+ T(s,'1건 평균 합계',{x:ix,y:y+2.5,w:2,h:0.42,fontSize:12,bold:true}); T(s,'49,700원',{x:ix+1.1,y:y+2.48,w:iw-1.1,h:0.46,fontSize:22,bold:true,align:'right'});
+ T(s,'50대 일반 영수증 24,738원',{x:ix,y:y+2.92,w:iw,h:0.22,fontSize:9.5,color:G,align:'right'});
+ bars(ix+0.3,y+3.3,iw-0.6);
+ // right: 3 panels
+ const px=5.5;
+ T(s,'누가 샀나 · 매장 반려 구매자 중 비중',{x:px,y:2.1,w:3.4,h:0.28,fontSize:12,color:G});
+ [['50대',30,GR,true],['40대',16,LGR],['60세 이상',16,LGR],['20·30대',5,BE]].forEach((a,i)=>{const yy=2.5+i*0.42;
+  T(s,a[0],{x:px,y:yy,w:0.95,h:0.32,fontSize:12});
+  RR(s,px+1.0,yy+0.03,a[1]*0.055,0.26,a[2],0.06);
+  T(s,a[3]?[hl(a[1]+'%')]:a[1]+'%',{x:px+1.0+a[1]*0.055+0.08,y:yy,w:0.8,h:0.32,fontSize:a[3]?15:12.5,bold:true,color:a[3]?K:G});});
+ T(s,'무엇과 담았나 · 같은 조건의 일반 영수증 대비',{x:px,y:4.3,w:3.6,h:0.28,fontSize:12,color:G});
+ [['닭가슴살·닭안심',2.14,GR,true],['고구마·단호박',0.99,BE],['초록베베 다짐육',0.92,BE]].forEach((a,i)=>{const yy=4.68+i*0.42;
+  T(s,a[0],{x:px,y:yy,w:1.45,h:0.32,fontSize:11.5});
+  RR(s,px+1.5,yy+0.03,a[1]*0.62,0.26,a[2],0.06);
+  T(s,a[3]?[hl(a[1]+'배')]:a[1]+'배',{x:px+1.5+a[1]*0.62+0.08,y:yy,w:0.8,h:0.32,fontSize:a[3]?15:12,bold:true,color:a[3]?K:G});});
+ RR(s,9.5,2.15,3.3,3.9,LGR,0.25);
+ T(s,'무엇이 팔렸나',{x:9.75,y:2.32,w:2.8,h:0.3,fontSize:12,color:K});
+ T(s,'67%',{x:9.75,y:2.7,w:2.8,h:0.9,fontSize:54,bold:true});
+ T(s,'1만 원 아래 2종이\n간식 판매에서 차지한 비중',{x:9.75,y:3.65,w:2.8,h:0.55,fontSize:12,valign:'top'});
+ [['닭가슴살','7,999원'],['오리안심','9,998원']].forEach((a,i)=>{const yy=4.45+i*0.5;
+  RR(s,9.75,yy,2.8,0.42,W,0.21); T(s,a[0],{x:9.95,y:yy,w:1.2,h:0.42,fontSize:12,bold:true}); T(s,a[1],{x:11.0,y:yy,w:1.35,h:0.42,fontSize:12,align:'right'});});
+ T(s,'1.3만~1.5만 원 간식은 덜 팔렸다',{x:9.75,y:5.5,w:2.8,h:0.3,fontSize:10.5,color:K});}
 sowhat(s,SW3);
-
 }
 // 7 (4.1)
 s=base(1,'2.1','펫푸드 시장은 크고, 개는 늘지 않고 나이가 든다',[{text:'성장은 더 많은 개가 아니라 '},hl('같은 개에게 더 좋은 것'),{text:'에서 나온다.'}],'KREI (2018~2024) · KB 2025 한국 반려동물 보고서 · 농식품부 2024 국민의식조사');
