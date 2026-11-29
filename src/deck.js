@@ -127,12 +127,44 @@ s=base(0,'1.2','반려 상품은 남아 있는 단골이 장 보며 담던 상�
 sowhat(s,[{text:'반려 상품은 '},hl('남아 있는 단골이 사던 상품'),{text:'이다. 4건 중 1건은 그것만 사러 왔다'}]);
 }
 // 7 (4.1)
-s=base(1,'2.1','펫푸드 시장은 크고, 개는 늘지 않고 나이가 든다',[{text:'성장은 더 많은 개가 아니라 '},hl('같은 개에게 더 좋은 것'),{text:'에서 나온다.'}],'KREI (2018~2024) · KB 2025 한국 반려동물 보고서 · 농식품부 2024 국민의식조사');
-[['2.36조 원','국내 펫푸드 시장 (2024)','2018년 1.33조 원에서\n연 10.3% 성장',GR,3.6],['546만 마리','반려견 수','556만 마리에서\n2024년 첫 감소',LGR,3.0],['26.8%','9세 이상 반려견','반려가구는 591만 가구',LGR,2.6]].forEach((a,i)=>{const cx=[3.2,7.2,10.7][i],d=a[4];
-  C(s,cx-d/2,3.9-d/2,d,a[3]); T(s,a[0],{x:cx-d/2,y:3.9-0.75,w:d,h:0.8,fontSize:i?30:38,bold:true,align:'center'});
-  T(s,a[1],{x:cx-d/2,y:3.9+0.05,w:d,h:0.4,fontSize:14,bold:true,align:'center'});
-  T(s,a[2],{x:cx-d/2,y:3.9+0.45,w:d,h:0.6,fontSize:11.5,align:'center',valign:'top'});});
-sowhat(s,[{text:"마리 수는 정체, 연령은 상승 → 식단을 '바꾸는' 수요가 아니라 "},hl("'더하는' 수요")]);
+{
+const TT='펫푸드 시장은 커지는데, 개는 늘지 않고 나이가 든다';
+const LD=[{text:'분자(시장)는 커지고 분모(개의 수)는 그대로다. '},hl('한 마리에 쓰는 돈'),{text:'이 늘고, 그 한 마리는 나이가 든다.'}];
+const SR='KREI (펫푸드 시장 2018~2024) · KB 2025 한국 반려동물 보고서 (반려견 수 2023~2024, 견당 양육비) · 농식품부 2024 국민의식조사 · 유로모니터. 따옴표는 흐름을 요약한 문구';
+const SWx=[{text:'마리 수는 정체, 한 마리에 쓰는 돈은 증가 → 식단을 바꾸는 수요가 아니라 '},hl("'더하는' 수요")];
+const QT=[['7세 이상 전용 사료','노령견 세분화 · 풀무원·대상·굽네'],['진단·설문형 맞춤 사료','초개인화'],['2028년부터 입증 의무','휴먼그레이드'],['토퍼 플랜 주 14.70달러','해외 토퍼 · Ollie']];
+const clip=(x,y,w,q,src,rot)=>{s.addShape(p.ShapeType.rect,{x,y,w,h:0.78,fill:{color:W},line:{color:W},rotate:rot||0});
+  s.addShape(p.ShapeType.rect,{x,y,w:0.06,h:0.78,fill:{color:K},line:{color:K},rotate:rot||0});
+  T(s,'“'+q+'”',{x:x+0.2,y:y+0.08,w:w-0.3,h:0.36,fontSize:12.5,bold:true,rotate:rot||0});
+  T(s,src,{x:x+0.2,y:y+0.44,w:w-0.3,h:0.26,fontSize:9,color:G,rotate:rot||0});};
+const chip=(x,y,w,t,c,tc)=>{RR(s,x,y,w,0.34,c,0.17);T(s,t,{x,y,w,h:0.34,fontSize:11.5,bold:true,align:'center',color:tc||K});};
+
+
+const result=(x,y,w,hh)=>{RR(s,x,y,w,hh,HL,0.3);
+ T(s,'한 마리에\n쓰는 돈 ▲',{x,y:y+0.2,w,h:1.25,fontSize:30,bold:true,align:'center'});
+ T(s,'반려견 1마리 월 13.5만 원',{x,y:y+1.5,w,h:0.3,fontSize:12,align:'center'});
+ s.addShape(p.ShapeType.line,{x:x+0.5,y:y+1.98,w:w-1.0,h:0,line:{color:K,width:0.75}});
+ T(s,'그 한 마리는',{x,y:y+2.08,w,h:0.28,fontSize:11,align:'center'});
+ T(s,'9세 이상 26.8%',{x,y:y+2.36,w,h:0.5,fontSize:21,bold:true,align:'center'});};
+const quotes=()=>QT.forEach((a,i)=>{const x=1.3+i*2.92; T(s,'“'+a[0]+'”',{x,y:5.62,w:2.8,h:0.3,fontSize:12,bold:true}); T(s,'— '+a[1],{x,y:5.9,w:2.8,h:0.24,fontSize:9,color:G});
+  if(i) s.addShape(p.ShapeType.line,{x:x-0.14,y:5.66,w:0,h:0.45,line:{color:LN,width:0.75}});});
+const eq=(x,y)=>T(s,'=',{x,y,w:0.8,h:0.75,fontSize:44,bold:true,align:'center'});
+
+
+s=base(1,'2.1',TT,LD,SR);
+{const L=3.95; // 분수선
+ T(s,'분자 · 펫푸드 시장',{x:1.5,y:2.05,w:3,h:0.26,fontSize:11,color:G});
+ s.addShape(p.ShapeType.round2SameRect,{x:3.6,y:L-0.93,w:1.7,h:0.93,fill:{color:LGR},line:{color:LGR}}); T(s,'1.33조 원',{x:3.6,y:L-0.93,w:1.7,h:0.93,fontSize:15,bold:true,color:G,align:'center'}); T(s,'2018',{x:2.9,y:L-0.4,w:0.65,h:0.3,fontSize:10.5,color:G,align:'right'});
+ s.addShape(p.ShapeType.round2SameRect,{x:5.5,y:L-1.65,w:2.2,h:1.65,fill:{color:GR},line:{color:GR}}); T(s,'2.36조 원',{x:5.5,y:L-1.5,w:2.2,h:0.8,fontSize:27,bold:true,align:'center'}); T(s,'2024 · ▲ 1.8배',{x:5.5,y:L-0.7,w:2.2,h:0.4,fontSize:12,bold:true,align:'center'});
+ s.addShape(p.ShapeType.rect,{x:1.5,y:L,w:6.3,h:0.07,fill:{color:K},line:{color:K}});
+ T(s,'분모 · 반려견 수',{x:1.5,y:L+0.2,w:1.9,h:0.42,fontSize:11,color:G});
+ s.addShape(p.ShapeType.rect,{x:3.6,y:L+0.2,w:1.7,h:0.42,fill:{color:BE},line:{color:BE}}); T(s,'556만 마리',{x:3.6,y:L+0.2,w:1.7,h:0.42,fontSize:12,bold:true,color:G,align:'center'});
+ s.addShape(p.ShapeType.rect,{x:5.5,y:L+0.2,w:2.2,h:0.41,fill:{color:BE},line:{color:BE}}); T(s,'546만 마리 · ▼ 1.7%',{x:5.5,y:L+0.2,w:2.2,h:0.41,fontSize:12,bold:true,color:G,align:'center'});
+ T(s,'2023',{x:3.6,y:L+0.66,w:1.7,h:0.26,fontSize:10,color:G,align:'center'}); T(s,'2024',{x:5.5,y:L+0.66,w:2.2,h:0.26,fontSize:10,color:G,align:'center'});
+ eq(7.9,3.55); result(8.85,2.2,3.95,3.1); quotes();}
+sowhat(s,SWx);
+
+}
 // 8 (4.2)
 s=base(1,'2.2','하루 비용으로 보면 가운데가 비어 있다',[{text:'저가 사료와 처방식·화식 사이, '},hl("'사료 + 토핑' 하루 1,000원대"),{text:'가 빈 칸이다.'}],'각 브랜드 공식몰 · 오픈마켓 2026-11 조회. 5kg 노령 소형견, 건사료 하루 90g · 토핑 하루 15g 가정');
 T(s,'그림 4. 5kg 노령 소형견 하루 비용',{x:1.3,y:2.1,w:5,h:0.3,fontSize:12,color:G});
