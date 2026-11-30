@@ -4,6 +4,7 @@ const F='Pretendard';
 const p=new pptxgen(); p.layout='LAYOUT_WIDE'; p.title='초록반려 원물 토핑';
 const SEC=[['01','내부 분석'],['02','외부 시장'],['03','상품'],['04','마케팅'],['05','기대효과']];
 let PG=0;
+const SUB={'1.1':'과거 실적','1.2':'구매 패턴','1.3':'중단 원인','2.1':'시장','2.2':'타깃','2.3':'SWOT','3.1':'원물 토핑','3.2':'초록베베','3.3':'상품군 예시','3.4':'가격','4.1':'펫페어 ① 이유','4.2':'펫페어 ② 운영','4.3':'온라인','4.4':'오프라인','5':'기대효과'};
 const coMark=(s,light)=>{s.addImage({path:'art/code_logo.png',x:11.86,y:7.115,w:0.27,h:0.27*487/566}); s.addText('×',{x:12.14,y:7.08,w:0.16,h:0.3,fontFace:'Pretendard',fontSize:9,color:light?'B9C7B5':'6B6B66',align:'center',valign:'middle',margin:0,isTextBox:true}); s.addImage({path:'art/cm_mark.png',x:12.31,y:7.1,w:0.26,h:0.26});};
 const FT='SEBANG Gothic';
 const T=(s,t,o)=>s.addText(t,Object.assign({fontFace:(o.fontSize>=19?FT:F),color:K,margin:0,valign:'middle',isTextBox:true},o));
@@ -17,7 +18,7 @@ function base(cur,tag,title,lead,src){
   SEC.forEach((a,i)=>{const y=0.3+i*0.42; if(i===cur) C(s,0.13,y-0.03,0.38,GR);
     T(s,a[0],{x:0.1,y,w:0.44,h:0.32,fontSize:11,align:'center'});});
   T(s,SEC[cur][1],{x:-0.38,y:6.45,w:1.4,h:0.3,fontSize:9,color:G,align:'center',rotate:270});
-  T(s,tag,{x:1.3,y:0.38,w:2,h:0.3,fontSize:13,bold:true,color:G});
+  T(s,SUB[tag]?[{text:tag+'   '},{text:SUB[tag],options:{color:K}}]:tag,{x:1.3,y:0.38,w:6,h:0.3,fontSize:13,bold:true,color:G});
   T(s,title,{x:1.3,y:0.68,w:11.5,h:0.72,fontSize:30});
   if(lead) T(s,lead,{x:1.3,y:1.42,w:11.5,h:0.5,fontSize:16});
   if(src) T(s,'출처: '+src,{x:1.3,y:7.08,w:10.6,h:0.3,fontSize:9.5,color:G});
@@ -45,11 +46,11 @@ T(s,'2026년 12월 4일\n[팀원 이름]',{x:0.9,y:6.05,w:5,h:0.7,fontSize:13,va
 s=p.addSlide(); PG++; s.background={color:BG};
 T(s,'목차',{x:0,y:0.7,w:13.333,h:0.8,fontSize:32,align:'center'});
 s.addShape(p.ShapeType.line,{x:1.2,y:4.3,w:10.9,h:0,line:{color:K,width:0.75}});
-[['01','초록마을 내부 분석','예전 반려 상품 · 영수증\n왜 끊겼나'],['02','외부 시장 분석','시장 · 타깃 · SWOT'],['03','상품 라인업','원물 토핑 정의 · 초록베베\n상품군 예시 · 가격'],['04','마케팅','펫페어 · 온라인(인스타그램)\n오프라인(매장)'],['05','기대효과','예상 매출과 이익\n매출 밖의 효과']].forEach((a,i)=>{const x=1.45+i*2.18;
-  C(s,x+0.25,1.9,1.7,i%2?LGR:GR); T(s,a[0],{x:x+0.25,y:1.9,w:1.7,h:1.7,fontSize:34,bold:true,align:'center'});
+[['01','초록마을 내부 분석',['1.1','1.2','1.3']],['02','외부 시장 분석',['2.1','2.2','2.3']],['03','상품 라인업',['3.1','3.2','3.3','3.4']],['04','마케팅',['4.1','4.2','4.3','4.4']],['05','기대효과',['예상 매출과 이익','매출 밖의 효과']]].forEach((a,i)=>{const x=1.45+i*2.18;
+  s.addImage({path:'art/paw_'+(i%2?'l':'g')+'.png',x:x+0.1,y:1.7,w:2.0,h:2.0}); T(s,a[0],{x:x+0.1,y:2.62,w:2.0,h:0.9,fontSize:30,bold:true,align:'center'});
   C(s,x+1.04,4.24,0.12,K);
   T(s,a[1],{x:x-0.1,y:4.6,w:2.4,h:0.45,fontSize:17,bold:true,align:'center'});
-  T(s,a[2],{x:x-0.1,y:5.1,w:2.4,h:0.8,fontSize:12.5,color:G,align:'center',valign:'top'});});
+  a[2].forEach((t,j)=>{if(SUB[t]){T(s,t,{x:x+0.2,y:5.12+j*0.3,w:0.45,h:0.28,fontSize:12,bold:true,color:G}); T(s,SUB[t],{x:x+0.68,y:5.12+j*0.3,w:1.7,h:0.28,fontSize:12.5});} else T(s,t,{x:x-0.1,y:5.12+j*0.3,w:2.4,h:0.28,fontSize:12.5,align:'center'});});});
 T(s,String(PG),{x:12.2,y:7.08,w:0.7,h:0.3,fontSize:11,color:G,align:'right'}); coMark(s);
 // ===== 제안 (임시)
 const SRCR=(x,y,w,t)=>T(s,'출처: '+t,{x,y,w,h:0.3,fontSize:7.5,color:G,valign:'top'});
@@ -64,7 +65,7 @@ T(s,String(PG),{x:12.2,y:7.08,w:0.7,h:0.3,fontSize:11,color:'B9C7B5',align:'righ
 
 const seg2=(x1,y1,x2,y2,c,wd)=>{const up=y2<y1; s.addShape(p.ShapeType.line,{x:x1,y:Math.min(y1,y2),w:x2-x1,h:Math.abs(y2-y1)||0.0001,flipV:up,line:{color:c,width:wd||2}});};
 // ===== 4쪽 (1.1)
-s=base(0,'1.1','예전 반려 상품은 어땠을까: 들여놓은 만큼 다 팔렸다',[{text:'초록마을이 팔았던 반려 8개 상품을 다시 들여다봤다. '},hl('갈수록 더 팔렸고'),{text:', 산 사람은 다시 샀다.'}],null);
+s=base(0,'1.1','예전 반려 상품은 들여놓은 만큼 다 팔렸다',[{text:'초록마을이 팔았던 반려 8개 상품을 다시 들여다봤다. '},hl('갈수록 더 팔렸고'),{text:', 산 사람은 다시 샀다.'}],null);
 {const cx=1.9,cw=5.0,b=5.35,k=1.55,DK='2E7D3A',X=i=>cx+0.5+i*(cw-1.0)/3;
  T(s,'그림 1. 출시 뒤 판매 유지 (출시 0~2개월 평균 = 1)',{x:1.3,y:2.02,w:6,h:0.26,fontSize:11,color:G});
  RR(s,1.3,2.32,6.0,3.5,W,0.2);
@@ -86,7 +87,7 @@ s=base(0,'1.1','예전 반려 상품은 어땠을까: 들여놓은 만큼 다 �
 sowhat(s,[{text:'신상품은 보통 식는데, 반려 상품은 '},hl('갈수록 더 팔렸다')]);
 
 // ===== 5쪽 (1.2)
-s=base(0,'1.2','영수증과 장바구니: 장 보며 담는 단일 원료 간식이었다',[{text:'반려 상품이 담긴 영수증을 뜯어 보면 '},hl('누가, 어떻게, 얼마에'),{text:' 샀는지가 보인다.'}],null);
+s=base(0,'1.2','영수증을 보면, 단골이 장 보며 담는 단일 원료 간식이었다',[{text:'반려 상품이 담긴 영수증을 뜯어 보면 '},hl('누가, 어떻게, 얼마에'),{text:' 샀는지가 보인다.'}],null);
 {const paper=(x,y,w,h)=>{s.addShape(p.ShapeType.rect,{x,y,w,h,fill:{color:W},line:{color:W}}); const n=Math.round(w/0.16),tw=w/n; for(let i=0;i<n;i++) s.addShape(p.ShapeType.triangle,{x:x+i*tw,y:y+h-0.09,w:tw,h:0.1,fill:{color:BG},line:{color:BG}});};
  const dash=(x,y,w)=>s.addShape(p.ShapeType.line,{x,y,w,h:0,line:{color:K,width:0.75,dashType:'dash'}});
  const row=(x,y,w,l,v,o={})=>{T(s,l,{x,y,w:w*0.66,h:0.28,fontSize:o.fs||11,color:o.c||K,bold:!!o.b}); T(s,o.hl?[hl(v)]:v,{x:x+w*0.5,y,w:w*0.5,h:0.28,fontSize:o.vfs||o.fs||11,bold:o.vb!==false,align:'right',color:o.c||K});};
@@ -193,7 +194,7 @@ s=base(1,'2.1','펫푸드 시장은 커지는데, 개는 늘지 않고 나이가
  T(s,'그중 1위는 사료 교체 50.4%',{x:9.85,y:4.22,w:2.95,h:0.2,fontSize:8.3,align:'center',color:W});
  SRCR(1.4,4.6,11.4,'시장 규모: 유로모니터 (데일리벳 2019-04 · 2024-06 보도). 반려견 수 · 월 양육비 · 식비 비중: KB경영연구소 한국 반려동물 보고서 2023 · 2025. 기대수명: 국립축산과학원 인터뷰, 머니투데이 2024-06-23. 9세 이상: 농식품부 2024. 식단 대응: 데일리벳 보도');
  // lock-in 비교
- T(s,'그래서 한 번 잡은 고객이 오래 남는다 (lock-in)',{x:1.3,y:4.92,w:6,h:0.24,fontSize:10.5,color:G});
+ T(s,'그래서 한 번 잡은 고객이 오래 남는다 (LOCK-IN)',{x:1.3,y:4.92,w:6,h:0.24,fontSize:10.5,color:G});
  RR(s,1.3,5.2,5.65,0.9,W,0.18); chip2(1.44,5.3,1.25,'초록베베',BE);
  T(s,'이유식 시기가 지나면 고객이 졸업한다',{x:2.8,y:5.28,w:4.0,h:0.34,fontSize:11.5,bold:true}); T(s,'매번 새로운 젊은 육아 고객을 찾아와야 한다',{x:1.46,y:5.68,w:5.3,h:0.3,fontSize:10,color:G});
  for(let i=0;i<5;i++){RR(s,5.05+i*0.36,5.72,0.3,0.2,i===0?K:BG,0.05);}
@@ -201,10 +202,10 @@ s=base(1,'2.1','펫푸드 시장은 커지는데, 개는 늘지 않고 나이가
  RR(s,7.35,5.2,5.45,0.9,LGR,0.18); chip2(7.49,5.3,1.25,'초록반려',HL);
  T(s,'같은 보호자가 여러 해 동안 다시 산다',{x:8.85,y:5.28,w:3.9,h:0.34,fontSize:11.5,bold:true}); T(s,'노령견으로 사는 7~8년이 구매 기간',{x:7.51,y:5.68,w:3.4,h:0.3,fontSize:10});
  for(let i=0;i<5;i++){RR(s,10.9+i*0.36,5.72,0.3,0.2,'2E7D3A',0.05);}}
-sowhat(s,[{text:'마리 수는 정체 · 한 마리에 쓰는 돈은 증가 · 펫푸드의 '},hl('lock-in effect')]);
+sowhat(s,[{text:'마리 수는 정체 · 한 마리에 쓰는 돈은 증가 · 펫푸드의 '},hl('LOCK-IN EFFECT')]);
 
 // ===== 8쪽 타깃
-s=base(1,'2.2','노령견을 키우는 한 가족 안에 세 보호자가 있다',[{text:'이미 매장에서 만나는 '},hl('4050'),{text:'은 오프라인으로, '},hl('2030'),{text:'은 온라인과 펫페어로 공략한다.'}],null);
+s=base(1,'2.2','노령견을 키우는 한 가족 안에 세 타깃층이 있다',[{text:'이미 매장에서 만나는 '},hl('4050'),{text:'은 오프라인으로, '},hl('2030'),{text:'은 온라인과 펫페어로 공략한다.'}],null);
 {const pw=4.0,ph=pw*604/866,px=6.95-pw/2,py=5.5-ph,k=pw/866;
  s.addImage({path:'art/family_tint_flip.png',x:px,y:py,w:pw,h:ph});
  // 영역 꼬리표
@@ -226,7 +227,7 @@ s=base(1,'2.2','노령견을 키우는 한 가족 안에 세 보호자가 있다
 sowhat(s,[{text:'핵심은 '},hl('매장 단골 50대'),{text:', 3040은 같은 매장에서, 2030은 '},hl('SNS · 펫페어'),{text:'에서 만난다'}]);
 
 // ===== 9쪽 SWOT
-s=base(1,'2.3','SWOT: 단골이라는 강점으로, 자라는 원물 토핑 시장에 들어간다',[{text:' '}],null);
+s=base(1,'2.3','단골이라는 강점과 자라는 원물 토핑 시장이 만난다',[{text:' '}],null);
 {const W2=5.68,x1=1.3,x2=7.12,y1=1.8,h1=2.1,y2=4.0,h2=2.1,FA='A39F94';
  const quad=(x,y,hh,tag,c,lines,off,kw,src)=>{off=off||0; RR(s,x,y,W2,hh,W,0.22); RR(s,x+0.18+off,y+0.15,1.15,0.34,c,0.17); T(s,tag,{x:x+0.18+off,y:y+0.15,w:1.15,h:0.34,fontSize:11.5,bold:true,align:'center'});
   T(s,kw,{x:x+1.45+off,y:y+0.15,w:W2-1.6-off,h:0.34,fontSize:9.5,color:FA});
@@ -254,11 +255,11 @@ s=base(1,'2.3','SWOT: 단골이라는 강점으로, 자라는 원물 토핑 시�
  quad(x2,y2,h2,'T 위협',BE,['시니어 사료: 풀무원 아미오 · 대상 닥터뉴토 · 굽네','화식: 듀먼 · 치즈썬 / 사료·간식 전반: 하림펫푸드',"2028.9 반려동물 사료 표시 기준 시행: 토핑은 '반려동물기타사료'로 표시,","  원료명을 내세우면 함량 공개, '유기'는 인증, '사람이 먹을 수 있는'은 요건 충족"],0.85,'#다른 자리의 경쟁사  #표시 기준','경쟁 제품 판매 페이지 조사 (2026-11-29) · 농식품부 「사료 등의 기준 및 규격」 개정 (2025-09-03 공포)');
  C(s,6.4-0.03,3.17,1.56,BG); C(s,6.47,3.27,1.36,HL);
  T(s,'원물\n토핑',{x:6.47,y:3.27,w:1.36,h:1.36,fontSize:19,bold:true,align:'center'});}
-sowhat(s,[{text:'초록마을에서 장을 보는 보호자에게, 초록반려는 '},hl('늘 먹던 사료 위에 얹는 원물 한 가지')]);
+sowhat(s,[{text:'단골의 장바구니로 '},hl('자라는 토핑 시장'),{text:'에 들어가고, 낮은 인지도와 대기업 경쟁은 '},hl('인증 원물과 매장'),{text:'으로 넘는다'}]);
 }
 // 11 (5.1)
 {
-s=base(2,'3.1','원물 토핑: 사료를 바꾸지 않고, 한 가지를 더한다',[{text:'한 가지 원물만을 살려 하루치씩 소분해, 먹던 사료 위에 매일 얹어 주는 보조 먹거리. '},{text:'우리 팀이 정의한 상품 유형이다.',options:{color:G}}],'농식품부 「사료 등의 기준 및 규격」 개정 (2025-09-03 공포, 2028-09 시행) · 국립축산과학원 영양표준 (2024) · 데일리벳 2025-09-04. 직영 영수증 2025.1~4 반려 8종 판매 수량. ○△✗ 판정은 팀 분석. 가운데는 AI 개념 이미지');
+s=base(2,'3.1','사료를 바꾸지 않고, 원물 한 가지를 더한다',[{text:'한 가지 원물만을 살려 하루치씩 소분해, 먹던 사료 위에 매일 얹어 주는 보조 먹거리. '},{text:'우리 팀이 정의한 상품 유형이다.',options:{color:G}}],'농식품부 「사료 등의 기준 및 규격」 개정 (2025-09-03 공포, 2028-09 시행) · 국립축산과학원 영양표준 (2024) · 데일리벳 2025-09-04. 직영 영수증 2025.1~4 반려 8종 판매 수량. ○△✗ 판정은 팀 분석. 가운데는 AI 개념 이미지');
 {// 왼쪽: 세 근거로 거른 표
  const lx=1.3,lw=3.85,RED='D62828',mx=lx+1.72;
  T(s,'어떻게 골랐나 · 세 근거로 거른다',{x:lx,y:2.03,w:lw,h:0.24,fontSize:11,color:G});
@@ -320,7 +321,7 @@ s=base(2,'3.2','초록반려는 초록베베의 연장선이다',[{text:'초록�
 sowhat(s,[{text:'초록베베의 원물 기준과 신뢰는 그대로, '},hl('크기와 안내만 반려견용'),{text:'으로 바꾼다'}]);
 
 {
-s=base(2,'3.3','상품군 예시: 고기 · 채소 · 믹스 · 상온 간식, 다섯 가지',[{text:'초록베베가 이미 파는 무항생제·유기농 원물을 반려견용으로 다시 묶는다. '},hl('가격은 같은 계산식'),{text:'으로 정했다.'}],null);
+s=base(2,'3.3','고기 · 채소 · 믹스 · 상온 간식 등 다섯 가지 상품군',[{text:'초록베베가 이미 파는 무항생제·유기농 원물을 반려견용으로 다시 묶는다. '},hl('가격은 같은 계산식'),{text:'으로 정했다.'}],null);
 {const DG='2E7D3A',RED='D62828';const D=[[320,358],[325,359],[328,362],[294,391],[264,375]];
  const tag=(x,y,num,cat,stage,c)=>{C(s,x,y,0.36,c||DG); T(s,num,{x,y,w:0.36,h:0.36,fontSize:13,bold:true,color:W,align:'center'}); T(s,[{text:cat,options:{bold:true}},{text:'  '+stage,options:{color:G,fontSize:10.5}}],{x:x+0.44,y,w:2.2,h:0.36,fontSize:13});};
  const x=1.3,y=2.08,w=5.9,h=4.02; RR(s,x,y,w,h,W,0.2);
@@ -362,7 +363,7 @@ const paper=(x,y,w,h)=>{s.addShape(p.ShapeType.rect,{x,y,w,h,fill:{color:W},line
   const n=Math.round(w/0.16),tw=w/n; for(let i=0;i<n;i++) s.addShape(p.ShapeType.triangle,{x:x+i*tw,y:y+h-0.09,w:tw,h:0.1,fill:{color:BG},line:{color:BG}});};
 const dash=(x,y,w)=>s.addShape(p.ShapeType.line,{x,y,w,h:0,line:{color:K,width:0.75,dashType:'dash'}});
 const ph=(x,y,w,h,t)=>{RR(s,x,y,w,h,LN,0.14); RR(s,x+0.02,y+0.02,w-0.04,h-0.04,'ECE9E2',0.13); T(s,t,{x,y,w,h,fontSize:9.5,color:'A39F94',align:'center'});};
-s=base(2,'3.4','가격: 값은 가운데, 원물 기준은 맨 위에 선다',[{text:'가격만 보면 중간이다. 여기에 초록마을의 기준인 '},hl('유기농 · 무항생제 인증 원물'),{text:'을 더하면 자리가 달라진다.'}],null);
+s=base(2,'3.4','가격이 아니라 원물의 기준에서 경쟁력을 찾는다',[{text:'가격만 보면 중간이다. 여기에 초록마을의 기준인 '},hl('유기농 · 무항생제 인증 원물'),{text:'을 더하면 자리가 달라진다.'}],null);
 {// 왼쪽: 가격 막대 (작게)
  RR(s,1.3,2.08,3.55,4.02,W,0.2);
  T(s,'15g(하루치) 가격',{x:1.46,y:2.16,w:3.2,h:0.28,fontSize:11,bold:true}); T(s,'냉동 · 습식 상품만 비교',{x:1.46,y:2.42,w:3.2,h:0.2,fontSize:8,color:G});
@@ -398,10 +399,10 @@ s=base(2,'3.4','가격: 값은 가운데, 원물 기준은 맨 위에 선다',[{
  pt(830,Y[1],'펫생각 비프 화식','830원',{side:'R'});
  pt(1167,Y[2],'아더마스 플래닛 화식','1,167원',{side:'L'}); pt(1375,Y[2],'','',{}); T(s,[{text:'아더마스 미트베지볼',options:{bold:true}},{text:'  1,375원'}],{x:X(1375)-1.75,y:Y[2]-0.36,w:2.0,h:0.2,fontSize:8,color:G,align:'right'});
  T(s,'출처: 각 상품 판매 페이지 표기 (컬리 · 오아시스 2026-11-30 조회, 듀먼은 브랜드 보도자료) · 가격은 각 판매처 2026-11-29 조회. 초록반려 가격은 안',{x:5.18,y:5.86,w:7.5,h:0.2,fontSize:7.5,color:G});}
-sowhat(s,[{text:'가격이 압도적으로 싸지는 않다. 그래도 '},hl('인증 원물 · 가벼운 규제 · 먹던 사료 그대로'),{text:', 그래서 원물 토핑이다'}]);
+sowhat(s,[{text:'값은 비슷해도, '},hl('유기농 · 무항생제 인증 원물'),{text:'이라는 기준에서는 초록반려가 압도한다'}]);
 
 // ===== 4.1 펫페어 ①
-s=base(3,'4.1','펫페어 ①: 왜 펫페어인가',[{text:'세 축(펫페어 · 온라인 · 매장) 중 맨 앞이다. '},hl('새로 끌어올 2030'),{text:'을 현장에서 직접 만나는 자리다.'}],null);
+s=base(3,'4.1','왜 펫페어인가: 2030이 모이고, 우리 자리는 비어 있다',[{text:'세 축(펫페어 · 온라인 · 매장) 중 맨 앞이다. '},hl('새로 끌어올 2030'),{text:'을 현장에서 직접 만나는 자리다.'}],null);
 {const num=(x,y,n)=>{C(s,x,y,0.4,DG); T(s,String(n),{x,y,w:0.4,h:0.4,fontSize:14,bold:true,color:W,align:'center'});};
  const dl=(x1,x2,y)=>{s.addShape(p.ShapeType.line,{x:Math.min(x1,x2),y,w:Math.abs(x2-x1),h:0,line:{color:K,width:1,dashType:'dash'}}); C(s,x2-0.07,y-0.07,0.14,K);};
  const IW=4.3,IH=IW*1122/1388,IX=4.55,IY=2.08+(4.02-IH)/2; s.addImage({path:'art/booth.png',x:IX,y:IY,w:IW,h:IH}); const PX=f=>IX+IW*f,PY=f=>IY+IH*f;
@@ -432,7 +433,7 @@ s=base(3,'4.1','펫페어 ①: 왜 펫페어인가',[{text:'세 축(펫페어 ·
 sowhat(s,[{text:'매장에서 기다려서는 못 만난다. 2030이 모이는 '},hl('펫페어로 먼저 나간다')]);
 
 // ===== 4.2 펫페어 ②
-s=base(3,'4.2','펫페어 ②: 어떻게 운영할 것인가',[{text:'처음부터 큰 부스를 내지 않는다. '},hl('조건을 넘을 때마다 한 단계씩'),{text:' 넓히고, 현장에서 바로 매장으로 잇는다.'}],null);
+s=base(3,'4.2','어떻게 운영하나: 확인하며 한 단계씩 넓힌다',[{text:'처음부터 큰 부스를 내지 않는다. '},hl('조건을 넘을 때마다 한 단계씩'),{text:' 넓히고, 현장에서 바로 매장으로 잇는다.'}],null);
 {T(s,'세 단계의 누적 손익 (만 원)',{x:1.3,y:2.02,w:6,h:0.24,fontSize:10.5,color:G});
  const z=4.46,k=0.003,cw=2.2,gp=0.72;
  [['A-1 로컬','직영 매장들에 4주 파일럿,\n이후 12주까지 연장','30만 원','60명',[11.8,94.8,144.0],'1단계',GR,1,'2027년 1~4월',''],
@@ -472,7 +473,7 @@ s=base(3,'4.2','펫페어 ②: 어떻게 운영할 것인가',[{text:'처음부�
 sowhat(s,[{text:'근거 없이 넓혀 적자를 키우지 않는다. 단계마다 확인하며 넓히는 데는 '},hl('반응이 바로 보이는 펫페어가 제격'),{text:'이다'}]);
 
 // ===== 4.3 온라인
-s=base(3,'4.3','온라인: 인스타그램에서 2030을 만난다',[{text:'펫페어에서 만난 2030이 다시 보는 곳이다. '},hl('펫플루언서 시딩'),{text:'과 '},hl('계정 운영'),{text:' 두 가지로 간다.'}],null);
+s=base(3,'4.3','인스타그램에서 다시 2030을 만난다',[{text:'펫페어에서 만난 2030이 다시 보는 곳이다. '},hl('펫플루언서 시딩'),{text:'과 '},hl('계정 운영'),{text:' 두 가지로 간다.'}],null);
 {// 왼쪽: 왜 인스타 (작게)
  const lx=1.3,lw=2.45; RR(s,lx,2.12,lw,3.98,W,0.22);
  s.addImage({path:'art/ig_logo.png',x:lx+lw/2-0.42,y:2.3,w:0.84,h:0.84}); T(s,'왜 인스타그램인가',{x:lx,y:3.24,w:lw,h:0.26,fontSize:10.5,bold:true,align:'center'});
@@ -500,7 +501,7 @@ s=base(3,'4.3','온라인: 인스타그램에서 2030을 만난다',[{text:'펫�
 sowhat(s,[{text:'큰 광고 한 번보다, '},hl('작은 계정 여러 곳'),{text:'에서 동시에 보이게 한다'}]);
 
 // ===== 4.4 오프라인
-s=base(3,'4.4',"오프라인: 매장 안에서 '먹어도 되나요?'에 답한다",[{text:'이미 오는 '},hl('단골 손님(4060)'),{text:'이 대상이다. '},hl('반려견 모양 QR'),{text:'과 '},hl('고객 반려견 지면 광고'),{text:'로 매장을 바꾼다.'}],null);
+s=base(3,'4.4','매장 안에서 보호자의 궁금증에 답한다',[{text:'이미 오는 '},hl('단골 손님(4060)'),{text:'이 대상이다. '},hl('반려견 모양 QR'),{text:'과 '},hl('고객 반려견 지면 광고'),{text:'로 매장을 바꾼다.'}],null);
 {const IW=6.6,IH=IW*941/1672,IX=3.85,IY=2.2; s.addImage({path:'art/scene_hl.png',x:IX,y:IY,w:IW,h:IH});
  const fx=f=>IX+IW*f,fy=f=>IY+IH*f,WT=0.055;
  const frame=(x1,y1,x2,y2)=>{const X1=fx(x1),Y1=fy(y1),X2=fx(x2),Y2=fy(y2); [[X1,Y1,X2-X1,WT],[X1,Y2-WT,X2-X1,WT],[X1,Y1,WT,Y2-Y1],[X2-WT,Y1,WT,Y2-Y1]].forEach(r=>s.addShape(p.ShapeType.rect,{x:r[0],y:r[1],w:r[2],h:r[3],fill:{color:W},line:{color:W}}));};
@@ -532,7 +533,7 @@ sowhat(s,[{text:'스티커 한 장과 포스터 한 장. '},hl('큰 돈을 들�
 }
 // ===== 5 기대효과
 {const DG='2E7D3A',RED='D62828';
-s=base(4,'5','기대효과: 예전 실적만 되찾아도 연 4,900만 원',[{text:'새 상품의 판매 예측이 아니라, '},hl('이미 팔렸던 실적'),{text:'을 기준선으로 놓고 계산했다. 가정은 모두 적었다.'}],null);
+s=base(4,'5','멈췄던 자리에서, 더 단단하게 다시 시작한다',[{text:'새 상품의 판매 예측이 아니라, '},hl('이미 팔렸던 실적'),{text:'을 기준선으로 놓고 계산했다. 가정은 모두 적었다.'}],null);
 {// 왼쪽: 계산
  RR(s,1.3,2.08,7.25,4.02,W,0.22); T(s,'예상 매출과 이익 (직영 기준, 연간)',{x:1.48,y:2.16,w:5,h:0.3,fontSize:12,bold:true});
  // 식
