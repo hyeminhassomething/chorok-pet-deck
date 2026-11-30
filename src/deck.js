@@ -131,7 +131,7 @@ const LD2=[{text:'시장은 커졌는데 초록마을의 반려 매출은 사라
 const SR2='매장 입출고 자료 2024.12~2026.10 (직영, 매장 간 이동 포함). 재고는 입출고로 다시 만든 추정치.';
 const SW2=[{text:"'반려는 안 팔린다'가 아니라 "},hl("'공급이 끊겨 못 팔았다'"),{text:'. 공급만 이어지면 다시 도전할 가치가 있다'}];
 const seg=(x1,y1,x2,y2,c,wd)=>{const up=y2<y1; s.addShape(p.ShapeType.line,{x:x1,y:Math.min(y1,y2),w:x2-x1,h:Math.abs(y2-y1)||0.0001,flipV:up,line:{color:c,width:wd||2}});};
-const strip=(y)=>{RR(s,1.3,y,11.5,0.46,W,0.2); T(s,[{text:'살 사람과 시장은 그대로:  ',options:{color:G}},{text:'회원 매출 중 4060 89.7%',options:{bold:true}},{text:'  ·  '},{text:'반려만 산 영수증 27.5%',options:{bold:true}},{text:'  ·  '},{text:'펫푸드 시장 6년 사이 1.8배',options:{bold:true}}],{x:1.5,y,w:11.1,h:0.46,fontSize:11,align:'center'});};
+const strip=(y)=>{RR(s,1.3,y,11.5,0.46,W,0.2); T(s,[{text:'살 사람과 시장은 그대로:  ',options:{color:G}},{text:'회원 매출 중 4060 89.7%',options:{bold:true}},{text:'  ·  '},{text:'반려만 산 영수증 27.5%',options:{bold:true}},{text:'  ·  '},{text:'펫푸드 시장 3년 사이 1.5배',options:{bold:true}}],{x:1.5,y,w:11.1,h:0.46,fontSize:11,align:'center'});};
 
 // ===== A: 덱 스타일로 다시 그림
 s=base(0,'1.3',TT2,LD2,SR2);
@@ -165,23 +165,24 @@ sowhat(s,SW2);
 }
 {
 const chip2=(x,y,w,t,c,tc)=>{RR(s,x,y,w,0.32,c,0.16);T(s,t,{x,y,w,h:0.32,fontSize:11,bold:true,align:'center',color:tc||K});};
-s=base(1,'2.1','펫푸드 시장은 커지는데, 개는 늘지 않고 나이가 든다',[{text:'분자(시장)는 커지고 분모(개의 수)는 그대로다. '},hl('한 마리에 쓰는 돈'),{text:'이 늘고, 그 한 마리와 '},hl('함께하는 시간'),{text:'도 길어진다.'}],null);
+s=base(1,'2.1','펫푸드 시장은 빠르게 크는데, 개는 더디게 늘고 나이가 든다',[{text:'3년 사이 시장은 49% 컸는데 개의 수는 9% 늘었다. '},hl('한 마리에 쓰는 돈'),{text:'이 늘고, 그 한 마리와 '},hl('함께하는 시간'),{text:'도 길어진다.'}],null);
 {const L=3.72;
  T(s,'분자 · 펫푸드 시장',{x:1.4,y:2.05,w:3,h:0.24,fontSize:10.5,color:G});
- s.addShape(p.ShapeType.round2SameRect,{x:2.95,y:L-0.62,w:1.35,h:0.62,fill:{color:LGR},line:{color:LGR}}); T(s,'0.96조 원',{x:2.95,y:L-0.62,w:1.35,h:0.62,fontSize:12.5,bold:true,color:G,align:'center'}); T(s,'2018',{x:2.35,y:L-0.34,w:0.55,h:0.26,fontSize:9.5,color:G,align:'right'});
- s.addShape(p.ShapeType.round2SameRect,{x:4.45,y:L-1.28,w:1.75,h:1.28,fill:{color:GR},line:{color:GR}}); T(s,'1.98조 원',{x:4.45,y:L-1.2,w:1.75,h:0.62,fontSize:22,bold:true,align:'center'}); T(s,'2023 · 연 15.6% 성장',{x:4.45,y:L-0.56,w:1.75,h:0.34,fontSize:9.5,bold:true,align:'center'});
+ s.addShape(p.ShapeType.round2SameRect,{x:2.95,y:L-0.86,w:1.35,h:0.86,fill:{color:LGR},line:{color:LGR}}); T(s,'1.33조 원',{x:2.95,y:L-0.86,w:1.35,h:0.86,fontSize:12.5,bold:true,color:G,align:'center'}); T(s,'2020',{x:2.35,y:L-0.34,w:0.55,h:0.26,fontSize:9.5,color:G,align:'right'});
+ s.addShape(p.ShapeType.round2SameRect,{x:4.45,y:L-1.28,w:1.75,h:1.28,fill:{color:GR},line:{color:GR}}); T(s,'1.98조 원',{x:4.45,y:L-1.2,w:1.75,h:0.62,fontSize:22,bold:true,align:'center'}); T(s,'2023 · 3년 사이 +49%',{x:4.45,y:L-0.56,w:1.75,h:0.34,fontSize:9.5,bold:true,align:'center'});
  s.addShape(p.ShapeType.rect,{x:1.4,y:L,w:4.9,h:0.06,fill:{color:K},line:{color:K}});
  T(s,'분모 · 반려견 수',{x:1.4,y:L+0.16,w:1.5,h:0.36,fontSize:10.5,color:G});
- s.addShape(p.ShapeType.rect,{x:2.95,y:L+0.16,w:1.35,h:0.36,fill:{color:BE},line:{color:BE}}); T(s,'556만 마리',{x:2.95,y:L+0.16,w:1.35,h:0.36,fontSize:10.5,bold:true,color:G,align:'center'});
- s.addShape(p.ShapeType.rect,{x:4.45,y:L+0.16,w:1.75,h:0.355,fill:{color:BE},line:{color:BE}}); T(s,'546만 · ▼ 1.7%',{x:4.45,y:L+0.16,w:1.75,h:0.355,fontSize:10.5,bold:true,color:G,align:'center'});
- T(s,'2023',{x:2.95,y:L+0.54,w:1.35,h:0.2,fontSize:8.5,color:G,align:'center'}); T(s,'2024',{x:4.45,y:L+0.54,w:1.75,h:0.2,fontSize:8.5,color:G,align:'center'});
+ s.addShape(p.ShapeType.rect,{x:2.95,y:L+0.16,w:1.35,h:0.36,fill:{color:BE},line:{color:BE}}); T(s,'512만 마리',{x:2.95,y:L+0.16,w:1.35,h:0.36,fontSize:10.5,bold:true,color:G,align:'center'});
+ s.addShape(p.ShapeType.rect,{x:4.45,y:L+0.16,w:1.75,h:0.355,fill:{color:BE},line:{color:BE}}); T(s,'556만 · +9%',{x:4.45,y:L+0.16,w:1.75,h:0.355,fontSize:10.5,bold:true,color:G,align:'center'});
+ T(s,'2020',{x:2.95,y:L+0.54,w:1.35,h:0.2,fontSize:8.5,color:G,align:'center'}); T(s,'2023',{x:4.45,y:L+0.54,w:1.75,h:0.2,fontSize:8.5,color:G,align:'center'});
+ T(s,'2024년 546만, 첫 감소',{x:1.4,y:L+0.52,w:1.5,h:0.2,fontSize:7.8,color:G});
  T(s,'=',{x:6.3,y:L-0.42,w:0.5,h:0.7,fontSize:34,bold:true,align:'center'});
  // 한 마리에 쓰는 돈
  RR(s,6.85,2.3,2.45,2.25,HL,0.25);
  T(s,'한 마리에\n쓰는 돈 ▲',{x:6.85,y:2.4,w:2.45,h:0.9,fontSize:21,bold:true,align:'center'});
  T(s,'월 양육비',{x:6.85,y:3.32,w:2.45,h:0.22,fontSize:9.5,align:'center'});
- T(s,'14.0만 → 19.4만 원',{x:6.85,y:3.54,w:2.45,h:0.34,fontSize:14,bold:true,align:'center'});
- T(s,'2021 → 2025 · 식비 비중 57.6%',{x:6.85,y:3.9,w:2.45,h:0.24,fontSize:9,align:'center'});
+ T(s,'14.0만 → 15.4만 원',{x:6.85,y:3.54,w:2.45,h:0.34,fontSize:14,bold:true,align:'center'});
+ T(s,'2021 → 2023 · 2025년은 19.4만 원',{x:6.85,y:3.9,w:2.45,h:0.24,fontSize:9,align:'center'});
  T(s,'×',{x:9.3,y:L-0.42,w:0.5,h:0.7,fontSize:30,bold:true,align:'center'});
  // 함께하는 시간
  RR(s,9.85,2.3,2.95,2.25,GR,0.25);
@@ -192,7 +193,7 @@ s=base(1,'2.1','펫푸드 시장은 커지는데, 개는 늘지 않고 나이가
  T(s,'나이 들면 먹는 것을 바꾼다',{x:9.85,y:3.74,w:2.95,h:0.24,fontSize:9.5,bold:true,align:'center',color:W});
  T(s,[{text:'84.7%',options:{bold:true,fontSize:13}},{text:'  노령견 가구가 식단으로 대응'}],{x:9.85,y:3.97,w:2.95,h:0.26,fontSize:8.8,align:'center',color:W});
  T(s,'그중 1위는 사료 교체 50.4%',{x:9.85,y:4.22,w:2.95,h:0.2,fontSize:8.3,align:'center',color:W});
- SRCR(1.4,4.6,11.4,'시장 규모: 유로모니터 (데일리벳 2019-04 · 2024-06 보도). 반려견 수 · 월 양육비 · 식비 비중: KB경영연구소 한국 반려동물 보고서 2023 · 2025. 기대수명: 국립축산과학원 인터뷰, 머니투데이 2024-06-23. 9세 이상: 농식품부 2024. 식단 대응: 데일리벳 보도');
+ SRCR(1.4,4.6,11.4,'시장 규모: 유로모니터 (데일리벳 2021-05 · 2024-06 보도). 반려견 수: KB경영연구소 보고서 2025 (2020년은 2024년 값에서 증가분 34만을 뺀 계산값). 월 양육비: 같은 보고서 2023 · 2025. 기대수명: 국립축산과학원 인터뷰, 머니투데이 2024-06-23. 9세 이상: 농식품부 2024. 식단 대응: 데일리벳 보도');
  // lock-in 비교
  T(s,'그래서 한 번 잡은 고객이 오래 남는다 (LOCK-IN)',{x:1.3,y:4.92,w:6,h:0.24,fontSize:10.5,color:G});
  RR(s,1.3,5.2,5.65,0.9,W,0.18); chip2(1.44,5.3,1.25,'초록베베',BE);
