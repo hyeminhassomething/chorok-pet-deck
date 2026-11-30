@@ -4,7 +4,7 @@ const F='Pretendard';
 const p=new pptxgen(); p.layout='LAYOUT_WIDE'; p.title='초록반려 원물 토핑';
 const SEC=[['01','내부 분석'],['02','외부 시장'],['03','상품'],['04','마케팅'],['05','기대효과']];
 let PG=0;
-const SUB={'1.1':'과거 실적','1.2':'구매 패턴','1.3':'중단 원인','2.1':'시장','2.2':'타깃','2.3':'SWOT','3.1':'원물 토핑','3.2':'초록베베','3.3':'상품군 예시','3.4':'가격','4.1':'펫페어 ① 이유','4.2':'펫페어 ② 운영','4.3':'온라인','4.4':'오프라인','5':'기대효과'};
+const SUB={'1.1':'과거 실적','1.2':'구매 패턴','1.3':'중단 원인','2.1':'시장','2.2':'타깃','2.3':'SWOT','3.1':'원물 토핑','3.2':'초록베베','3.3':'상품군 예시','3.4':'가격','4.1':'펫페어 ① 이유','4.2':'펫페어 ② 운영','4.3':'온라인','4.4':'오프라인','5':'기대효과','5.1':'예상 매출과 이익','5.2':'매출 밖의 효과'};
 const coMark=(s,light)=>{s.addImage({path:'art/code_logo.png',x:11.86,y:7.115,w:0.27,h:0.27*487/566}); s.addText('×',{x:12.14,y:7.08,w:0.16,h:0.3,fontFace:'Pretendard',fontSize:9,color:light?'B9C7B5':'6B6B66',align:'center',valign:'middle',margin:0,isTextBox:true}); s.addImage({path:'art/cm_mark.png',x:12.31,y:7.1,w:0.26,h:0.26});};
 const FT='SEBANG Gothic';
 const T=(s,t,o)=>s.addText(t,Object.assign({fontFace:(o.fontSize>=19?FT:F),color:K,margin:0,valign:'middle',isTextBox:true},o));
@@ -35,18 +35,16 @@ function table(s,x,y,colW,rows,fs,rh){
 }
 // 1 cover
 let s=p.addSlide(); PG++; s.background={color:BG};
-C(s,6.9,-1.6,10.4,GR); s.addShape(p.ShapeType.ellipse,{x:8.0,y:1.2,w:5.0,h:5.0,fill:{color:BE},line:{color:W,width:6}});
-T(s,'[사진 자리]',{x:8.0,y:1.2,w:5.0,h:5.0,fontSize:18,color:G,align:'center'});
-T(s,[hl('초록반려'),{text:'\n원물 토핑',options:{bold:true}}],{x:0.9,y:1.0,w:6,h:2.6,fontSize:66,valign:'top'});
-T(s,'먹던 사료 위에 얹는 원물 한 가지,\n매장 단골의 반려견부터 시작합니다.',{x:0.9,y:3.7,w:6,h:0.9,fontSize:18,valign:'top'});
-T(s,'초록마을 × CODE 산학협력 6조',{x:0.9,y:5.5,w:5,h:0.4,fontSize:15,bold:true});
-s.addShape(p.ShapeType.line,{x:0.9,y:5.95,w:3.6,h:0,line:{color:K,width:0.75}});
-T(s,'2026년 12월 4일\n[팀원 이름]',{x:0.9,y:6.05,w:5,h:0.7,fontSize:13,valign:'top'}); coMark(s);
+s.addImage({path:'art/cover_bg.png',x:0,y:0,w:13.333,h:7.5});
+s.addImage({path:'art/code_logo.png',x:5.15,y:0.72,w:0.44,h:0.44*487/566}); T(s,'×',{x:5.62,y:0.72,w:0.3,h:0.38,fontSize:14,color:'B9C7B5',align:'center',valign:'middle'}); s.addImage({path:'art/cm_mark.png',x:5.95,y:0.70,w:0.42,h:0.42}); T(s,'산학협력 프로젝트',{x:6.47,y:0.72,w:2.4,h:0.38,fontSize:13,bold:true,color:W,valign:'middle'});
+T(s,'먹던 사료 위에 얹는 원물 한 가지, 매장 단골의 반려견부터 시작합니다.',{x:1.5,y:1.38,w:10.33,h:0.44,fontSize:19,color:W,align:'center',fontFace:F});
+T(s,'CODE 6조',{x:0.7,y:6.72,w:5,h:0.4,fontSize:13,bold:true,color:W});
+T(s,'2026년 12월 4일',{x:0.7,y:6.42,w:5,h:0.3,fontSize:12,color:'DDE8D8'}); 
 // 2 contents
 s=p.addSlide(); PG++; s.background={color:BG};
 T(s,'목차',{x:0,y:0.7,w:13.333,h:0.8,fontSize:32,align:'center'});
 s.addShape(p.ShapeType.line,{x:1.2,y:4.3,w:10.9,h:0,line:{color:K,width:0.75}});
-[['01','초록마을 내부 분석',['1.1','1.2','1.3']],['02','외부 시장 분석',['2.1','2.2','2.3']],['03','상품 라인업',['3.1','3.2','3.3','3.4']],['04','마케팅',['4.1','4.2','4.3','4.4']],['05','기대효과',['예상 매출과 이익','매출 밖의 효과']]].forEach((a,i)=>{const x=1.45+i*2.18;
+[['01','초록마을 내부 분석',['1.1','1.2','1.3']],['02','외부 시장 분석',['2.1','2.2','2.3']],['03','상품 라인업',['3.1','3.2','3.3','3.4']],['04','마케팅',['4.1','4.2','4.3','4.4']],['05','기대효과',['5.1','5.2']]].forEach((a,i)=>{const x=1.45+i*2.18;
   s.addImage({path:'art/paw_'+(i%2?'l':'g')+'.png',x:x+0.1,y:1.7,w:2.0,h:2.0}); T(s,a[0],{x:x+0.1,y:2.62,w:2.0,h:0.9,fontSize:30,bold:true,align:'center'});
   C(s,x+1.04,4.24,0.12,K);
   T(s,a[1],{x:x-0.1,y:4.6,w:2.4,h:0.45,fontSize:17,bold:true,align:'center'});
@@ -663,7 +661,7 @@ sowhat(s,[{text:'스티커 한 장과 포스터 한 장. '},hl('큰 돈을 들�
 {const DG='2E7D3A',RED='D62828';
 s=base(4,'5','멈췄던 자리에서, 더 단단하게 다시 시작한다',[{text:'새 상품의 판매 예측이 아니라, '},hl('이미 팔렸던 실적'),{text:'을 기준선으로 놓고 계산했다. 가정은 모두 적었다.'}],null);
 {// 왼쪽: 계산
- RR(s,1.3,2.08,7.25,4.02,W,0.22); T(s,'예상 매출과 이익 (직영 기준, 연간)',{x:1.48,y:2.16,w:5,h:0.3,fontSize:12,bold:true});
+ RR(s,1.3,2.08,7.25,4.02,W,0.22); T(s,[{text:'5.1  ',options:{color:G}},{text:'예상 매출과 이익 (직영 기준, 연간)'}],{x:1.48,y:2.16,w:5,h:0.3,fontSize:12,bold:true});
  // 식
  const fy=2.58; [['매장 1곳 · 월','반려 매출'],['×'],['71곳','반려를 팔았던 직영'],['×'],['12개월',''],['='],['연 매출','부가세 포함'],['→'],['매출총이익','÷ 1.1 × 35%']].reduce((x,a)=>{const op=a.length===1,w=op?0.3:(a[0].length>5?1.25:0.95);
   if(op) T(s,a[0],{x,y:fy,w,h:0.5,fontSize:14,bold:true,align:'center',fontFace:F}); else {RR(s,x,fy,w,0.5,BG,0.1); T(s,a[0],{x,y:fy+0.03,w,h:0.26,fontSize:9.5,bold:true,align:'center'}); T(s,a[1],{x,y:fy+0.27,w,h:0.2,fontSize:6.8,color:G,align:'center'});}
@@ -681,7 +679,7 @@ s=base(4,'5','멈췄던 자리에서, 더 단단하게 다시 시작한다',[{te
  T(s,[{text:'얼마나 팔아야 하나  ',options:{bold:true}},{text:'닭안심 팩(6,900원)으로 환산하면 매장 한 곳에서 '},{text:'월 8~17팩',options:{bold:true}},{text:', 주 2~4팩이다'}],{x:1.48,y:5.4,w:6.9,h:0.26,fontSize:9.3});
  T(s,[{text:'파일럿  ',options:{bold:true}},{text:'6곳 × 3개월이면 매출 104만~212만 원. 파일럿은 벌기 위한 것이 아니라 확인하는 단계다'}],{x:1.48,y:5.66,w:6.9,h:0.26,fontSize:9.3});
  // 오른쪽: 기대효과
- RR(s,8.7,2.08,4.1,4.02,LGR,0.22); T(s,'매출 밖의 기대효과',{x:8.88,y:2.16,w:3.7,h:0.3,fontSize:12,bold:true});
+ RR(s,8.7,2.08,4.1,4.02,LGR,0.22); T(s,[{text:'5.2  ',options:{color:G}},{text:'매출 밖의 기대효과'}],{x:8.88,y:2.16,w:3.7,h:0.3,fontSize:12,bold:true});
  [['72.5%','반려 영수증이 다른 상품과 함께 담긴다','반려 손님은 장바구니 손님','내부 영수증 (직영 71곳, 정상 판매기)'],['7~8년','노령견으로 사는 기간이 곧 구매 기간','한 번 잡은 고객이 오래 남는다','국립축산과학원 인터뷰, 머니투데이 2024-06-23'],['60~180명','펫페어 단계별 전환 단골 (추정)','매장에 없던 2030이 들어온다','팀 손익 시뮬레이션 (전환율 15~20% 가정)'],['폐기 0개','예전 반려 상품의 소진율 100.9%','들여놓은 만큼 팔려 재고 부담이 작다','내부 입출고 기록 2024-12~2026-10 (직영)']].forEach((a,i)=>{const yy=2.56+i*0.86;
   RR(s,8.88,yy,3.74,0.78,W,0.14); T(s,a[0],{x:8.98,y:yy+0.04,w:1.2,h:0.4,fontSize:a[0].length>5?11.5:14,bold:true,fontFace:F}); T(s,a[1],{x:10.16,y:yy+0.05,w:2.4,h:0.22,fontSize:8.3,bold:true}); T(s,a[2],{x:10.16,y:yy+0.27,w:2.4,h:0.2,fontSize:8,color:G});
   T(s,'출처: '+a[3],{x:8.98,y:yy+0.52,w:3.56,h:0.2,fontSize:6.8,color:G});});
