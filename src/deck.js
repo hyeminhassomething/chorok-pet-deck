@@ -502,7 +502,7 @@ s=base(3,'4.3','인스타그램에서 다시 2030을 만난다',[{text:'펫페�
 sowhat(s,[{text:'큰 광고 한 번보다, '},hl('작은 계정 여러 곳'),{text:'에서 동시에 보이게 한다'}]);
 
 // ===== 4.4 오프라인
-s=base(3,'4.4','매장 안에서 보호자의 궁금증에 답한다',[{text:'이미 오는 '},hl('단골 손님(4060)'),{text:'이 대상이다. '},hl('반려견 모양 QR'),{text:'과 '},hl('고객 반려견 지면 광고'),{text:'로 매장을 바꾼다.'}],null);
+s=base(3,'4.4','매장 안에서 보호자의 궁금증에 답한다',[{text:'이미 오는 '},hl('단골 손님(4060)'),{text:'이 대상이다. '},hl('반려견 모양 QR · 바코드'),{text:'와 '},hl('고객 반려견 지면 광고'),{text:'로 매장을 바꾼다.'}],null);
 {const IW=6.6,IH=IW*941/1672,IX=3.85,IY=2.2; s.addImage({path:'art/scene_hl.png',x:IX,y:IY,w:IW,h:IH});
  const fx=f=>IX+IW*f,fy=f=>IY+IH*f,WT=0.055;
  const frame=(x1,y1,x2,y2)=>{const X1=fx(x1),Y1=fy(y1),X2=fx(x2),Y2=fy(y2); [[X1,Y1,X2-X1,WT],[X1,Y2-WT,X2-X1,WT],[X1,Y1,WT,Y2-Y1],[X2-WT,Y1,WT,Y2-Y1]].forEach(r=>s.addShape(p.ShapeType.rect,{x:r[0],y:r[1],w:r[2],h:r[3],fill:{color:W},line:{color:W}}));};
@@ -518,7 +518,7 @@ s=base(3,'4.4','매장 안에서 보호자의 궁금증에 답한다',[{text:'�
  T(s,'원물을 집어 든 4060 단골이 찾아보는 순간',{x:lx+0.16,y:3.1,w:lw-0.3,h:0.24,fontSize:7.8,color:G});
  dln(lx+lw,fx(0.262),fy(0.2)); badge(fx(0.262),fy(0.2),1);
  // 카드 2 (왼쪽 아래): QR
- RR(s,lx,3.52,lw,2.4,W,0.2); badge(lx+0.3,3.78,2); T(s,'반려견 모양 QR',{x:lx+0.56,y:3.6,w:lw-0.66,h:0.36,fontSize:13,bold:true});
+ RR(s,lx,3.52,lw,2.4,W,0.2); badge(lx+0.3,3.78,2); T(s,'반려견 모양 QR · 바코드',{x:lx+0.56,y:3.6,w:lw-0.62,h:0.36,fontSize:11.5,bold:true});
  {const iw=lw-0.3,ih=iw*798/1550; s.addImage({path:'art/qr_products.png',x:lx+0.15,y:4.02,w:iw,h:ih});}
  T(s,'· 찍으면 견종 · 체중별 하루 양과 빈도',{x:lx+0.14,y:5.14,w:lw-0.2,h:0.22,fontSize:8.2}); T(s,'· 초록반려와 사람용 원물에 함께 붙인다',{x:lx+0.14,y:5.36,w:lw-0.2,h:0.22,fontSize:8.2});
  T(s,[hl('스티커 한 장'),{text:'이라 큰 돈이 들지 않는다'}],{x:lx+0.14,y:5.62,w:lw-0.2,h:0.22,fontSize:8.5,bold:true});
