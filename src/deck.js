@@ -381,12 +381,12 @@ s=base(3,'4.1','왜 반려동물 박람회인가: 2030이 모이는 곳, 비어 
  const IW=4.3,IH=IW*1122/1388,IX=4.55,IY=2.08+(4.02-IH)/2; s.addImage({path:'art/booth.png',x:IX,y:IY,w:IW,h:IH}); const PX=f=>IX+IW*f,PY=f=>IY+IH*f;
  // 1
  RR(s,1.3,2.08,3.1,4.02,W,0.22); num(1.46,2.22,1); T(s,'2030을 현장에서\n만날 기회',{x:1.96,y:2.15,w:2.35,h:0.56,fontSize:14.5,bold:true});
- [[55.1,'참관객 중 20 · 30대',GR],[77.7,'참관객의 반려동물이 강아지',HL],[34.0,'행사를 안 경로 1위가 SNS','2E7D3A']].forEach((a,i)=>{const y=2.92+i*0.88,bw=2.78;
+ [[58,'참관객 중 20 · 30대',GR],[83,'참관객의 반려동물이 강아지',HL],[35,'행사를 안 경로 1위가 SNS','2E7D3A']].forEach((a,i)=>{const y=2.92+i*0.88,bw=2.78;
   if(i) s.addShape(p.ShapeType.line,{x:1.46,y:y-0.08,w:bw,h:0,line:{color:LN,width:0.75,dashType:'dash'}});
   T(s,a[1],{x:1.46,y:y,w:bw,h:0.24,fontSize:9.8,bold:true});
   RR(s,1.46,y+0.3,bw,0.3,'EFEDE7',0.06); RR(s,1.46,y+0.3,bw*a[0]/100,0.3,a[2],0.06);
-  T(s,a[0].toFixed(1)+'%',{x:1.46+bw*a[0]/100-0.9,y:y+0.3,w:0.84,h:0.3,fontSize:12.5,bold:true,align:'right',color:i===2?W:K,fontFace:F});});
- SRCR(1.46,5.6,2.85,'2026 케이펫페어 서울 결과보고서 (참관객 16,734명)');
+  T(s,a[0]+'%',{x:1.46+bw*a[0]/100-0.9,y:y+0.3,w:0.84,h:0.3,fontSize:12.5,bold:true,align:'right',color:i===2?W:K,fontFace:F});});
+ SRCR(1.46,5.6,2.85,'2026 케이펫페어 수원 시즌3 결과보고서 (참관객 13,601명, 반려동물은 일반 참관객 기준)');
  dl(4.4,PX(0.19),PY(0.43));
  // 2
  const rx=9.0,rw=3.8;
@@ -404,25 +404,22 @@ s=base(3,'4.1','왜 반려동물 박람회인가: 2030이 모이는 곳, 비어 
  T(s,'출처: 각 사 보도자료 (2026-02 · 04 · 08 · 11) · ㈜오에스피 2025 사업보고서 (DART). 가운데는 AI 개념 이미지',{x:rx+0.18,y:5.83,w:rw-0.36,h:0.24,fontSize:7,color:G,valign:'top'});
  dl(rx,PX(0.83),PY(0.84));}
 // ===== 4.2 반려동물 박람회 ②
-s=base(3,'4.2','운영 방식: 협찬으로 확인하고 단독 부스로 확장',[{text:'처음부터 큰 부스는 없음. '},hl('협찬 결과가 기준을 넘으면 단독 부스로'),{text:' 확장, 현장에서 바로 매장으로 연결'}],null);
-{T(s,'두 단계의 누적 손익 (만 원)',{x:1.3,y:2.02,w:6,h:0.24,fontSize:10.5,color:G});
- const z=4.46,k=0.003,cw=3.3,gp=1.44,bo=(cw-1.62)/2;
- [['A 협찬','박람회 웰컴키트 협찬\n체험팩 500개','106.3만 원','75명',[-79.2,-15.5,21.4],'1단계',GR,1,'2027년 1월 15~17일','마이펫페어 일산 Part 1 · 킨텍스'],
-  ['B 단독 부스','메가주 일산 조립부스 1개\n(부스비 300 + 운영 50)','350만 원','180명',[-250,-100,-4.3],'2단계',BE,0,'2027년 11월 (예상)','메가주 일산 · 2026년은 11.20~22']].forEach((a,i)=>{const x=1.3+i*(cw+gp),w=cw,on=a[7];
-  RR(s,x,2.3,w,3.74,W,0.2); RR(s,x+0.12,2.42,1.15,0.3,a[6],0.15); T(s,a[0],{x:x+0.12,y:2.42,w:1.15,h:0.3,fontSize:10.5,bold:true,align:'center'});
-  T(s,a[5],{x:x+1.3,y:2.42,w:w-1.42,h:0.3,fontSize:9,color:G,align:'right'});
-  T(s,a[8],{x:x+0.14,y:2.76,w:w-0.24,h:0.26,fontSize:11.5,bold:true,color:DG}); T(s,a[9],{x:x+0.14,y:3.01,w:w-0.2,h:0.2,fontSize:8.6,color:G}); T(s,a[1],a[9]?{x:x+0.14,y:3.24,w:w-0.2,h:0.4,fontSize:9.6,valign:'top'}:{x:x+0.14,y:3.04,w:w-0.24,h:0.44,fontSize:10.5,bold:true,valign:'top'});
-  s.addShape(p.ShapeType.line,{x:x+0.16,y:z,w:w-0.32,h:0,line:{color:K,width:0.75}});
-  a[4].forEach((v,j)=>{const bx=x+bo+j*0.6,hh=Math.max(Math.abs(v)*k,0.02),neg=v<0;
-   s.addShape(p.ShapeType.rect,{x:bx,y:neg?z:z-hh,w:0.42,h:hh,fill:{color:neg?BE:(on?GR:LGR)},line:{color:neg?BE:(on?GR:LGR)}});
-   const lab=(i===1&&j===0)?'−250대':(i===1&&j===2)?'−4.3 (본전)':(v>0?'+':'−')+Math.abs(v);
-   T(s,(on&&j===2)?[hl(lab)]:lab,{x:bx-0.24,y:neg?(hh>0.3?z+hh-0.24:z+hh+0.02):z-hh-0.24,w:0.9,h:0.22,fontSize:(on&&j===2)?12:9.8,bold:true,color:neg?G:K,align:'center'});});
-  ['1회차','6개월','12개월'].forEach((t,j)=>T(s,t,{x:x+bo+j*0.6-0.14,y:5.27,w:0.7,h:0.2,fontSize:8.8,color:G,align:'center'}));
-  s.addShape(p.ShapeType.line,{x:x+0.14,y:5.48,w:w-0.28,h:0,line:{color:LN,width:0.75}});
-  T(s,[{text:'투입 ',options:{color:G}},{text:a[2],options:{bold:true}}],{x:x+0.04,y:5.52,w:w-0.08,h:0.24,fontSize:10.5,align:'center'}); T(s,[{text:'전환 단골 ',options:{color:G}},{text:a[3],options:{bold:true}}],{x:x+0.04,y:5.75,w:w-0.08,h:0.24,fontSize:10.5,align:'center'});
-  if(i<1){const gx=x+w+0.03,gw=gp-0.06; s.addShape(p.ShapeType.rightArrow,{x:gx+gw/2-0.16,y:3.5,w:0.32,h:0.32,fill:{color:K},line:{color:K}});
-   T(s,'4주 뒤\n1차 확인\n12주 뒤\n최종 판정\n월 11만 원\n통과 시',{x:gx-0.08,y:3.88,w:gw+0.16,h:1.2,fontSize:9.2,bold:true,color:RED,align:'center',valign:'top'});}});
- T(s,'출처: 손익 · 전환 단골: 팀 시뮬레이션 추정 (전환율 15% 가정). 단독 부스는 메가주 부스비에 맞춰 차액 100만 원을 빼고 다시 계산 · 메가주 부스비: 케이펫페어 2026 출품료 안내 (조립부스 300만 원, VAT 별도) · 판정 기준 11만 원: 2025-04 정점의 매장당 월 11.8만 원 · 일정: 마이펫페어 2027 일정, 메가주는 2026년 기준 예상',{x:1.3,y:6.05,w:7.9,h:0.24,fontSize:6.8,color:G,valign:'top'});
+s=base(3,'4.2','운영 방식: 케이펫페어 수원에서 체험팩 1,500개로 시작',[{text:'웰컴선물로 1,500명을 만나고, '},hl('근처에 사는 보호자'),{text:'를 매장 교환권으로 첫 방문까지 연결'}],null);
+{const L0=1.3,LW=7.95;
+ RR(s,L0,2.08,LW,0.66,W,0.18); RR(s,L0+0.14,2.24,0.9,0.34,GR,0.17); T(s,'1단계',{x:L0+0.14,y:2.24,w:0.9,h:0.34,fontSize:11,bold:true,align:'center'});
+ T(s,'케이펫페어 수원 시즌1',{x:L0+1.2,y:2.13,w:3.2,h:0.32,fontSize:14,bold:true,color:DG});
+ T(s,'2027년 2월 말 예정 (2026년은 2.27~3.1) · 수원메쎄 · 조립부스 1개',{x:L0+1.2,y:2.43,w:4.6,h:0.24,fontSize:9.2,color:G});
+ T(s,[{text:'통과 시 '},{text:'시즌2 (6월) · 시즌3 (9월)',options:{bold:true}},{text:'로 반복'}],{x:L0+4.9,y:2.24,w:2.9,h:0.34,fontSize:9.2,align:'right',color:G});
+ T(s,'체험팩 1,500개에서 단골까지 (명)',{x:L0,y:2.86,w:4,h:0.24,fontSize:10.5,color:G});
+ const BX=L0+2.35,BW=3.3,rows=[['웰컴선물 체험팩',1500,'일 500명 × 3일, 시즌3 실적',GR],['수원 · 화성 · 용인 거주',795,'참관객의 53% (30% · 14% · 9%)',GR],['매장 교환 (상한)',265,'쿠폰 사용률 33.3% (샘플링 900건 중 300건)',HL],['단골 전환',59,'재구매율 22.1% (내부 영수증, 1.1)','2E7D3A']];
+ rows.forEach((r,i)=>{const y=3.14+i*0.47,w=Math.max(0.08,BW*r[1]/1500);
+  T(s,r[0],{x:L0+0.1,y,w:2.2,h:0.24,fontSize:10.2,bold:true}); T(s,r[2],{x:L0+0.1,y:y+0.22,w:2.25,h:0.2,fontSize:7.2,color:G});
+  RR(s,BX,y+0.04,w,0.34,r[3],0.06); T(s,r[1].toLocaleString('en-US'),{x:BX+w+0.08,y:y+0.04,w:0.9,h:0.34,fontSize:13,bold:true,color:K});});
+ const by=5.08,bw=(LW-0.2)/3;
+ [['투입','315만 원','부스 220 (VAT 포함) · 퍼프 10g × 1,500개 64 · 교환 체험팩 31',BE,0],['본전선','222명','방문 1회 매출총이익 1.42만 원\n= 객단가 44,650원 ÷ 1.1 × 35%',W,0],['교환 상한','265명','본전선을 넘는 경우에만 다음 시즌 참가',LGR,1]].forEach((a,i)=>{const x=L0+i*(bw+0.1);
+  RR(s,x,by,bw,0.92,a[3],0.16); T(s,a[0],{x:x+0.14,y:by+0.08,w:1,h:0.24,fontSize:9.5,color:G}); T(s,a[4]?[hl(a[1])]:a[1],{x:x+1.0,y:by+0.06,w:bw-1.14,h:0.3,fontSize:15,bold:true,align:'right'});
+  T(s,a[2],{x:x+0.14,y:by+0.4,w:bw-0.28,h:0.46,fontSize:7.6,color:G,valign:'top'});});
+ T(s,'출처: 2026 케이펫페어 수원 시즌3 결과보고서 (2026.9.11~13, 참관객 13,601명) · 출품료: 케이펫페어 2026 참가안내 (수원 조립부스 200만 원, VAT 별도) · 객단가 · 재구매율: 내부 영수증 · 원가 = 판매가 ÷ 1.1 × 65% · 현장 쿠폰 사용률을 매장 교환에 그대로 쓴 것과 방문 1회 장바구니는 가정 · 1월 대안: 마이펫페어 일산 시즌1 (2027.1.15~17, 킨텍스)',{x:L0,y:6.05,w:LW,h:0.26,fontSize:6.6,color:G,valign:'top'});
  // 오른쪽: 설문지 + 교환권
  const sx=9.55,sw=3.25; paper(sx,2.08,sw,2.36);
  T(s,'현장 설문',{x:sx+0.18,y:2.16,w:1.6,h:0.3,fontSize:12.5,bold:true}); T(s,'10문항 · 1분',{x:sx+0.18,y:2.44,w:1.6,h:0.2,fontSize:8,color:G});
