@@ -497,12 +497,55 @@ s=base(3,'4.3','인스타그램에서 다시 만나는 2030',[{text:'펫페어�
    t('1년 기대 매출',{x:RX+0.16,y:ry,w:0.9,h:rh,fontSize:8,bold:true,color:G});
    t([hl('약 1,100만 원')],{x:RX+1.02,y:ry,w:1.9,h:rh,fontSize:17,bold:true});
    rr(RX+RW-1.18,ry+0.16,1.04,0.3,K,0.15); t('투입의 약 22배',{x:RX+RW-1.18,y:ry+0.16,w:1.04,h:0.3,fontSize:9,bold:true,color:HL,align:'center'});}}
- // 오른쪽: 계정 운영
- const rx=8.2,rw=4.6; RR(s,rx,2.12,rw,3.98,LGR,0.22); RR(s,rx+0.16,2.26,0.9,0.32,HL,0.16); T(s,'방법 2',{x:rx+0.16,y:2.26,w:0.9,h:0.32,fontSize:11,bold:true,align:'center'});
- T(s,'초록반려 계정 운영',{x:rx+1.16,y:2.24,w:2.6,h:0.36,fontSize:13.5,bold:true});
- {const ih=3.36,iw=ih*941/1672; s.addImage({path:'art/insta.png',x:rx+rw-iw-0.1,y:2.68,w:iw,h:ih});}
- [['오늘의 원물','닭안심 · 단호박을\n한 장씩 소개'],['급여 가이드','체중별 하루 양,\n처음 주는 법'],['우리의 하루','고객 반려견 사진\n(동의 후)']].forEach((a,i)=>{const yy=2.78+i*0.8; T(s,a[0],{x:rx+0.2,y:yy,w:2.2,h:0.26,fontSize:10,bold:true}); T(s,a[1],{x:rx+0.2,y:yy+0.26,w:2.2,h:0.4,fontSize:8,valign:'top'});});
- T(s,'출처: 팀 제안. 화면은 AI 가상 시안, 운영 주체는 미정',{x:rx+0.2,y:5.5,w:2.2,h:0.4,fontSize:7.2,color:G,valign:'top'});}
+ // 오른쪽: 방법 2 초록반려 계정 운영 (x 8.2~12.8). 안쪽은 STRETCH를 되돌려 실제 화면 좌표(인치)로 배치
+ {const DG='2E7D3A',rx=8.2,rw=4.6;
+  RR(s,rx,2.12,rw,3.98,LGR,0.22); RR(s,rx+0.16,2.26,0.9,0.32,HL,0.16); T(s,'방법 2',{x:rx+0.16,y:2.26,w:0.9,h:0.32,fontSize:11,bold:true,align:'center'});
+  T(s,'초록반려 계정 운영',{x:rx+1.16,y:2.24,w:2.8,h:0.36,fontSize:13.5,bold:true});
+  const st=STRETCH[PG],k=st?(st[1]-2.05)/(st[0]-2.05):1;
+  const fy=v=>2.05+(v-2.05)/k, fh=v=>v/k, iy=(v,h)=>2.05+(v+h/2-2.05)/k-h/2;
+  const t=(txt,o)=>T(s,txt,Object.assign({},o,{y:fy(o.y),h:fh(o.h)}));
+  const rr=(x,y,w,h,c,r)=>RR(s,x,fy(y),w,fh(h),c,r);
+  const dot=(x,y,d,c)=>C(s,x,iy(y,d),d,c);
+  const img=(path,x,y,w,h)=>s.addImage({path,x,y:iy(y,h),w,h});
+  const shp=(ty,o)=>s.addShape(ty,Object.assign({},o,{y:fy(o.y),h:fh(o.h||0)}));
+  const num=(x,y,d,n,fs)=>{dot(x,y,d,DG); t(String(n),{x,y,w:d,h:d,fontSize:fs,bold:true,color:W,align:'center'});};
+  // 계정 화면
+  img('art/insta.png',rx+0.21,2.72,1.6,2.85);
+  // 세 가지 운영 방법
+  [['해시태그 이벤트','#초록반려한끼: 토핑 얹은 밥그릇 사진을 올리면\n추첨해 주간 토핑 팩 증정',2.905],
+   ['릴스 콘텐츠 운영','월 8편 · 화 · 금 저녁 · 30~60초. 원물 3 · 급여\n가이드 2 · 우리의 하루 2 · 후기 1',3.857],
+   ['댓글 → DM 매장 쿠폰','게시물에 "쿠폰" 댓글을 달면 DM으로 매장 교환\n쿠폰 발송. 계정에서 매장 방문으로',4.815]].forEach((a,i)=>{const cx=rx+2.0,cy=a[2];
+   num(cx,cy-0.15,0.3,i+1,10); t(a[0],{x:cx+0.38,y:cy-0.16,w:2.1,h:0.32,fontSize:10.5,bold:true});
+   t(a[1],{x:cx,y:cy+0.2,w:2.45,h:0.34,fontSize:7.2,valign:'top'});});
+  shp(p.ShapeType.line,{x:rx+0.2,y:5.7,w:rw-0.4,h:0,line:{color:'9BC994',width:0.75}});
+  // 예시 화면 세 개
+  const by=5.8,bh=0.93;
+  num(rx+0.2,by+0.0,0.24,1,8); num(rx+1.67,by+0.0,0.24,2,8); num(rx+3.14,by+0.0,0.24,3,8);
+  // ① 해시태그 게시물
+  {const x=rx+0.5,w=0.93; rr(x,by,w,bh,W,0.08);
+   dot(x+0.06,by+0.045,0.08,LGR); t('mongi_daily',{x:x+0.17,y:by+0.04,w:0.7,h:0.1,fontSize:4.4,bold:true});
+   img('art/ex_post_bowl.png',x,by+0.16,w,w/1.5);
+   rr(x+0.05,by+0.8,0.6,0.09,HL,0.045); t('#초록반려한끼',{x:x+0.08,y:by+0.8,w:0.56,h:0.09,fontSize:4.4,bold:true});}
+  // ② 릴스
+  {const x=rx+2.18,w=0.52; rr(x,by+0.02,w,bh-0.02,K,0.06);
+   img('art/ex_reel_trays.png',x+0.02,by+0.04,w-0.04,(w-0.04)/0.87);
+   rr(x+0.05,by+0.06,0.17,0.07,K,0.03); t('릴스',{x:x+0.05,y:by+0.06,w:0.17,h:0.07,fontSize:3.8,bold:true,color:W,align:'center'});
+   dot(x+w/2-0.085,by+0.3,0.17,W); shp(p.ShapeType.triangle,{x:x+w/2-0.035,y:by+0.345,w:0.08,h:0.07,fill:{color:K},line:{color:K},rotate:90});
+   t('오늘의 원물',{x:x+0.05,y:by+0.62,w:w-0.08,h:0.07,fontSize:3.8,bold:true,color:HL});
+   t('닭안심 한 칸',{x:x+0.05,y:by+0.69,w:w-0.06,h:0.1,fontSize:5.6,bold:true,color:W});
+   t('30초',{x:x+0.05,y:by+0.8,w:w-0.08,h:0.07,fontSize:3.6,color:'BDBDBD'});}
+  // ③ 댓글 → DM 쿠폰
+  {const x=rx+3.43,w=0.94; rr(x,by,w,bh,W,0.08);
+   t('메시지',{x:x+0.06,y:by+0.05,w:0.4,h:0.08,fontSize:3.8,color:G});
+   rr(x+w-0.33,by+0.15,0.27,0.11,'E8E4DA',0.055); t('쿠폰',{x:x+w-0.33,y:by+0.15,w:0.27,h:0.11,fontSize:4.6,bold:true,align:'center'});
+   rr(x+0.06,by+0.33,w-0.15,0.53,'DDF1D9',0.06);
+   t('가까운 매장에서 쓰는\n교환 쿠폰이에요',{x:x+0.1,y:by+0.36,w:w-0.2,h:0.14,fontSize:3.8,bold:true,valign:'top'});
+   rr(x+0.1,by+0.53,w-0.23,0.28,'1F3324',0.04);
+   t('초록반려',{x:x+0.15,y:by+0.56,w:0.5,h:0.06,fontSize:3.4,bold:true,color:HL});
+   t('매장 교환 쿠폰',{x:x+0.15,y:by+0.62,w:0.65,h:0.1,fontSize:5.6,bold:true,color:W});
+   t('1인 1매',{x:x+0.15,y:by+0.72,w:0.5,h:0.06,fontSize:3.4,color:'BDBDBD'});}
+  t('출처: 팀 제안 (릴스 편수 · 쿠폰 자동 발송은 메타 광고 · 계정 운영 계획과 같음). 화면과 예시 그림은 가상 시안',{x:rx+0.2,y:6.75,w:rw-0.3,h:0.12,fontSize:5.6,color:G});}
+}
 // ===== 4.4 오프라인
 s=base(3,'4.4','매장 안에서 보호자의 궁금증에 답하기',[{text:'이미 오는 '},hl('단골 손님(4060)'),{text:'이 대상. '},hl('반려견 모양 QR · 바코드'),{text:'와 '},hl('고객 반려견 지면 광고'),{text:'로 매장 바꾸기'}],null);
 {const IW=6.6,IH=IW*941/1672,IX=3.85,IY=2.2; s.addImage({path:'art/scene_hl.png',x:IX,y:IY,w:IW,h:IH});
