@@ -3,7 +3,7 @@ const BG='F6F4F0',GR='91E092',LGR='CFF0CB',BE='E5E1D7',HL='D9F56B',K='111111',G=
 const F='Pretendard';
 const p=new pptxgen(); p.layout='LAYOUT_WIDE'; p.title='초록반려 원물 토핑';
 const SEC=[['01','내부 분석'],['02','외부 시장'],['03','상품'],['04','마케팅'],['05','기대효과']];
-let PG=0; const STRETCH={4:[6.24,6.92],5:[6.42,6.92],6:[5.5,6.92],7:[6.1,6.92],8:[6.1,6.92],9:[6.1,6.92],10:[6.19,6.92],11:[6.1,6.92],12:[6.1,6.92],14:[6.1,6.92],16:[6.1,6.92],17:[6.28,6.92],18:[6.4,6.92]};
+let PG=0; const STRETCH={3:[6.24,6.92],4:[6.42,6.92],5:[5.5,6.92],6:[6.1,6.92],7:[6.1,6.92],9:[6.1,6.92],10:[6.19,6.92],11:[6.1,6.92],12:[6.1,6.92],14:[6.1,6.92],16:[6.1,6.92],17:[6.28,6.92],18:[6.4,6.92]};
 const SUB={'1.1':'과거 실적','1.2':'구매 패턴','1.3':'중단 원인','2.1':'시장','2.2':'타깃','2.3':'SWOT','3.1':'원물 토핑','3.2':'초록베베','3.3':'상품군 예시','3.4':'가격','4.1':'펫페어 ① 이유','4.2':'펫페어 ② 운영','4.3':'온라인','4.4':'오프라인','5':'기대효과','5.1':'예상 ROI와 ROAS','5.2':'매출 밖의 효과'};
 const coMark=(s,light)=>{s.addImage({path:'art/code_logo.png',x:11.86,y:7.115,w:0.27,h:0.27*487/566}); s.addText('×',{x:12.14,y:7.08,w:0.16,h:0.3,fontFace:'Pretendard',fontSize:9,color:light?'B9C7B5':'6B6B66',align:'center',valign:'middle',margin:0,isTextBox:true}); s.addImage({path:'art/cm_mark.png',x:12.31,y:7.1,w:0.26,h:0.26});};
 const FT='SEBANG Gothic';
@@ -57,16 +57,8 @@ s.addShape(p.ShapeType.line,{x:1.2,y:4.3,w:10.9,h:0,line:{color:K,width:0.75}});
   T(s,a[1],{x:x-0.1,y:4.6,w:2.4,h:0.45,fontSize:17,bold:true,align:'center'});
   a[2].forEach((t,j)=>{if(SUB[t]){T(s,t,{x:x+0.2,y:5.12+j*0.3,w:0.45,h:0.28,fontSize:12,bold:true,color:G}); T(s,SUB[t],{x:x+0.68,y:5.12+j*0.3,w:1.7,h:0.28,fontSize:12.5});} else T(s,t,{x:x-0.1,y:5.12+j*0.3,w:2.4,h:0.28,fontSize:12.5,align:'center'});});});
 T(s,String(PG),{x:12.2,y:7.08,w:0.7,h:0.3,fontSize:11,color:G,align:'right'}); coMark(s);
-// ===== 제안 (임시)
+// 제안 슬라이드(원물 토핑)는 2.3 SWOT 바로 앞으로 옮김
 const SRCR=(x,y,w,t)=>T(s,'출처: '+t,{x,y,w,h:0.3,fontSize:7.5,color:G,valign:'top'});
-{const CG='1F3122';
-s=p.addSlide(); PG++; s.background={color:CG};
-T(s,'제안',{x:0.9,y:0.38,w:2,h:0.3,fontSize:13,bold:true,color:'B9C7B5'});
-C(s,4.22,1.95,4.9,'2E5A36'); s.addImage({path:'art/hero.png',x:3.87,y:1.55,w:5.6,h:5.6});
-s.addImage({path:'art/brush.png',x:4.17,y:0.42,w:5.0,h:5.0*360/1400});
-T(s,'원물 토핑',{x:0,y:0.42,w:13.333,h:1.2,fontSize:60,bold:true,align:'center',fontFace:F});
-T(s,'기존에 없던,\n먹던 사료 위에\n얹는 원물 한 가지',{x:0.6,y:3.45,w:3.2,h:1.1,fontSize:15,bold:true,align:'center',color:W}); T(s,'원물 100%\n하루치 소분',{x:9.55,y:3.6,w:3.2,h:0.8,fontSize:15,bold:true,align:'center',color:W});
-T(s,String(PG),{x:12.2,y:7.08,w:0.7,h:0.3,fontSize:11,color:'B9C7B5',align:'right'}); coMark(s,1);}
 
 const seg2=(x1,y1,x2,y2,c,wd)=>{const up=y2<y1; s.addShape(p.ShapeType.line,{x:x1,y:Math.min(y1,y2),w:x2-x1,h:Math.abs(y2-y1)||0.0001,flipV:up,line:{color:c,width:wd||2}});};
 // ===== 4쪽 (1.1)
@@ -218,6 +210,15 @@ s=base(1,'2.2','노령견을 키우는 한 가족 안의 세 타깃층',[{text:'
  ln(px+696*k,py+60*k,9.35); ln(px+98*k,py+215*k,4.95); ln(px+303*k,py+470*k,4.95);
  T(s,'40대 이상이 연령 확인 반려 영수증의 92.1%',{x:px-0.4,y:5.58,w:pw+0.8,h:0.26,fontSize:10,bold:true,align:'center'});
  T(s,'출처: 내부 영수증 2,711건, 직영 71곳. 사진은 설명용',{x:px-0.4,y:5.84,w:pw+0.8,h:0.2,fontSize:7,color:G,align:'center'});}
+// ===== 제안: 원물 토핑 (2.3 SWOT 바로 앞)
+{const CG='1F3122';
+s=p.addSlide(); PG++; s.background={color:CG};
+T(s,'제안',{x:0.9,y:0.38,w:2,h:0.3,fontSize:13,bold:true,color:'B9C7B5'});
+C(s,4.22,1.95,4.9,'2E5A36'); s.addImage({path:'art/hero.png',x:3.87,y:1.55,w:5.6,h:5.6});
+s.addImage({path:'art/brush.png',x:4.17,y:0.42,w:5.0,h:5.0*360/1400});
+T(s,'원물 토핑',{x:0,y:0.42,w:13.333,h:1.2,fontSize:60,bold:true,align:'center',fontFace:F});
+T(s,'기존에 없던,\n먹던 사료 위에\n얹는 원물 한 가지',{x:0.6,y:3.45,w:3.2,h:1.1,fontSize:15,bold:true,align:'center',color:W}); T(s,'원물 100%\n하루치 소분',{x:9.55,y:3.6,w:3.2,h:0.8,fontSize:15,bold:true,align:'center',color:W});
+T(s,String(PG),{x:12.2,y:7.08,w:0.7,h:0.3,fontSize:11,color:'B9C7B5',align:'right'}); coMark(s,1);}
 // ===== 9쪽 SWOT
 s=base(1,'2.3','단골이라는 강점과 자라는 원물 토핑 시장의 만남',[{text:' '}],null);
 {const W2=5.68,x1=1.3,x2=7.12,y1=1.8,h1=2.1,y2=4.0,h2=2.1,FA='A39F94';
