@@ -554,9 +554,9 @@ s=base(3,'4.4','매장 안에서 보호자의 궁금증에 답하기',[{text:'�
  const badge=(x,y,n)=>{C(s,x-0.17,y-0.17,0.34,K); T(s,String(n),{x:x-0.17,y:y-0.17,w:0.34,h:0.34,fontSize:11,bold:true,color:W,align:'center'});};
  const dln=(x1,x2,y)=>s.addShape(p.ShapeType.line,{x:Math.min(x1,x2),y,w:Math.abs(x2-x1),h:0,line:{color:K,width:1.25,dashType:'dash'}});
  // 이유 3가지: 여자 오른쪽
- const ox=fx(0.488),oy=fy(0.50),ow=fx(0.648)-fx(0.488),oh=fy(0.965)-fy(0.50); RR(s,ox,oy,ow,oh,W,0.08);
+ const ox=fx(0.488),oy=fy(0.50),ow=fx(0.648)-fx(0.488),oh=1.27; RR(s,ox,oy,ow,oh,W,0.08);
  T(s,'왜 이 질문인가',{x:ox+0.06,y:oy+0.04,w:ow-0.1,h:0.18,fontSize:7,bold:true,color:G});
- [['급여 73회','줘도 되는지,\n얼마나 주는지 질문'],['3개 / 917개','인증어 검색은\n거의 없음'],['92.1%','매장 반려 손님은\n40대 이상']].forEach((a,i)=>{const yy=oy+0.24+i*0.5; T(s,i===0?[hl(a[0])]:a[0],{x:ox+0.06,y:yy,w:ow-0.1,h:0.19,fontSize:8.2,bold:true}); T(s,a[1],{x:ox+0.06,y:yy+0.19,w:ow-0.1,h:0.28,fontSize:6.3,valign:'top'});});
+ [['급여 73회','줘도 되는지,\n얼마나 주는지 질문'],['92.1%','매장 반려 손님은\n40대 이상']].forEach((a,i)=>{const yy=oy+0.26+i*0.5; T(s,i===0?[hl(a[0])]:a[0],{x:ox+0.06,y:yy,w:ow-0.1,h:0.19,fontSize:8.2,bold:true}); T(s,a[1],{x:ox+0.06,y:yy+0.19,w:ow-0.1,h:0.28,fontSize:6.3,valign:'top'});});
  // 카드 1 (왼쪽 위): 보호자
  const lx=1.3,lw=2.4; RR(s,lx,2.2,lw,1.2,W,0.2); badge(lx+0.3,2.46,1); T(s,'단골의 질문',{x:lx+0.56,y:2.28,w:lw-0.66,h:0.36,fontSize:13,bold:true});
  RR(s,lx+0.14,2.72,lw-0.28,0.34,K,0.17); RR(s,lx+0.16,2.74,lw-0.32,0.3,W,0.15); C(s,lx+0.27,2.82,0.13,K); C(s,lx+0.295,2.845,0.08,W); s.addShape(p.ShapeType.line,{x:lx+0.375,y:2.925,w:0.065,h:0.065,line:{color:K,width:1.5}}); T(s,'이거 강아지한테 먹여도 되나요?',{x:lx+0.5,y:2.74,w:lw-0.7,h:0.3,fontSize:8.6,bold:true});
