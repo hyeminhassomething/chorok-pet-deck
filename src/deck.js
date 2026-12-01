@@ -163,7 +163,7 @@ s=base(0,'1.3',TT2,LD2,SR2);
 }
 {
 const chip2=(x,y,w,t,c,tc)=>{RR(s,x,y,w,0.32,c,0.16);T(s,t,{x,y,w,h:0.32,fontSize:11,bold:true,align:'center',color:tc||K});};
-s=base(1,'2.1','아이처럼 반려견에게도 좋은 것을 먹이려는 보호자',[{text:'반려견 수는 9%, 펫푸드 시장은 49% 증가. '},hl('한 마리에 더 쓰고'),{text:', '},hl('더 오래 함께하는'),{text:' 보호자'}],null);
+s=base(1,'2.1','좋은 것을 먹이려는 보호자가 키우는 펫푸드 시장',[{text:'반려견 수는 9%, 펫푸드 시장은 49% 증가. '},hl('한 마리에 더 쓰고'),{text:', '},hl('더 오래 함께하는'),{text:' 보호자'}],null);
 {const L=3.72;
  T(s,'분자 · 펫푸드 시장',{x:1.4,y:2.05,w:3,h:0.24,fontSize:10.5,color:G});
  s.addShape(p.ShapeType.round2SameRect,{x:2.95,y:L-0.86,w:1.35,h:0.86,fill:{color:LGR},line:{color:LGR}}); T(s,'1.33조 원',{x:2.95,y:L-0.86,w:1.35,h:0.86,fontSize:12.5,bold:true,color:G,align:'center'}); T(s,'2020',{x:2.35,y:L-0.34,w:0.55,h:0.26,fontSize:9.5,color:G,align:'right'});
