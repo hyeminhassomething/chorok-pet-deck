@@ -4,7 +4,7 @@ const F='Pretendard';
 const p=new pptxgen(); p.layout='LAYOUT_WIDE'; p.title='초록반려 원물 토핑';
 const SEC=[['01','내부 분석'],['02','외부 시장'],['03','상품'],['04','마케팅'],['05','기대효과']];
 let PG=0; const STRETCH={4:[6.24,6.92],5:[6.42,6.92],6:[5.5,6.92],7:[6.1,6.92],8:[6.1,6.92],9:[6.1,6.92],10:[6.19,6.92],11:[6.1,6.92],12:[6.1,6.92],14:[6.1,6.92],15:[6.29,6.92],18:[6.1,6.92],19:[6.28,6.92],20:[6.4,6.92]};
-const SUB={'1.1':'과거 실적','1.2':'구매 패턴','1.3':'중단 원인','2.1':'시장','2.2':'타깃','2.3':'SWOT','3.1':'원물 토핑','3.2':'초록베베','3.3':'상품군 예시','3.4':'가격','4.1':'펫페어 ① 이유','4.2':'펫페어 ② 운영','4.3':'온라인','4.4':'오프라인','5':'기대효과','5.1':'예상 매출과 이익','5.2':'매출 밖의 효과'};
+const SUB={'1.1':'과거 실적','1.2':'구매 패턴','1.3':'중단 원인','2.1':'시장','2.2':'타깃','2.3':'SWOT','3.1':'원물 토핑','3.2':'초록베베','3.3':'상품군 예시','3.4':'가격','4.1':'박람회 ① 이유','4.2':'박람회 ② 운영','4.3':'온라인','4.4':'오프라인','5':'기대효과','5.1':'예상 매출과 이익','5.2':'매출 밖의 효과'};
 const coMark=(s,light)=>{s.addImage({path:'art/code_logo.png',x:11.86,y:7.115,w:0.27,h:0.27*487/566}); s.addText('×',{x:12.14,y:7.08,w:0.16,h:0.3,fontFace:'Pretendard',fontSize:9,color:light?'B9C7B5':'6B6B66',align:'center',valign:'middle',margin:0,isTextBox:true}); s.addImage({path:'art/cm_mark.png',x:12.31,y:7.1,w:0.26,h:0.26});};
 const FT='SEBANG Gothic';
 const T=(s,t,o)=>s.addText(t,Object.assign({fontFace:(o.fontSize>=19?FT:F),color:K,margin:0,valign:'middle',isTextBox:true},o));
@@ -163,7 +163,7 @@ s=base(0,'1.3',TT2,LD2,SR2);
 }
 {
 const chip2=(x,y,w,t,c,tc)=>{RR(s,x,y,w,0.32,c,0.16);T(s,t,{x,y,w,h:0.32,fontSize:11,bold:true,align:'center',color:tc||K});};
-s=base(1,'2.1','빠르게 크는 펫푸드 시장, 더디게 늘고 나이 드는 반려견',[{text:'3년 사이 시장 49% 성장, 개의 수 9% 증가. '},hl('한 마리에 쓰는 돈'),{text:'과 그 한 마리와 '},hl('함께하는 시간'),{text:'의 증가'}],null);
+s=base(1,'2.1','반려견 수보다 빠르게 크는 펫푸드 시장',[{text:'3년 사이 시장 49% 성장, 개의 수 9% 증가. '},hl('한 마리에 쓰는 돈'),{text:'과 그 한 마리와 '},hl('함께하는 시간'),{text:'의 증가'}],null);
 {const L=3.72;
  T(s,'분자 · 펫푸드 시장',{x:1.4,y:2.05,w:3,h:0.24,fontSize:10.5,color:G});
  s.addShape(p.ShapeType.round2SameRect,{x:2.95,y:L-0.86,w:1.35,h:0.86,fill:{color:LGR},line:{color:LGR}}); T(s,'1.33조 원',{x:2.95,y:L-0.86,w:1.35,h:0.86,fontSize:12.5,bold:true,color:G,align:'center'}); T(s,'2020',{x:2.35,y:L-0.34,w:0.55,h:0.26,fontSize:9.5,color:G,align:'right'});
@@ -374,8 +374,8 @@ s=base(2,'3.4','가격이 아닌 원물의 기준에서 찾는 경쟁력',[{text
  pt(830,Y[1],'펫생각 비프 화식','830원',{side:'R'});
  pt(1167,Y[2],'아더마스 플래닛 화식','1,167원',{side:'L'}); pt(1375,Y[2],'','',{}); T(s,[{text:'아더마스 미트베지볼',options:{bold:true}},{text:'  1,375원'}],{x:X(1375)-2.3,y:Y[2]-0.42,w:2.5,h:0.22,fontSize:9.8,color:G,align:'right'});
  T(s,'출처: 각 상품 판매 페이지 표기 (컬리 · 오아시스 2026-11-30 조회, 듀먼은 브랜드 보도자료) · 가격은 각 판매처 2026-11-29 조회. 초록반려 가격은 안',{x:1.3,y:6.72,w:11.5,h:0.2,fontSize:7.5,color:G});}
-// ===== 4.1 펫페어 ①
-s=base(3,'4.1','왜 펫페어인가: 2030이 모이는 곳, 비어 있는 우리 자리',[{text:'세 축(펫페어 · 온라인 · 매장) 중 맨 앞. '},hl('새로 끌어올 2030'),{text:'을 현장에서 직접 만나는 자리'}],null);
+// ===== 4.1 반려동물 박람회 ①
+s=base(3,'4.1','왜 반려동물 박람회인가: 2030이 모이는 곳, 비어 있는 우리 자리',[{text:'세 축(박람회 · 온라인 · 매장) 중 맨 앞. '},hl('새로 끌어올 2030'),{text:'을 현장에서 직접 만나는 자리'}],null);
 {const num=(x,y,n)=>{C(s,x,y,0.4,DG); T(s,String(n),{x,y,w:0.4,h:0.4,fontSize:14,bold:true,color:W,align:'center'});};
  const dl=(x1,x2,y)=>{s.addShape(p.ShapeType.line,{x:Math.min(x1,x2),y,w:Math.abs(x2-x1),h:0,line:{color:K,width:1,dashType:'dash'}}); C(s,x2-0.07,y-0.07,0.14,K);};
  const IW=4.3,IH=IW*1122/1388,IX=4.55,IY=2.08+(4.02-IH)/2; s.addImage({path:'art/booth.png',x:IX,y:IY,w:IW,h:IH}); const PX=f=>IX+IW*f,PY=f=>IY+IH*f;
@@ -395,34 +395,33 @@ s=base(3,'4.1','왜 펫페어인가: 2030이 모이는 곳, 비어 있는 우리
  T(s,[hl('0곳'),{text:'  토핑이 대표인 강아지 부스',options:{fontSize:10,bold:false}}],{x:rx+1.18,y:2.72,w:rw-1.3,h:0.32,fontSize:16,bold:true});
  [['져키 17.3%','2E7D3A'],['동결건조 11.1%',GR],['껌 · 덴탈 11.1%','6B6B66'],['화식 7.4%',HL],['그 외 식품 53.1%',W]].forEach((a,i)=>{const x=rx+1.18+(i%2)*1.28,y=3.07+Math.floor(i/2)*0.19;
   s.addShape(p.ShapeType.rect,{x,y:y+0.045,w:0.11,h:0.11,fill:{color:a[1]},line:{color:a[1]}}); T(s,a[0],{x:x+0.16,y,w:1.12,h:0.2,fontSize:8.8});});
- T(s,'출처: 펫페어 4곳 561개 부스 대표 품목 조사 (2026-11). 강아지 중심 행사의 식품 부스 기준',{x:rx+0.18,y:3.66,w:rw-0.36,h:0.24,fontSize:7,color:G,valign:'top'});
+ T(s,'출처: 반려동물 박람회 4곳 561개 부스 대표 품목 조사 (2026-11). 강아지 중심 행사의 식품 부스 기준',{x:rx+0.18,y:3.66,w:rw-0.36,h:0.24,fontSize:7,color:G,valign:'top'});
  dl(rx,PX(0.80),PY(0.20));
  // 3
  RR(s,rx,4.03,rw,2.07,W,0.22); num(rx+0.14,4.15,3); T(s,'현장으로 옮겨 가는\n업계의 무게',{x:rx+0.64,y:4.08,w:rw-0.8,h:0.56,fontSize:14.5,bold:true});
- [['우리와 (ANF · 이즈칸)','2026 케이펫페어 대전 · 부산에서 체험 부스와 무료 샘플링'],['대상펫라이프 닥터뉴토','2026 마이펫페어 일산 · 메가주 일산 시즌2 참가'],['오에스피 (유기농 펫푸드 ODM)','빅모델 광고 축소, 펫페어 참가 · 샘플링 확대']].forEach((a,i)=>{const y=4.72+i*0.37;
+ [['우리와 (ANF · 이즈칸)','2026 케이펫페어 대전 · 부산에서 체험 부스와 무료 샘플링'],['대상펫라이프 닥터뉴토','2026 마이펫페어 일산 · 메가주 일산 시즌2 참가'],['오에스피 (유기농 펫푸드 ODM)','빅모델 광고 축소, 박람회 참가 · 샘플링 확대']].forEach((a,i)=>{const y=4.72+i*0.37;
   C(s,rx+0.2,y+0.07,0.08,DG); T(s,a[0],{x:rx+0.36,y,w:rw-0.5,h:0.2,fontSize:10,bold:true}); T(s,a[1],{x:rx+0.36,y:y+0.19,w:rw-0.5,h:0.17,fontSize:8.5,color:G});});
  T(s,'출처: 각 사 보도자료 (2026-02 · 04 · 08 · 11) · ㈜오에스피 2025 사업보고서 (DART). 가운데는 AI 개념 이미지',{x:rx+0.18,y:5.83,w:rw-0.36,h:0.24,fontSize:7,color:G,valign:'top'});
  dl(rx,PX(0.83),PY(0.84));}
-// ===== 4.2 펫페어 ②
-s=base(3,'4.2','운영 방식: 확인하며 한 단계씩 확장',[{text:'처음부터 큰 부스는 없음. '},hl('조건을 넘을 때마다 한 단계씩'),{text:' 확장, 현장에서 바로 매장으로 연결'}],null);
-{T(s,'세 단계의 누적 손익 (만 원)',{x:1.3,y:2.02,w:6,h:0.24,fontSize:10.5,color:G});
- const z=4.46,k=0.003,cw=2.2,gp=0.72;
- [['A-1 로컬','직영 매장들에 4주 파일럿,\n이후 12주까지 연장','30만 원','60명',[11.8,94.8,144.0],'1단계',GR,1,'2027년 1~4월',''],
-  ['A-2 협찬','펫페어 웰컴키트 협찬\n체험팩 500개','106.3만 원','75명',[-79.2,-15.5,21.4],'2단계',LGR,0,'2027년 1월 15~17일','마이펫페어 일산 Part 1 · 킨텍스'],
-  ['B 단독 부스','메가주 일산 조립부스 1개\n(부스비 300 + 운영 50)','350만 원','180명',[-250,-100,-4.3],'3단계',BE,0,'2027년 11월 (예상)','메가주 일산 · 2026년은 11.20~22']].forEach((a,i)=>{const x=1.3+i*(cw+gp),w=cw,on=a[7];
+// ===== 4.2 반려동물 박람회 ②
+s=base(3,'4.2','운영 방식: 협찬으로 확인하고 단독 부스로 확장',[{text:'처음부터 큰 부스는 없음. '},hl('협찬 결과가 기준을 넘으면 단독 부스로'),{text:' 확장, 현장에서 바로 매장으로 연결'}],null);
+{T(s,'두 단계의 누적 손익 (만 원)',{x:1.3,y:2.02,w:6,h:0.24,fontSize:10.5,color:G});
+ const z=4.46,k=0.003,cw=3.3,gp=1.44,bo=(cw-1.62)/2;
+ [['A 협찬','박람회 웰컴키트 협찬\n체험팩 500개','106.3만 원','75명',[-79.2,-15.5,21.4],'1단계',GR,1,'2027년 1월 15~17일','마이펫페어 일산 Part 1 · 킨텍스'],
+  ['B 단독 부스','메가주 일산 조립부스 1개\n(부스비 300 + 운영 50)','350만 원','180명',[-250,-100,-4.3],'2단계',BE,0,'2027년 11월 (예상)','메가주 일산 · 2026년은 11.20~22']].forEach((a,i)=>{const x=1.3+i*(cw+gp),w=cw,on=a[7];
   RR(s,x,2.3,w,3.74,W,0.2); RR(s,x+0.12,2.42,1.15,0.3,a[6],0.15); T(s,a[0],{x:x+0.12,y:2.42,w:1.15,h:0.3,fontSize:10.5,bold:true,align:'center'});
   T(s,a[5],{x:x+1.3,y:2.42,w:w-1.42,h:0.3,fontSize:9,color:G,align:'right'});
   T(s,a[8],{x:x+0.14,y:2.76,w:w-0.24,h:0.26,fontSize:11.5,bold:true,color:DG}); T(s,a[9],{x:x+0.14,y:3.01,w:w-0.2,h:0.2,fontSize:8.6,color:G}); T(s,a[1],a[9]?{x:x+0.14,y:3.24,w:w-0.2,h:0.4,fontSize:9.6,valign:'top'}:{x:x+0.14,y:3.04,w:w-0.24,h:0.44,fontSize:10.5,bold:true,valign:'top'});
   s.addShape(p.ShapeType.line,{x:x+0.16,y:z,w:w-0.32,h:0,line:{color:K,width:0.75}});
-  a[4].forEach((v,j)=>{const bx=x+0.3+j*0.6,hh=Math.max(Math.abs(v)*k,0.02),neg=v<0;
+  a[4].forEach((v,j)=>{const bx=x+bo+j*0.6,hh=Math.max(Math.abs(v)*k,0.02),neg=v<0;
    s.addShape(p.ShapeType.rect,{x:bx,y:neg?z:z-hh,w:0.42,h:hh,fill:{color:neg?BE:(on?GR:LGR)},line:{color:neg?BE:(on?GR:LGR)}});
-   const lab=(i===2&&j===0)?'−250대':(i===2&&j===2)?'−4.3 (본전)':(v>0?'+':'−')+Math.abs(v);
+   const lab=(i===1&&j===0)?'−250대':(i===1&&j===2)?'−4.3 (본전)':(v>0?'+':'−')+Math.abs(v);
    T(s,(on&&j===2)?[hl(lab)]:lab,{x:bx-0.24,y:neg?(hh>0.3?z+hh-0.24:z+hh+0.02):z-hh-0.24,w:0.9,h:0.22,fontSize:(on&&j===2)?12:9.8,bold:true,color:neg?G:K,align:'center'});});
-  ['1회차','6개월','12개월'].forEach((t,j)=>T(s,t,{x:x+0.3+j*0.6-0.14,y:5.27,w:0.7,h:0.2,fontSize:8.8,color:G,align:'center'}));
+  ['1회차','6개월','12개월'].forEach((t,j)=>T(s,t,{x:x+bo+j*0.6-0.14,y:5.27,w:0.7,h:0.2,fontSize:8.8,color:G,align:'center'}));
   s.addShape(p.ShapeType.line,{x:x+0.14,y:5.48,w:w-0.28,h:0,line:{color:LN,width:0.75}});
-  T(s,[{text:'투입 ',options:{color:G}},{text:a[2],options:{bold:true}}].concat(i===0?[{text:'  시식 데이 1회 기준',options:{color:G,fontSize:7.5}}]:[]),{x:x+0.04,y:5.52,w:w-0.08,h:0.24,fontSize:10.5,align:'center'}); T(s,[{text:'전환 단골 ',options:{color:G}},{text:a[3],options:{bold:true}}],{x:x+0.04,y:5.75,w:w-0.08,h:0.24,fontSize:10.5,align:'center'});
-  if(i<2){const gx=x+w+0.03,gw=gp-0.06; s.addShape(p.ShapeType.rightArrow,{x:gx+gw/2-0.16,y:3.5,w:0.32,h:0.32,fill:{color:K},line:{color:K}});
-   T(s,i?'4주 뒤\n1차 확인\n12주 뒤\n최종 판정\n월 11만 원\n통과 시':'로컬과\n같은 시기에\n함께 진행',{x:gx-0.08,y:3.88,w:gw+0.16,h:i?1.2:0.9,fontSize:9.2,bold:true,color:RED,align:'center',valign:'top'});}});
+  T(s,[{text:'투입 ',options:{color:G}},{text:a[2],options:{bold:true}}],{x:x+0.04,y:5.52,w:w-0.08,h:0.24,fontSize:10.5,align:'center'}); T(s,[{text:'전환 단골 ',options:{color:G}},{text:a[3],options:{bold:true}}],{x:x+0.04,y:5.75,w:w-0.08,h:0.24,fontSize:10.5,align:'center'});
+  if(i<1){const gx=x+w+0.03,gw=gp-0.06; s.addShape(p.ShapeType.rightArrow,{x:gx+gw/2-0.16,y:3.5,w:0.32,h:0.32,fill:{color:K},line:{color:K}});
+   T(s,'4주 뒤\n1차 확인\n12주 뒤\n최종 판정\n월 11만 원\n통과 시',{x:gx-0.08,y:3.88,w:gw+0.16,h:1.2,fontSize:9.2,bold:true,color:RED,align:'center',valign:'top'});}});
  T(s,'출처: 손익 · 전환 단골: 팀 시뮬레이션 추정 (전환율 15% 가정). 단독 부스는 메가주 부스비에 맞춰 차액 100만 원을 빼고 다시 계산 · 메가주 부스비: 케이펫페어 2026 출품료 안내 (조립부스 300만 원, VAT 별도) · 판정 기준 11만 원: 2025-04 정점의 매장당 월 11.8만 원 · 일정: 마이펫페어 2027 일정, 메가주는 2026년 기준 예상',{x:1.3,y:6.05,w:7.9,h:0.24,fontSize:6.8,color:G,valign:'top'});
  // 오른쪽: 설문지 + 교환권
  const sx=9.55,sw=3.25; paper(sx,2.08,sw,2.36);
