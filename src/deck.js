@@ -413,10 +413,10 @@ s=base(3,'4.2','운영 방식: 1월 마이펫페어 일산에서 시작해 매�
 {const L0=1.3,LW=11.5,hw=(LW-0.1)/2;
  const num=(x,y,n)=>{C(s,x,y,0.32,DG); T(s,String(n),{x,y,w:0.32,h:0.32,fontSize:11,bold:true,color:W,align:'center'});};
  [['1단계','마이펫페어 일산 PART 1','2027.1.15~17 킨텍스, 기본부스 1개 (250만 원, VAT 별도)',GR],['2단계','케이펫페어 수원 시즌1','2027.2.26~28 수원메쎄, 1단계 판정 통과 시 (조립부스 200만 원)',BE]].forEach((a,i)=>{const x=L0+i*(hw+0.1);
-  RR(s,x,2.08,hw,0.62,W,0.16); RR(s,x+0.14,2.25,0.74,0.28,a[3],0.14); T(s,a[0],{x:x+0.14,y:2.25,w:0.74,h:0.28,fontSize:9.5,bold:true,align:'center'});
-  T(s,a[1],{x:x+1.0,y:2.12,w:hw-1.9,h:0.3,fontSize:12.5,bold:true,color:i?K:DG}); T(s,a[2],{x:x+1.0,y:2.42,w:hw-1.9,h:0.22,fontSize:8,color:G});
-  {const ph=0.88,pw=ph*(i?595/842:770/960); s.addImage({path:'art/'+(i?'poster_kpet_suwon.png':'poster_mypet.png'),x:x+4.2,y:1.97,w:pw,h:ph});}});
- s.addShape(p.ShapeType.rightArrow,{x:L0+hw-0.06,y:2.27,w:0.22,h:0.24,fill:{color:K},line:{color:K}});
+  RR(s,x,2.0,hw,0.82,W,0.16); RR(s,x+0.14,2.27,0.74,0.28,a[3],0.14); T(s,a[0],{x:x+0.14,y:2.27,w:0.74,h:0.28,fontSize:9.5,bold:true,align:'center'});
+  T(s,a[1],{x:x+1.0,y:2.08,w:hw-1.9,h:0.38,fontSize:15.5,bold:true,color:i?K:DG}); T(s,a[2],{x:x+1.0,y:2.48,w:hw-1.9,h:0.22,fontSize:8,color:G});
+  {const ph=0.74,pw=ph*(i?595/842:770/960); s.addImage({path:'art/'+(i?'poster_kpet_suwon.png':'poster_mypet.png'),x:x+4.2,y:2.04,w:pw,h:ph});}});
+ s.addShape(p.ShapeType.rightArrow,{x:L0+hw-0.06,y:2.29,w:0.22,h:0.24,fill:{color:K},line:{color:K}});
  // 가운데 부스 그림(강조 윤곽선), 왼쪽 ① · 오른쪽 ②③ (점선 연결)
  const iw=6.6,ih=iw*941/1672,ix=L0+(LW-iw)/2,iy=2.84,IX=v=>ix+iw*v/1672,IY=v=>iy+ih*v/941,cw=2.35,rx=L0+LW-cw,iw2=cw-0.28;
  s.addImage({path:'art/booth_hl.png',x:ix,y:iy,w:iw,h:ih});
