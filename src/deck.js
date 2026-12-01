@@ -3,8 +3,8 @@ const BG='F6F4F0',GR='91E092',LGR='CFF0CB',BE='E5E1D7',HL='D9F56B',K='111111',G=
 const F='Pretendard';
 const p=new pptxgen(); p.layout='LAYOUT_WIDE'; p.title='초록반려 원물 토핑';
 const SEC=[['01','내부 분석'],['02','외부 시장'],['03','상품'],['04','마케팅'],['05','기대효과']];
-let PG=0; const STRETCH={3:[6.24,6.92],4:[6.42,6.92],5:[6.1,6.92],6:[6.1,6.92],8:[6.1,6.92],9:[6.19,6.92],10:[6.1,6.92],11:[6.1,6.92],13:[6.1,6.92],15:[6.1,6.92],16:[6.28,6.92],17:[6.4,6.92]};
-const SUB={'1.1':'과거 실적','1.2':'구매 패턴','1.3':'중단 원인','2.1':'시장','2.2':'타깃','2.3':'SWOT','3.1':'원물 토핑','3.2':'초록베베','3.3':'상품군 예시','3.4':'가격','4.1':'펫페어 ① 이유','4.2':'펫페어 ② 운영','4.3':'온라인','4.4':'오프라인','5':'기대효과','5.1':'예상 ROI와 ROAS','5.2':'매출 밖의 효과'};
+let PG=0; const STRETCH={3:[6.24,6.92],4:[6.42,6.92],5:[6.1,6.92],7:[6.1,6.92],8:[6.19,6.92],9:[6.1,6.92],10:[6.1,6.92],12:[6.1,6.92],13:[6.1,6.92],15:[6.1,6.92],16:[6.28,6.92],17:[6.4,6.92]};
+const SUB={'1.1':'과거 실적','1.2':'구매 패턴','1.3':'중단 원인','2.1':'시장','2.2':'SWOT','4':'타깃과 공략 방향','3.1':'원물 토핑','3.2':'초록베베','3.3':'상품군 예시','3.4':'가격','4.1':'펫페어 ① 이유','4.2':'펫페어 ② 운영','4.3':'온라인','4.4':'오프라인','5':'기대효과','5.1':'예상 ROI와 ROAS','5.2':'매출 밖의 효과'};
 const coMark=(s,light)=>{s.addImage({path:'art/code_logo.png',x:11.86,y:7.115,w:0.27,h:0.27*487/566}); s.addText('×',{x:12.14,y:7.08,w:0.16,h:0.3,fontFace:'Pretendard',fontSize:9,color:light?'B9C7B5':'6B6B66',align:'center',valign:'middle',margin:0,isTextBox:true}); s.addImage({path:'art/cm_mark.png',x:12.31,y:7.1,w:0.26,h:0.26});};
 const FT='SEBANG Gothic';
 const T=(s,t,o)=>s.addText(t,Object.assign({fontFace:(o.fontSize>=19?FT:F),color:K,margin:0,valign:'middle',isTextBox:true},o));
@@ -29,7 +29,7 @@ function base(cur,tag,title,lead,src){
     if(o&&typeof o.y==='number'&&o.y>=1.98&&o.y<7.0){ s._mx=Math.max(s._mx,o.y+(o.h||0));
       if(st){const k=(st[1]-2.05)/(st[0]-2.05),h=o.h||0,keep=(fn==='addImage')||(fn==='addShape'&&a===p.ShapeType.ellipse&&Math.abs((o.w||0)-h)<1e-6);
         if(keep){o.y=2.05+(o.y+h/2-2.05)*k-h/2;} else {o.y=2.05+(o.y-2.05)*k; o.h=h*k;}
-        if(fn==='addText'&&o.fontSize&&PG!==8&&PG!==11) o.fontSize=Math.round(o.fontSize*(1+(k-1)*0.35)*10)/10; }}
+        if(fn==='addText'&&o.fontSize&&PG!==7&&PG!==10) o.fontSize=Math.round(o.fontSize*(1+(k-1)*0.35)*10)/10; }}
     return f(a,b);};});
   return s;
 }
@@ -51,7 +51,7 @@ T(s,'김상원  오성훈  고재청  정혜민  이서윤  한승우',{x:0.7,y:
 s=p.addSlide(); PG++; s.background={color:BG};
 T(s,'목차',{x:0,y:0.7,w:13.333,h:0.8,fontSize:32,align:'center'});
 s.addShape(p.ShapeType.line,{x:1.2,y:4.3,w:10.9,h:0,line:{color:K,width:0.75}});
-[['01','초록마을 내부 분석',['1.1','1.2']],['02','외부 시장 분석',['2.1','2.2','2.3']],['03','상품 라인업',['3.1','3.2','3.3','3.4']],['04','마케팅',['4.1','4.2','4.3','4.4']],['05','기대효과',['5.1']]].forEach((a,i)=>{const x=1.45+i*2.18;
+[['01','초록마을 내부 분석',['1.1','1.2']],['02','외부 시장 분석',['2.1','2.2']],['03','상품 라인업',['3.1','3.2','3.3','3.4']],['04','마케팅',['4','4.1','4.2','4.3','4.4']],['05','기대효과',['5.1']]].forEach((a,i)=>{const x=1.45+i*2.18;
   s.addImage({path:'art/paw_'+(i%2?'l':'g')+'.png',x:x+0.1,y:1.7,w:2.0,h:2.0}); T(s,a[0],{x:x+0.1,y:2.62,w:2.0,h:0.9,fontSize:30,bold:true,align:'center'});
   C(s,x+1.04,4.24,0.12,K);
   T(s,a[1],{x:x-0.1,y:4.6,w:2.4,h:0.45,fontSize:17,bold:true,align:'center'});
@@ -106,7 +106,7 @@ s=base(0,'1.2','영수증으로 본 반려 상품: 단골이 장 보며 담는 �
   T(s,a[2],{x:px+2.85,y:yy,w:0.7,h:0.36,fontSize:9.5,color:G,align:'right'});});
  T(s,[{text:'연령 확인 반려 영수증 2,711건 중 ',options:{}},{text:'40대 이상 92.1%',options:{bold:true}}],{x:px,y:4.46,w:3.6,h:0.3,fontSize:10.5});
  T(s,'회원 평균 20.5건 대비 배수. 상품 8개 모두 50대가 평균 이상 (1.34~1.88배)',{x:px,y:4.76,w:3.6,h:0.4,fontSize:9,color:G,valign:'top'});
- T(s,'→ 타깃은 2.3에서 다시',{x:px,y:5.2,w:3.6,h:0.26,fontSize:9.5,color:G});
+ T(s,'→ 타깃은 4. 마케팅에서 다시',{x:px,y:5.2,w:3.6,h:0.26,fontSize:9.5,color:G});
  SRCR(px,5.5,3.6,'내부 영수증 2024-12 이후, 직영 71곳, 정상 판매기. 20대 이하는 50건 미만으로 제외');
  // PB 기준
  RR(s,9.4,2.1,3.4,4.0,LGR,0.22); T(s,'그래서 초록반려의 출발점 세 가지',{x:9.58,y:2.2,w:3.1,h:0.3,fontSize:11.5,bold:true});
@@ -149,27 +149,7 @@ s=base(1,'2.1','좋은 것을 먹이려는 보호자가 키우는 펫푸드 시�
  RR(s,7.35,5.2,5.45,0.9,LGR,0.18); chip2(7.49,5.3,1.25,'초록반려',HL);
  T(s,'같은 보호자가 여러 해 재구매',{x:8.85,y:5.28,w:3.9,h:0.34,fontSize:11.5,bold:true}); T(s,'기대수명 약 13세, 노령기까지 이어지는 구매',{x:7.51,y:5.68,w:3.4,h:0.3,fontSize:10});
  for(let i=0;i<5;i++){RR(s,10.9+i*0.36,5.72,0.3,0.2,'2E7D3A',0.05);}}
-// ===== 8쪽 타깃
-s=base(1,'2.2','노령견을 키우는 한 가족 안의 세 타깃층',[{text:'이미 매장에서 만나는 '},hl('4050'),{text:'은 오프라인, '},hl('2030'),{text:'은 온라인과 펫페어로 공략'}],null);
-{const pw=4.0,ph=pw*604/866,px=6.95-pw/2,py=5.5-ph,k=pw/866;
- s.addImage({path:'art/family_tint_flip.png',x:px,y:py,w:pw,h:ph});
- // 영역 꼬리표
- RR(s,9.45,2.08,3.35,0.34,K,0.17); T(s,'온라인과 펫페어 공략 대상',{x:9.45,y:2.08,w:3.35,h:0.34,fontSize:11,bold:true,align:'center',color:W});
- RR(s,1.3,2.08,3.55,0.34,K,0.17); T(s,'오프라인(매장) 공략 대상',{x:1.3,y:2.08,w:3.55,h:0.34,fontSize:11,bold:true,align:'center',color:W});
- const card=(x,y,w,h,c,tag,name,quote,rows,src)=>{RR(s,x,y,w,h,c,0.2); C(s,x+0.14,y+0.12,0.4,W); T(s,tag,{x:x+0.14,y:y+0.12,w:0.4,h:0.4,fontSize:13,bold:true,align:'center',fontFace:FT});
-  T(s,name,{x:x+0.64,y:y+0.1,w:w-0.75,h:0.44,fontSize:13.5,bold:true});
-  RR(s,x+0.14,y+0.6,w-0.28,0.3,W,0.15); T(s,'“'+quote+'”',{x:x+0.24,y:y+0.6,w:w-0.48,h:0.3,fontSize:9.3,bold:true,align:'center'});
-  rows.forEach((r,i)=>{T(s,r[0],{x:x+0.16,y:y+0.96+i*0.28,w:0.95,h:0.26,fontSize:12,bold:true}); T(s,r[1],{x:x+1.1,y:y+0.96+i*0.28,w:w-1.22,h:0.26,fontSize:8.8});});
-  T(s,'출처: '+src,{x:x+0.16,y:y+h-0.22,w:w-0.3,h:0.18,fontSize:7,color:G});};
- card(9.45,2.52,3.35,2.72,BE,'C','2030 1인 반려인','SNS나 펫페어에서만 보던 제품을 내 반려견에게',[['6.1%','매장 반려 영수증 중 30대'],['55.1%','펫페어 참관객 중 2030'],['34.0%','행사를 알게 된 경로 1위 SNS'],['30.9%','2위 포털 검색'],['77.7%','참관객의 반려동물이 강아지']],'내부 영수증 (직영 71곳), 2026 케이펫페어 서울 결과보고서');
- card(1.3,2.52,3.55,1.74,HL,'A','매장 단골 50대 보호자','내 아이에게 초록베베(유기농)를 먹이던 그 마음으로',[['1.65배','50대 영수증의 반려 포함 (1만 건당 33.9건)'],['45.3%','연령 확인 반려 영수증 중 50대']],'내부 영수증 2024-12 이후, 직영 71곳');
- card(1.3,4.36,3.55,1.74,GR,'B','3040 가족형 보호자','노견을 위한 맞춤형 선택',[['57%','펫페어 관람객 중 3040'],['23.5%','반려 영수증 중 40대 (1만 건당 20.4건)']],'마이펫페어 2026 일산 PART 1 결과보고서, 내부 영수증 (직영 71곳)');
- // 연결선
- const ln=(x1,y1,x2)=>{s.addShape(p.ShapeType.line,{x:Math.min(x1,x2),y:y1,w:Math.abs(x2-x1),h:0,line:{color:K,width:0.75,dashType:'dash'}}); C(s,x1-0.05,y1-0.05,0.1,K);};
- ln(px+696*k,py+60*k,9.35); ln(px+98*k,py+215*k,4.95); ln(px+303*k,py+470*k,4.95);
- T(s,'40대 이상이 연령 확인 반려 영수증의 92.1%',{x:px-0.4,y:5.58,w:pw+0.8,h:0.26,fontSize:10,bold:true,align:'center'});
- T(s,'출처: 내부 영수증 2,711건, 직영 71곳. 사진은 설명용',{x:px-0.4,y:5.84,w:pw+0.8,h:0.2,fontSize:7,color:G,align:'center'});}
-// ===== 제안: 원물 토핑 (2.3 SWOT 바로 앞)
+// ===== 제안: 원물 토핑 (2.2 SWOT 바로 앞)
 {const CG='1F3122';
 s=p.addSlide(); PG++; s.background={color:CG};
 T(s,'제안',{x:0.9,y:0.38,w:2,h:0.3,fontSize:13,bold:true,color:'B9C7B5'});
@@ -179,7 +159,7 @@ T(s,'원물 토핑',{x:0,y:0.42,w:13.333,h:1.2,fontSize:60,bold:true,align:'cent
 T(s,'기존에 없던,\n먹던 사료 위에\n얹는 원물 한 가지',{x:0.6,y:3.45,w:3.2,h:1.1,fontSize:15,bold:true,align:'center',color:W}); T(s,'원물 100%\n하루치 소분',{x:9.55,y:3.6,w:3.2,h:0.8,fontSize:15,bold:true,align:'center',color:W});
 T(s,String(PG),{x:12.2,y:7.08,w:0.7,h:0.3,fontSize:11,color:'B9C7B5',align:'right'}); coMark(s,1);}
 // ===== 9쪽 SWOT
-s=base(1,'2.3','단골이라는 강점과 자라는 원물 토핑 시장의 만남',[{text:' '}],null);
+s=base(1,'2.2','단골이라는 강점과 자라는 원물 토핑 시장의 만남',[{text:' '}],null);
 {const W2=5.68,x1=1.3,x2=7.12,y1=1.8,h1=2.1,y2=4.0,h2=2.1,FA='A39F94';
  const SW=t=>[{text:t[0],options:{fontSize:19,bold:true,fontFace:F}},{text:t.slice(1),options:{fontSize:12.5,bold:true}}]; const quad=(x,y,hh,tag,c,lines,off,kw,src)=>{off=off||0; RR(s,x,y,W2,hh,W,0.22); RR(s,x+0.18+off,y+0.15,1.15,0.34,c,0.17); T(s,SW(tag),{x:x+0.18+off,y:y+0.15,w:1.15,h:0.34,fontSize:12.5,bold:true,align:'center'});
   T(s,kw,{x:x+1.45+off,y:y+0.15,w:W2-1.6-off,h:0.34,fontSize:9.5,color:FA});
@@ -336,6 +316,26 @@ s=base(2,'3.4','가격이 아닌 원물의 기준에서 찾는 경쟁력',[{text
  pt(830,Y[1],'펫생각 비프 화식','830원',{side:'R'});
  pt(1167,Y[2],'아더마스 플래닛 화식','1,167원',{side:'L'}); pt(1375,Y[2],'','',{}); T(s,[{text:'아더마스 미트베지볼',options:{bold:true}},{text:'  1,375원'}],{x:X(1375)-2.3,y:Y[2]-0.42,w:2.5,h:0.22,fontSize:9.8,color:G,align:'right'});
  T(s,'출처: 각 상품 판매 페이지 표기 (컬리, 오아시스 2026-11-30 조회, 듀먼은 브랜드 보도자료) / 가격은 각 판매처 2026-11-29 조회. 초록반려 가격은 안',{x:1.3,y:6.72,w:11.5,h:0.2,fontSize:7.5,color:G});}
+// ===== 4 마케팅 방향: 한 가족 안의 세 타깃층 (4.1 펫페어 바로 앞)
+s=base(3,'4','노령견을 키우는 한 가족 안의 세 타깃층',[{text:'이미 매장에서 만나는 '},hl('4050'),{text:'은 매장(4.4)에서, '},hl('2030'),{text:'은 펫페어(4.1~4.2)와 인스타그램(4.3)에서 공략'}],null);
+{const pw=4.0,ph=pw*604/866,px=6.95-pw/2,py=5.5-ph,k=pw/866;
+ s.addImage({path:'art/family_tint_flip.png',x:px,y:py,w:pw,h:ph});
+ // 영역 꼬리표
+ RR(s,9.45,2.08,3.35,0.34,K,0.17); T(s,'온라인과 펫페어 공략 대상',{x:9.45,y:2.08,w:3.35,h:0.34,fontSize:11,bold:true,align:'center',color:W});
+ RR(s,1.3,2.08,3.55,0.34,K,0.17); T(s,'오프라인(매장) 공략 대상',{x:1.3,y:2.08,w:3.55,h:0.34,fontSize:11,bold:true,align:'center',color:W});
+ const card=(x,y,w,h,c,tag,name,quote,rows,src)=>{RR(s,x,y,w,h,c,0.2); C(s,x+0.14,y+0.12,0.4,W); T(s,tag,{x:x+0.14,y:y+0.12,w:0.4,h:0.4,fontSize:13,bold:true,align:'center',fontFace:FT});
+  T(s,name,{x:x+0.64,y:y+0.1,w:w-0.75,h:0.44,fontSize:13.5,bold:true});
+  RR(s,x+0.14,y+0.6,w-0.28,0.3,W,0.15); T(s,'“'+quote+'”',{x:x+0.24,y:y+0.6,w:w-0.48,h:0.3,fontSize:9.3,bold:true,align:'center'});
+  rows.forEach((r,i)=>{T(s,r[0],{x:x+0.16,y:y+0.96+i*0.28,w:0.95,h:0.26,fontSize:12,bold:true}); T(s,r[1],{x:x+1.1,y:y+0.96+i*0.28,w:w-1.22,h:0.26,fontSize:8.8});});
+  T(s,'출처: '+src,{x:x+0.16,y:y+h-0.22,w:w-0.3,h:0.18,fontSize:7,color:G});};
+ card(9.45,2.52,3.35,2.72,BE,'C','2030 1인 반려인','SNS나 펫페어에서만 보던 제품을 내 반려견에게',[['6.1%','매장 반려 영수증 중 30대'],['55.1%','펫페어 참관객 중 2030'],['34.0%','행사를 알게 된 경로 1위 SNS'],['30.9%','2위 포털 검색'],['77.7%','참관객의 반려동물이 강아지']],'내부 영수증 (직영 71곳), 2026 케이펫페어 서울 결과보고서');
+ card(1.3,2.52,3.55,1.74,HL,'A','매장 단골 50대 보호자','내 아이에게 초록베베(유기농)를 먹이던 그 마음으로',[['1.65배','50대 영수증의 반려 포함 (1만 건당 33.9건)'],['45.3%','연령 확인 반려 영수증 중 50대']],'내부 영수증 2024-12 이후, 직영 71곳');
+ card(1.3,4.36,3.55,1.74,GR,'B','3040 가족형 보호자','노견을 위한 맞춤형 선택',[['57%','펫페어 관람객 중 3040'],['23.5%','반려 영수증 중 40대 (1만 건당 20.4건)']],'마이펫페어 2026 일산 PART 1 결과보고서, 내부 영수증 (직영 71곳)');
+ // 연결선
+ const ln=(x1,y1,x2)=>{s.addShape(p.ShapeType.line,{x:Math.min(x1,x2),y:y1,w:Math.abs(x2-x1),h:0,line:{color:K,width:0.75,dashType:'dash'}}); C(s,x1-0.05,y1-0.05,0.1,K);};
+ ln(px+696*k,py+60*k,9.35); ln(px+98*k,py+215*k,4.95); ln(px+303*k,py+470*k,4.95);
+ T(s,'40대 이상이 연령 확인 반려 영수증의 92.1%',{x:px-0.4,y:5.58,w:pw+0.8,h:0.26,fontSize:10,bold:true,align:'center'});
+ T(s,'출처: 내부 영수증 2,711건, 직영 71곳. 사진은 설명용',{x:px-0.4,y:5.84,w:pw+0.8,h:0.2,fontSize:7,color:G,align:'center'});}
 // ===== 4.1 펫페어 ①
 s=base(3,'4.1','왜 펫페어인가: 사러 오는 보호자, 비어 있는 우리 자리',[{text:'세 축(펫페어, 온라인, 매장) 중 맨 앞. '},hl('매장에 오지 않던 보호자'),{text:'를 현장에서 직접 만나는 자리'}],null);
 {const num=(x,y,n)=>{C(s,x,y,0.4,DG); T(s,String(n),{x,y,w:0.4,h:0.4,fontSize:14,bold:true,color:W,align:'center'});};
