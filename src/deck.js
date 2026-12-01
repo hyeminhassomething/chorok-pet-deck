@@ -379,32 +379,35 @@ s=base(2,'3.4','가격이 아닌 원물의 기준에서 찾는 경쟁력',[{text
 // ===== 4.1 펫페어 ①
 s=base(3,'4.1','왜 펫페어인가: 사러 오는 보호자, 비어 있는 우리 자리',[{text:'세 축(펫페어 · 온라인 · 매장) 중 맨 앞. '},hl('매장에 오지 않던 보호자'),{text:'를 현장에서 직접 만나는 자리'}],null);
 {const num=(x,y,n)=>{C(s,x,y,0.4,DG); T(s,String(n),{x,y,w:0.4,h:0.4,fontSize:14,bold:true,color:W,align:'center'});};
- const dl=(x1,x2,y)=>{s.addShape(p.ShapeType.line,{x:Math.min(x1,x2),y,w:Math.abs(x2-x1),h:0,line:{color:K,width:1,dashType:'dash'}}); C(s,x2-0.07,y-0.07,0.14,K);};
- const IW=4.3,IH=IW*1122/1388,IX=4.55,IY=2.08+(4.02-IH)/2; s.addImage({path:'art/booth.png',x:IX,y:IY,w:IW,h:IH}); const PX=f=>IX+IW*f,PY=f=>IY+IH*f;
+ const dl=(x1,x2,y,n)=>{s.addShape(p.ShapeType.line,{x:Math.min(x1,x2),y,w:Math.abs(x2-x1),h:0,line:{color:K,width:1,dashType:'dash'}}); C(s,x2-0.15,y-0.15,0.3,K); T(s,String(n),{x:x2-0.15,y:y-0.15,w:0.3,h:0.3,fontSize:10,bold:true,color:W,align:'center'});};
+ // 가운데 펫페어 그림. 본문이 아래로 늘어나는 비율(SK)을 감안해 그림 속 위치를 맞춤
+ const SK=(6.92-2.05)/(6.1-2.05),IW=5.8,IH=IW*776/1671,IX=3.45,YC=4.09,IY=YC-IH/2; s.addImage({path:'art/fair_hl.png',x:IX,y:IY,w:IW,h:IH});
+ const PX=f=>IX+IW*f,PY=f=>YC+(f-0.5)*IH/SK;
  // 1
- RR(s,1.3,2.08,3.1,4.02,W,0.22); num(1.46,2.22,1); T(s,'사러 오는 보호자를\n만날 기회',{x:1.96,y:2.15,w:2.35,h:0.56,fontSize:14.5,bold:true});
- [[85,'관람 목적이 현장 구매',GR],[57,'관람객 중 30 · 40대',HL],[81,'경기 · 서울 거주 (55% · 26%)','2E7D3A']].forEach((a,i)=>{const y=2.92+i*0.88,bw=2.78;
-  if(i) s.addShape(p.ShapeType.line,{x:1.46,y:y-0.08,w:bw,h:0,line:{color:LN,width:0.75,dashType:'dash'}});
-  T(s,a[1],{x:1.46,y:y,w:bw,h:0.24,fontSize:9.8,bold:true});
-  RR(s,1.46,y+0.3,bw,0.3,'EFEDE7',0.06); RR(s,1.46,y+0.3,bw*a[0]/100,0.3,a[2],0.06);
-  T(s,a[0]+'%',{x:1.46+bw*a[0]/100-0.9,y:y+0.3,w:0.84,h:0.3,fontSize:12.5,bold:true,align:'right',color:i===2?W:K,fontFace:F});});
- SRCR(1.46,5.6,2.85,'마이펫페어 2026 일산 PART 1 결과보고서 (2026.1.16~18, 관람객 26,774명)');
- dl(4.4,PX(0.19),PY(0.43));
+ const c1=2.1,b1=c1-0.3;
+ RR(s,1.3,2.08,c1,4.02,W,0.22); num(1.42,2.2,1); T(s,'사러 오는 보호자를\n만날 기회',{x:1.88,y:2.13,w:c1-0.6,h:0.56,fontSize:11.5,bold:true});
+ [[85,'관람 목적이 현장 구매',GR],[57,'관람객 중 30 · 40대',HL],[81,'경기 · 서울 거주 (55% · 26%)','2E7D3A']].forEach((a,i)=>{const y=2.92+i*0.85,bw=b1;
+  if(i) s.addShape(p.ShapeType.line,{x:1.45,y:y-0.08,w:bw,h:0,line:{color:LN,width:0.75,dashType:'dash'}});
+  T(s,a[1],{x:1.45,y:y,w:bw,h:0.24,fontSize:8.2,bold:true});
+  RR(s,1.45,y+0.3,bw,0.28,'EFEDE7',0.06); RR(s,1.45,y+0.3,bw*a[0]/100,0.28,a[2],0.06);
+  T(s,a[0]+'%',{x:1.45+bw*a[0]/100-0.9,y:y+0.3,w:0.84,h:0.28,fontSize:11.5,bold:true,align:'right',color:i===2?W:K,fontFace:F});});
+ SRCR(1.45,5.5,b1,'마이펫페어 2026 일산 PART 1 결과보고서 (2026.1.16~18, 관람객 26,774명)');
+ dl(1.3+c1,PX(0.156),PY(0.567),1);
  // 2
- const rx=9.0,rw=3.8;
+ const rx=9.3,rw=3.5;
  RR(s,rx,2.08,rw,1.85,LGR,0.22); num(rx+0.14,2.2,2); T(s,'부스에 비어 있는\n우리 자리',{x:rx+0.64,y:2.13,w:rw-0.8,h:0.56,fontSize:14.5,bold:true});
  s.addImage({path:'art/pie_booth.png',x:rx+0.18,y:2.78,w:0.84,h:0.84});
  T(s,[hl('0곳'),{text:'  토핑이 대표인 강아지 부스',options:{fontSize:10,bold:false}}],{x:rx+1.18,y:2.72,w:rw-1.3,h:0.32,fontSize:16,bold:true});
- [['져키 17.3%','2E7D3A'],['동결건조 11.1%',GR],['껌 · 덴탈 11.1%','6B6B66'],['화식 7.4%',HL],['그 외 식품 53.1%',W]].forEach((a,i)=>{const x=rx+1.18+(i%2)*1.28,y=3.07+Math.floor(i/2)*0.19;
+ [['져키 17.3%','2E7D3A'],['동결건조 11.1%',GR],['껌 · 덴탈 11.1%','6B6B66'],['화식 7.4%',HL],['그 외 식품 53.1%',W]].forEach((a,i)=>{const x=rx+1.12+(i%2)*1.2,y=3.07+Math.floor(i/2)*0.19;
   s.addShape(p.ShapeType.rect,{x,y:y+0.045,w:0.11,h:0.11,fill:{color:a[1]},line:{color:a[1]}}); T(s,a[0],{x:x+0.16,y,w:1.12,h:0.2,fontSize:8.8});});
  T(s,'출처: 펫페어 4곳 561개 부스 대표 품목 조사 (2026-11). 강아지 중심 행사의 식품 부스 기준',{x:rx+0.18,y:3.66,w:rw-0.36,h:0.24,fontSize:7,color:G,valign:'top'});
- dl(rx,PX(0.80),PY(0.20));
+ dl(rx,PX(0.565),PY(0.06),2);
  // 3
  RR(s,rx,4.03,rw,2.07,W,0.22); num(rx+0.14,4.15,3); T(s,'펫페어에 힘을 싣는\n펫푸드 브랜드',{x:rx+0.64,y:4.08,w:rw-0.8,h:0.56,fontSize:14.5,bold:true});
  [['우리와 (ANF · 이즈칸)','2026 케이펫페어 대전 · 부산에서 체험 부스와 무료 샘플링'],['대상펫라이프 닥터뉴토','2026 마이펫페어 일산 · 메가주 일산 시즌2 참가'],['오에스피 (유기농 펫푸드 ODM)','빅모델 광고 축소, 펫페어 참가 · 샘플링 확대']].forEach((a,i)=>{const y=4.72+i*0.37;
   C(s,rx+0.2,y+0.07,0.08,DG); T(s,a[0],{x:rx+0.36,y,w:rw-0.5,h:0.2,fontSize:10,bold:true}); T(s,a[1],{x:rx+0.36,y:y+0.19,w:rw-0.5,h:0.17,fontSize:8.5,color:G});});
  T(s,'출처: 각 사 보도자료 (2026-02 · 04 · 08 · 11) · ㈜오에스피 2025 사업보고서 (DART). 가운데는 AI 개념 이미지',{x:rx+0.18,y:5.83,w:rw-0.36,h:0.24,fontSize:7,color:G,valign:'top'});
- dl(rx,PX(0.83),PY(0.84));}
+ dl(rx,PX(0.715),PY(0.9),3);}
 // ===== 4.2 펫페어 ②
 s=base(3,'4.2','운영 방식: 1월 마이펫페어 일산에서 시작해 매장까지',[{text:'현장 판매와 '},hl('설문 참여자 소포장 세트'),{text:'로 만나고, 교환권으로 가까운 초록마을 첫 방문까지 연결'}],null);
 {const L0=1.3,LW=11.5,hw=(LW-0.1)/2;
