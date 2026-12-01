@@ -566,12 +566,12 @@ s=base(3,'4.4','매장 안에서 보호자의 궁금증에 답하기',[{text:'�
  // 카드 2 (왼쪽 아래): QR
  RR(s,lx,3.52,lw,2.4,W,0.2); badge(lx+0.3,3.78,2); T(s,'반려견 모양 QR과 바코드',{x:lx+0.56,y:3.6,w:lw-0.62,h:0.36,fontSize:11.5,bold:true});
  {const iw=lw-0.3,ih=iw*798/1550; s.addImage({path:'art/qr_products.png',x:lx+0.15,y:4.02,w:iw,h:ih});}
- T(s,'찍으면 견종과 체중별 하루 양, 빈도 안내',{x:lx+0.14,y:5.14,w:lw-0.2,h:0.22,fontSize:8.2}); T(s,'초록반려와 사람용 원물에 함께 부착',{x:lx+0.14,y:5.36,w:lw-0.2,h:0.22,fontSize:8.2});
- T(s,[hl('스티커 한 장'),{text:'이라 낮은 비용'}],{x:lx+0.14,y:5.62,w:lw-0.2,h:0.22,fontSize:8.5,bold:true});
+ T(s,'· 찍으면 견종과 체중별 하루 양, 빈도 안내',{x:lx+0.14,y:5.1,w:lw-0.2,h:0.22,fontSize:8.2}); T(s,'· 초록반려와 사람용 원물에 함께 부착',{x:lx+0.14,y:5.28,w:lw-0.2,h:0.22,fontSize:8.2}); T(s,'· SNS 이벤트, 지면 광고 모델 참여로 연결',{x:lx+0.14,y:5.46,w:lw-0.2,h:0.22,fontSize:8.2});
+ T(s,[hl('스티커 한 장'),{text:'이라 낮은 비용'}],{x:lx+0.14,y:5.68,w:lw-0.2,h:0.22,fontSize:8.5,bold:true});
  dln(lx+lw,fx(0.1),fy(0.66)); badge(fx(0.1),fy(0.66),2);
  // 카드 3 (오른쪽): 포스터
  const rx=10.6,rw=2.2; RR(s,rx,2.2,rw,3.72,LGR,0.2); badge(rx+0.3,2.48,3); T(s,'고객 반려견\n지면 광고',{x:rx+0.56,y:2.26,w:rw-0.64,h:0.56,fontSize:13,bold:true});
- ['단골의 반려견이 모델','매장 벽과 계산대 옆 게시','사진은 보호자 동의 후 사용'].forEach((t,i)=>T(s,t,{x:rx+0.12,y:2.98+i*0.5,w:rw-0.2,h:0.46,fontSize:10.5,valign:'top'}));
+ ['단골의 반려견이 모델','매장 벽과 계산대 옆 게시','사진은 보호자 동의 후 사용'].forEach((t,i)=>T(s,'· '+t,{x:rx+0.12,y:2.98+i*0.5,w:rw-0.2,h:0.46,fontSize:10.5,valign:'top'}));
  T(s,[hl('인쇄비만'),{text:' 필요'}],{x:rx+0.12,y:4.5,w:rw-0.2,h:0.28,fontSize:11,bold:true});
  T(s,'이미 오는 손님에게 매장 전체가 초록반려를 알리는 자리',{x:rx+0.12,y:4.86,w:rw-0.2,h:0.9,fontSize:10.2,valign:'top'});
  dln(fx(0.808),rx,fy(0.21)); badge(fx(0.808),fy(0.21),3);
