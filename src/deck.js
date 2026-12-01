@@ -422,7 +422,7 @@ s=base(3,'4.2','운영 방식: 1월 마이펫페어 일산에서 시작해 매�
  const dash=(x,y,w)=>s.addShape(p.ShapeType.line,{x,y,w,h:0,line:{color:K,width:0.75,dashType:'dash'}});
  const badge=(x,y,n)=>{C(s,x-0.15,y-0.15,0.3,K); T(s,String(n),{x:x-0.15,y:y-0.15,w:0.3,h:0.3,fontSize:10.5,bold:true,color:W,align:'center'});};
  const card=(x,y,h,n,c,title,desc,ev)=>{RR(s,x,y,cw,h,c,0.16); num(x+0.12,y+0.1,n); T(s,title,{x:x+0.52,y:y+0.1,w:cw-0.6,h:0.32,fontSize:11.5,bold:true});
-  T(s,desc,{x:x+0.14,y:y+0.5,w:iw2,h:0.32,fontSize:8.6,valign:'top'}); T(s,[{text:'근거  ',options:{bold:true,color:DG}},{text:ev}],{x:x+0.14,y:y+0.84,w:iw2,h:0.2,fontSize:7.8,color:G});};
+  T(s,desc,{x:x+0.14,y:y+0.5,w:iw2,h:0.32,fontSize:8.6,valign:'top'}); if(ev) T(s,[{text:'근거  ',options:{bold:true,color:DG}},{text:ev}],{x:x+0.14,y:y+0.84,w:iw2,h:0.2,fontSize:7.8,color:G});};
  const sub=(x,y,lab,val,desc,mark)=>{s.addShape(p.ShapeType.line,{x,y:y-0.06,w:iw2,h:0,line:{color:LN,width:0.5}}); T(s,lab,{x,y,w:1.2,h:0.26,fontSize:8.2,color:G}); T(s,mark?[hl(val)]:val,{x:x+0.9,y,w:iw2-0.9,h:0.26,fontSize:12.5,bold:true,align:'right'}); T(s,desc,{x,y:y+0.29,w:iw2,h:0.4,fontSize:7.2,color:G,valign:'top'});};
  T(s,'부스에서 하는 일',{x:L0,y:2.92,w:2.3,h:0.2,fontSize:9.5,color:G});
  {const x1=IX(196),y1=IY(600),gx=L0+cw+0.2,cy1=3.75; dash(gx,y1,x1-gx); s.addShape(p.ShapeType.line,{x:gx,y:cy1,w:0,h:y1-cy1,line:{color:K,width:0.75,dashType:'dash'}}); dash(L0+cw,cy1,0.2); badge(x1,y1,1);}
@@ -439,7 +439,7 @@ s=base(3,'4.2','운영 방식: 1월 마이펫페어 일산에서 시작해 매�
   row(by+1.54,'참고: 쿠폰 사용률','33~57%','다른 펫페어 현장 기준 · 1월 말 22%로 판정');}
  card(rx,2.9,1.5,2,LGR,'설문 → 소포장 세트','1분 설문에 답하면 현미 퍼프 10g\n+ 닭안심 15g 1칸 (보냉)','수원 웰컴선물 하루 500명 규모');
  s.addShape(p.ShapeType.line,{x:rx+0.14,y:3.98,w:cw-0.28,h:0,line:{color:LN,width:0.5}}); T(s,'묻는 것: 종 · 나이 · 알러지 · 지금 사료\n· 주간 팩 적정가 · 가까운 매장',{x:rx+0.14,y:4.03,w:cw-0.24,h:0.34,fontSize:7.4,color:G,valign:'top'});
- card(rx,4.52,1.14,3,W,'매장 교환권','가까운 초록마을에서\n닭안심 2칸으로 교환','경기 · 서울 거주 81%');
+ card(rx,4.52,0.96,3,W,'매장 교환권','가까운 초록마을에서\n닭안심 2칸으로 교환','');
  T(s,'출처: 마이펫페어 2026 일산 PART 1 결과보고서 · 마이펫페어 참가신청 안내 (일산 기본부스 250만 원, VAT 별도) · 케이펫페어 2027 일정 공지 · 2026 출품료 안내 (수원 조립부스 200만 원) · 쿠폰 사용률: 케이펫페어 수원 시즌3 (900건 중 300건), 2026 가낳지모 캣페어 Winter (18,218건 중 10,406건) · 본전선 = 투입 ÷ (객단가 44,650원 ÷ 1.1 × 35% − 교환품 1,165원) · 객단가: 내부 영수증 · 원가 = 판매가 ÷ 1.1 × 65% · 보냉재 · 인건비 제외 · 부스 그림은 AI 개념 이미지',{x:L0,y:6.68,w:10.4,h:0.26,fontSize:6.5,color:G,valign:'top'});}
 // ===== 4.3+ 펫플루언서 시딩 (누구에게 · 얼마나 · 기대효과)
 s=base(3,[{text:'4.3   '},{text:'온라인 · 펫플루언서 시딩',options:{color:K}}],'펫플루언서 25명에게 키트를 보내 2030 보호자를 만난다',[{text:'약 125~150만 원으로 '},hl('조회 1.6만~3.2만 회'),{text:'와 '},hl('1년 매출 41만~202만 원'),{text:'을 기대한다.'}],null);
