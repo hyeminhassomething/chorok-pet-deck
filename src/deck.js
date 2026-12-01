@@ -605,4 +605,12 @@ s=base(4,'5','멈췄던 자리에서, 더 단단한 재시작',[{text:'새 상�
   T(s,'출처: '+a[3],{x:8.98,y:yy+0.52,w:3.56,h:0.2,fontSize:6.8,color:G});});
  SRCR(1.3,6.1,11.5,'기준선 5.8만 원 · 71곳: 내부 판매 원장 (직영, 정상 판매기 평균) · 정점 11.8만 원: 2025-04 직영 판매 집계 (801만 원 ÷ 68곳) · 유통마진 35%는 가정. 이익은 매출총이익이며 마케팅비 · 물류비 차감 전');}
 }
-p.writeFile({fileName:'초록반려_발표_18장.pptx'}).then(()=>console.log('ok',PG));
+// 마지막: 감사합니다
+s=p.addSlide(); PG++; s.background={color:BG};
+s.addImage({path:'art/thanks_bg.png',x:0,y:0,w:13.333,h:7.5});
+s.addImage({path:'art/code_logo.png',x:5.15,y:0.72,w:0.44,h:0.44*487/566}); T(s,'×',{x:5.62,y:0.72,w:0.3,h:0.38,fontSize:14,color:'B9C7B5',align:'center',valign:'middle'}); s.addImage({path:'art/cm_mark.png',x:5.95,y:0.70,w:0.42,h:0.42}); T(s,'산학협력 프로젝트',{x:6.47,y:0.72,w:2.4,h:0.38,fontSize:13,bold:true,color:W,valign:'middle'});
+T(s,'감사합니다',{x:1.5,y:1.55,w:10.33,h:1.2,fontSize:60,color:W,align:'center'});
+T(s,'내 펫을 위한 초록반려',{x:1.5,y:2.75,w:10.33,h:0.44,fontSize:18,color:'DDE8D8',align:'center',fontFace:F});
+T(s,'CODE 6조  Team 김상원',{x:0.7,y:6.42,w:7,h:0.34,fontSize:13,bold:true,color:W});
+T(s,'김상원  오성훈  고재청  정혜민  이서윤  한승우',{x:0.7,y:6.76,w:8,h:0.3,fontSize:12,color:'DDE8D8'});
+p.writeFile({fileName:'초록반려_발표_19장.pptx'}).then(()=>console.log('ok',PG));
