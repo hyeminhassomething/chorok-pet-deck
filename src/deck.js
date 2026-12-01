@@ -4,7 +4,7 @@ const F='Pretendard';
 const p=new pptxgen(); p.layout='LAYOUT_WIDE'; p.title='초록반려 원물 토핑';
 const SEC=[['01','내부 분석'],['02','외부 시장'],['03','상품'],['04','마케팅'],['05','기대효과']];
 let PG=0; const STRETCH={4:[6.24,6.92],5:[6.42,6.92],6:[5.5,6.92],7:[6.1,6.92],8:[6.1,6.92],9:[6.1,6.92],10:[6.19,6.92],11:[6.1,6.92],12:[6.1,6.92],14:[6.1,6.92],16:[6.1,6.92],17:[6.28,6.92],18:[6.4,6.92]};
-const SUB={'1.1':'과거 실적','1.2':'구매 패턴','1.3':'중단 원인','2.1':'시장','2.2':'타깃','2.3':'SWOT','3.1':'원물 토핑','3.2':'초록베베','3.3':'상품군 예시','3.4':'가격','4.1':'펫페어 ① 이유','4.2':'펫페어 ② 운영','4.3':'온라인','4.4':'오프라인','5':'기대효과','5.1':'예상 매출과 이익','5.2':'매출 밖의 효과'};
+const SUB={'1.1':'과거 실적','1.2':'구매 패턴','1.3':'중단 원인','2.1':'시장','2.2':'타깃','2.3':'SWOT','3.1':'원물 토핑','3.2':'초록베베','3.3':'상품군 예시','3.4':'가격','4.1':'펫페어 ① 이유','4.2':'펫페어 ② 운영','4.3':'온라인','4.4':'오프라인','5':'기대효과','5.1':'예상 ROI와 ROAS','5.2':'매출 밖의 효과'};
 const coMark=(s,light)=>{s.addImage({path:'art/code_logo.png',x:11.86,y:7.115,w:0.27,h:0.27*487/566}); s.addText('×',{x:12.14,y:7.08,w:0.16,h:0.3,fontFace:'Pretendard',fontSize:9,color:light?'B9C7B5':'6B6B66',align:'center',valign:'middle',margin:0,isTextBox:true}); s.addImage({path:'art/cm_mark.png',x:12.31,y:7.1,w:0.26,h:0.26});};
 const FT='SEBANG Gothic';
 const T=(s,t,o)=>s.addText(t,Object.assign({fontFace:(o.fontSize>=19?FT:F),color:K,margin:0,valign:'middle',isTextBox:true},o));
@@ -581,7 +581,7 @@ s=base(3,'4.4','매장 안에서 보호자의 궁금증에 답하기',[{text:'�
 {const DG='2E7D3A',RED='D62828';
 s=base(4,'5','멈췄던 자리에서, 더 단단한 재시작',[{text:'새 상품의 판매 예측이 아닌, '},hl('이미 팔렸던 실적'),{text:'을 기준선으로 한 계산. 가정은 모두 명시'}],null);
 {// 왼쪽: ROI · ROAS
- RR(s,1.3,2.08,11.5,4.02,W,0.22); T(s,[{text:'5.1  ',options:{color:G}},{text:'투입 비용 대비 ROI, ROAS (직영 기준, 재출시 후 12개월 가정)'}],{x:1.48,y:2.16,w:6.5,h:0.3,fontSize:12,bold:true});
+ RR(s,1.3,2.08,11.5,4.02,W,0.22); T(s,[{text:'5.1  ',options:{color:G}},{text:'예상 ROI와 ROAS (직영 기준, 재출시 후 12개월 가정)'}],{x:1.48,y:2.16,w:6.5,h:0.3,fontSize:12,bold:true});
  // 그래프 2개 (그림은 분석 스크립트로 만든 SVG)
  {const cw=4.75,ch=cw*330/536,x1=1.75,x2=7.25;
   T(s,[{text:'누적 ROI ',options:{bold:true}},{text:'(매출 − 원가 − 들어간 비용) ÷ 들어간 비용',options:{color:G}}],{x:x1+0.1,y:2.52,w:cw,h:0.22,fontSize:9});
