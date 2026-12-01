@@ -44,7 +44,7 @@ function table(s,x,y,colW,rows,fs,rh){
 let s=p.addSlide(); PG++; s.background={color:BG};
 s.addImage({path:'art/cover_bg.png',x:0,y:0,w:13.333,h:7.5});
 s.addImage({path:'art/code_logo.png',x:5.15,y:0.72,w:0.44,h:0.44*487/566}); T(s,'×',{x:5.62,y:0.72,w:0.3,h:0.38,fontSize:14,color:'B9C7B5',align:'center',valign:'middle'}); s.addImage({path:'art/cm_mark.png',x:5.95,y:0.70,w:0.42,h:0.42}); T(s,'산학협력 프로젝트',{x:6.47,y:0.72,w:2.4,h:0.38,fontSize:13,bold:true,color:W,valign:'middle'});
-T(s,'내 펫을 위한 초록마을',{x:1.5,y:1.38,w:10.33,h:0.44,fontSize:19,color:W,align:'center',fontFace:F});
+T(s,'내 펫을 위한 초록마을',{x:1.5,y:1.26,w:10.33,h:0.72,fontSize:32,color:W,align:'center'});
 T(s,'CODE 6조 · Team 김상원',{x:0.7,y:6.42,w:7,h:0.34,fontSize:13,bold:true,color:W});
 T(s,'김상원 · 오성훈 · 고재청 · 정혜민 · 이서윤 · 한승우',{x:0.7,y:6.76,w:8,h:0.3,fontSize:12,color:'DDE8D8'}); 
 // 2 contents
