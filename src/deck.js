@@ -3,7 +3,7 @@ const BG='F6F4F0',GR='91E092',LGR='CFF0CB',BE='E5E1D7',HL='D9F56B',K='111111',G=
 const F='Pretendard';
 const p=new pptxgen(); p.layout='LAYOUT_WIDE'; p.title='초록반려 원물 토핑';
 const SEC=[['01','내부 분석'],['02','외부 시장'],['03','상품'],['04','마케팅'],['05','기대효과']];
-let PG=0; const STRETCH={3:[6.24,6.92],4:[6.42,6.92],5:[5.5,6.92],6:[6.1,6.92],7:[6.1,6.92],9:[6.1,6.92],10:[6.19,6.92],11:[6.1,6.92],12:[6.1,6.92],14:[6.1,6.92],16:[6.1,6.92],17:[6.28,6.92],18:[6.4,6.92]};
+let PG=0; const STRETCH={3:[6.24,6.92],4:[6.42,6.92],5:[6.1,6.92],6:[6.1,6.92],8:[6.1,6.92],9:[6.19,6.92],10:[6.1,6.92],11:[6.1,6.92],13:[6.1,6.92],15:[6.1,6.92],16:[6.28,6.92],17:[6.4,6.92]};
 const SUB={'1.1':'과거 실적','1.2':'구매 패턴','1.3':'중단 원인','2.1':'시장','2.2':'타깃','2.3':'SWOT','3.1':'원물 토핑','3.2':'초록베베','3.3':'상품군 예시','3.4':'가격','4.1':'펫페어 ① 이유','4.2':'펫페어 ② 운영','4.3':'온라인','4.4':'오프라인','5':'기대효과','5.1':'예상 ROI와 ROAS','5.2':'매출 밖의 효과'};
 const coMark=(s,light)=>{s.addImage({path:'art/code_logo.png',x:11.86,y:7.115,w:0.27,h:0.27*487/566}); s.addText('×',{x:12.14,y:7.08,w:0.16,h:0.3,fontFace:'Pretendard',fontSize:9,color:light?'B9C7B5':'6B6B66',align:'center',valign:'middle',margin:0,isTextBox:true}); s.addImage({path:'art/cm_mark.png',x:12.31,y:7.1,w:0.26,h:0.26});};
 const FT='SEBANG Gothic';
@@ -29,7 +29,7 @@ function base(cur,tag,title,lead,src){
     if(o&&typeof o.y==='number'&&o.y>=1.98&&o.y<7.0){ s._mx=Math.max(s._mx,o.y+(o.h||0));
       if(st){const k=(st[1]-2.05)/(st[0]-2.05),h=o.h||0,keep=(fn==='addImage')||(fn==='addShape'&&a===p.ShapeType.ellipse&&Math.abs((o.w||0)-h)<1e-6);
         if(keep){o.y=2.05+(o.y+h/2-2.05)*k-h/2;} else {o.y=2.05+(o.y-2.05)*k; o.h=h*k;}
-        if(fn==='addText'&&o.fontSize&&PG!==9&&PG!==12) o.fontSize=Math.round(o.fontSize*(1+(k-1)*0.35)*10)/10; }}
+        if(fn==='addText'&&o.fontSize&&PG!==8&&PG!==11) o.fontSize=Math.round(o.fontSize*(1+(k-1)*0.35)*10)/10; }}
     return f(a,b);};});
   return s;
 }
@@ -51,7 +51,7 @@ T(s,'김상원  오성훈  고재청  정혜민  이서윤  한승우',{x:0.7,y:
 s=p.addSlide(); PG++; s.background={color:BG};
 T(s,'목차',{x:0,y:0.7,w:13.333,h:0.8,fontSize:32,align:'center'});
 s.addShape(p.ShapeType.line,{x:1.2,y:4.3,w:10.9,h:0,line:{color:K,width:0.75}});
-[['01','초록마을 내부 분석',['1.1','1.2','1.3']],['02','외부 시장 분석',['2.1','2.2','2.3']],['03','상품 라인업',['3.1','3.2','3.3','3.4']],['04','마케팅',['4.1','4.2','4.3','4.4']],['05','기대효과',['5.1']]].forEach((a,i)=>{const x=1.45+i*2.18;
+[['01','초록마을 내부 분석',['1.1','1.2']],['02','외부 시장 분석',['2.1','2.2','2.3']],['03','상품 라인업',['3.1','3.2','3.3','3.4']],['04','마케팅',['4.1','4.2','4.3','4.4']],['05','기대효과',['5.1']]].forEach((a,i)=>{const x=1.45+i*2.18;
   s.addImage({path:'art/paw_'+(i%2?'l':'g')+'.png',x:x+0.1,y:1.7,w:2.0,h:2.0}); T(s,a[0],{x:x+0.1,y:2.62,w:2.0,h:0.9,fontSize:30,bold:true,align:'center'});
   C(s,x+1.04,4.24,0.12,K);
   T(s,a[1],{x:x-0.1,y:4.6,w:2.4,h:0.45,fontSize:17,bold:true,align:'center'});
@@ -114,46 +114,6 @@ s=base(0,'1.2','영수증으로 본 반려 상품: 단골이 장 보며 담는 �
   RR(s,9.58,yy,3.04,0.96,W,0.16); C(s,9.7,yy+0.12,0.4,HL); T(s,String(i+1),{x:9.7,y:yy+0.12,w:0.4,h:0.4,fontSize:12.5,bold:true,align:'center',fontFace:FT});
   T(s,a[0],{x:10.2,y:yy+0.1,w:2.35,h:0.42,fontSize:13.5,bold:true}); T(s,a[1],{x:9.72,y:yy+0.54,w:2.8,h:0.38,fontSize:9,color:G,valign:'top'});});}
 {
-// 2.2
-const IN=[1505,455,480,590,785,645,418,505,287,35,58,32,50,50,42,15,3,8,0,0,0,0,0];
-const SA=[290,475,445,620,735,650,565,538,462,275,182,130,95,85,48,52,43,22,25,6,4,6,5];
-const OOS=[2,2,2.5,2.5,4.5,4.5,7.5,12.5,20,32,42,50,55,61.5,67,71,75.5,78,80.5,82.5,85,86,86];
-const TT2='판매 부진이 아닌 입고 중단으로 끊긴 반려 매출';
-const LD2=[{text:'시장은 커졌지만 사라진 초록마을의 반려 매출. 원인은 수요가 아닌 '},hl('공급 중단')];
-const SR2='매장 입출고 자료 2024.12~2026.10 (직영, 매장 간 이동 포함). 재고는 입출고로 다시 만든 추정치.';
-const SW2=[{text:"'반려는 안 팔린다'가 아니라 "},hl("'공급이 끊겨 못 팔았다'"),{text:'. 공급만 이어지면 다시 도전할 가치가 있다'}];
-const seg=(x1,y1,x2,y2,c,wd)=>{const up=y2<y1; s.addShape(p.ShapeType.line,{x:x1,y:Math.min(y1,y2),w:x2-x1,h:Math.abs(y2-y1)||0.0001,flipV:up,line:{color:c,width:wd||2}});};
-const strip=(y)=>{RR(s,1.3,y,11.5,0.46,W,0.2); T(s,[{text:'살 사람과 시장은 그대로:  ',options:{color:G}},{text:'회원 매출 중 4060 89.7%',options:{bold:true}},{text:' / '},{text:'반려만 산 영수증 27.5%',options:{bold:true}},{text:' / '},{text:'펫푸드 시장 3년 사이 1.5배',options:{bold:true}}],{x:1.5,y,w:11.1,h:0.46,fontSize:11,align:'center'});};
-
-// ===== A: 덱 스타일로 다시 그림
-s=base(0,'1.3',TT2,LD2,SR2);
-{const cx=1.75,cw=6.9,b=5.2,k=2.75/1505,st=cw/23,X=i=>cx+st*(i+0.5),DK='2E7D3A';
- T(s,'그림. 반려 8종 월 입고 수량(막대)과 판매 수량(선), 직영',{x:1.3,y:2.02,w:7,h:0.28,fontSize:11.5,color:G});
- // 입고 끊긴 뒤 구간
- s.addShape(p.ShapeType.rect,{x:X(9)-st/2,y:2.4,w:st*14,h:b-2.4,fill:{color:W},line:{color:W}});
- T(s,'팔 물건이 없던 기간',{x:X(9)-st/2,y:2.45,w:st*14,h:0.28,fontSize:11,color:G,align:'center'});
- s.addShape(p.ShapeType.line,{x:cx,y:b,w:cw,h:0,line:{color:K,width:0.75}});
- IN.forEach((v,i)=>{if(v>0) s.addShape(p.ShapeType.rect,{x:X(i)-st*0.33,y:b-v*k,w:st*0.66,h:v*k,fill:{color:i<9?BE:GR},line:{color:i<9?BE:GR}});});
- for(let i=0;i<22;i++) seg(X(i),b-SA[i]*k,X(i+1),b-SA[i+1]*k,DK,2.25);
- SA.forEach((v,i)=>C(s,X(i)-0.045,b-v*k-0.045,0.09,DK));
- ['24.12','25.04','25.08','25.12','26.04','26.08'].forEach((t,j)=>T(s,t,{x:X(j*4)-0.4,y:b+0.04,w:0.8,h:0.24,fontSize:9.5,color:G,align:'center'}));
- // 주석
- s.addShape(p.ShapeType.line,{x:X(9)-st/2,y:2.4,w:0,h:b-2.4,line:{color:K,width:0.75,dashType:'dash'}});
- RR(s,X(9)-st/2+0.1,2.85,2.55,0.62,HL,0.16); T(s,[{text:'2025.9 입고 급감\n',options:{fontSize:10}},{text:'287개 → 35개',options:{bold:true,fontSize:15}}],{x:X(9)-st/2+0.22,y:2.85,w:2.4,h:0.62,fontSize:10});
- T(s,[{text:'2025.4 정점\n',options:{bold:true}},{text:'월 801만 원, 68곳'}],{x:X(4)-0.2,y:b-735*k-0.72,w:1.8,h:0.5,fontSize:9.5});
- T(s,'막대 = 입고,  선 = 판매',{x:cx+0.45,y:2.45,w:2.2,h:0.24,fontSize:9.5,color:G});
- // 오른쪽: 결품
- RR(s,9.0,2.2,3.8,3.3,W,0.22);
- T(s,'재고가 0인 비율 (매장 × 상품 × 날)',{x:9.2,y:2.3,w:3.4,h:0.28,fontSize:11,color:G});
- T(s,[{text:'2% → ',options:{color:G}},hl('86%')],{x:9.2,y:2.6,w:3.4,h:0.62,fontSize:30,bold:true});
- const ox=9.3,ow=3.2,ob=5.05,ok=1.5/100,ost=ow/22;
- s.addShape(p.ShapeType.line,{x:ox,y:ob,w:ow,h:0,line:{color:LN,width:0.75}});
- for(let i=0;i<22;i++) seg(ox+ost*i,ob-OOS[i]*ok,ox+ost*(i+1),ob-OOS[i+1]*ok,DK,2.25);
- C(s,ox-0.05,ob-OOS[0]*ok-0.05,0.1,DK); C(s,ox+ow-0.05,ob-86*ok-0.05,0.1,DK);
- T(s,'2025.1~3',{x:ox-0.1,y:ob+0.04,w:1,h:0.22,fontSize:9,color:G}); T(s,'2026.10',{x:ox+ow-0.9,y:ob+0.04,w:1,h:0.22,fontSize:9,color:G,align:'right'});
-}
-}
-{
 const chip2=(x,y,w,t,c,tc)=>{RR(s,x,y,w,0.32,c,0.16);T(s,t,{x,y,w,h:0.32,fontSize:11,bold:true,align:'center',color:tc||K});};
 s=base(1,'2.1','좋은 것을 먹이려는 보호자가 키우는 펫푸드 시장',[{text:'반려견 수는 9%, 펫푸드 시장은 49% 증가. '},hl('한 마리에 더 쓰고'),{text:', '},hl('더 오래 함께하는'),{text:' 보호자'}],null);
 {const L=3.72;
@@ -165,7 +125,6 @@ s=base(1,'2.1','좋은 것을 먹이려는 보호자가 키우는 펫푸드 시�
  s.addShape(p.ShapeType.rect,{x:2.95,y:L+0.16,w:1.35,h:0.36,fill:{color:BE},line:{color:BE}}); T(s,'512만 마리',{x:2.95,y:L+0.16,w:1.35,h:0.36,fontSize:10.5,bold:true,color:G,align:'center'});
  s.addShape(p.ShapeType.rect,{x:4.45,y:L+0.16,w:1.75,h:0.355,fill:{color:BE},line:{color:BE}}); T(s,'556만, +9%',{x:4.45,y:L+0.16,w:1.75,h:0.355,fontSize:10.5,bold:true,color:G,align:'center'});
  T(s,'2020',{x:2.95,y:L+0.54,w:1.35,h:0.2,fontSize:8.5,color:G,align:'center'}); T(s,'2023',{x:4.45,y:L+0.54,w:1.75,h:0.2,fontSize:8.5,color:G,align:'center'});
- T(s,'2024년 546만, 첫 감소',{x:1.4,y:L+0.52,w:1.5,h:0.2,fontSize:7.8,color:G});
  T(s,'=',{x:6.3,y:L-0.42,w:0.5,h:0.7,fontSize:34,bold:true,align:'center'});
  // 한 마리에 쓰는 돈
  RR(s,6.85,2.3,2.45,2.25,HL,0.25);
