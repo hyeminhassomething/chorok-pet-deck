@@ -3,7 +3,7 @@ const BG='F6F4F0',GR='91E092',LGR='CFF0CB',BE='E5E1D7',HL='D9F56B',K='111111',G=
 const F='Pretendard';
 const p=new pptxgen(); p.layout='LAYOUT_WIDE'; p.title='초록반려 원물 토핑';
 const SEC=[['01','내부 분석'],['02','외부 시장'],['03','상품'],['04','마케팅'],['05','기대효과']];
-let PG=0; const STRETCH={4:[6.24,6.92],5:[6.42,6.92],6:[5.5,6.92],7:[6.1,6.92],8:[6.1,6.92],9:[6.1,6.92],10:[6.19,6.92],11:[6.1,6.92],12:[6.1,6.92],14:[6.1,6.92],15:[6.29,6.92],18:[6.1,6.92],19:[6.28,6.92],20:[6.4,6.92]};
+let PG=0; const STRETCH={4:[6.24,6.92],5:[6.42,6.92],6:[5.5,6.92],7:[6.1,6.92],8:[6.1,6.92],9:[6.1,6.92],10:[6.19,6.92],11:[6.1,6.92],12:[6.1,6.92],14:[6.1,6.92],18:[6.1,6.92],19:[6.28,6.92],20:[6.4,6.92]};
 const SUB={'1.1':'과거 실적','1.2':'구매 패턴','1.3':'중단 원인','2.1':'시장','2.2':'타깃','2.3':'SWOT','3.1':'원물 토핑','3.2':'초록베베','3.3':'상품군 예시','3.4':'가격','4.1':'펫페어 ① 이유','4.2':'펫페어 ② 운영','4.3':'온라인','4.4':'오프라인','5':'기대효과','5.1':'예상 매출과 이익','5.2':'매출 밖의 효과'};
 const coMark=(s,light)=>{s.addImage({path:'art/code_logo.png',x:11.86,y:7.115,w:0.27,h:0.27*487/566}); s.addText('×',{x:12.14,y:7.08,w:0.16,h:0.3,fontFace:'Pretendard',fontSize:9,color:light?'B9C7B5':'6B6B66',align:'center',valign:'middle',margin:0,isTextBox:true}); s.addImage({path:'art/cm_mark.png',x:12.31,y:7.1,w:0.26,h:0.26});};
 const FT='SEBANG Gothic';
@@ -407,40 +407,31 @@ s=base(3,'4.1','왜 펫페어인가: 사러 오는 보호자, 비어 있는 우�
  dl(rx,PX(0.83),PY(0.84));}
 // ===== 4.2 펫페어 ②
 s=base(3,'4.2','운영 방식: 1월 마이펫페어 일산에서 시작해 매장까지',[{text:'현장 판매와 '},hl('설문 참여자 소포장 세트'),{text:'로 만나고, 교환권으로 가까운 초록마을 첫 방문까지 연결'}],null);
-{const L0=1.3,LW=7.95,hw=(LW-0.1)/2;
- const num=(x,y,n)=>{C(s,x,y,0.36,DG); T(s,String(n),{x,y,w:0.36,h:0.36,fontSize:12,bold:true,color:W,align:'center'});};
+{const L0=1.3,LW=11.5,hw=(LW-0.1)/2;
+ const num=(x,y,n)=>{C(s,x,y,0.32,DG); T(s,String(n),{x,y,w:0.32,h:0.32,fontSize:11,bold:true,color:W,align:'center'});};
  [['1단계','마이펫페어 일산 PART 1','2027.1.15~17 · 킨텍스 · 기본부스 1개 (250만 원, VAT 별도)',GR],['2단계','케이펫페어 수원 시즌1','2027.2.26~28 · 수원메쎄 · 1단계 판정 통과 시 (조립부스 200만 원)',BE]].forEach((a,i)=>{const x=L0+i*(hw+0.1);
-  RR(s,x,2.08,hw,0.7,W,0.16); RR(s,x+0.12,2.16,0.74,0.28,a[3],0.14); T(s,a[0],{x:x+0.12,y:2.16,w:0.74,h:0.28,fontSize:9.5,bold:true,align:'center'});
-  T(s,a[1],{x:x+0.95,y:2.14,w:hw-1.05,h:0.32,fontSize:12.5,bold:true,color:i?K:DG}); T(s,a[2],{x:x+0.14,y:2.5,w:hw-0.24,h:0.22,fontSize:7.8,color:G});});
- s.addShape(p.ShapeType.rightArrow,{x:L0+hw-0.06,y:2.31,w:0.22,h:0.24,fill:{color:K},line:{color:K}});
- T(s,'부스에서 하는 일',{x:L0,y:2.9,w:3,h:0.24,fontSize:10.5,color:G});
- const cw=(LW-0.2)/3;
- [['현장 판매','주간 토핑 팩 · 현미 퍼프를\n펫페어 특가로 판매','관람 목적 85%가 현장 구매'],['설문 → 소포장 세트','1분 설문에 답하면\n현미 퍼프 10g + 닭안심 15g 1칸 (보냉)','하루 500명 · 3일 1,500세트'],['매장 교환권','가까운 초록마을에서\n닭안심 2칸으로 교환','경기 · 서울 거주 81%']].forEach((a,i)=>{const x=L0+i*(cw+0.1);
-  RR(s,x,3.18,cw,1.62,i===1?LGR:W,0.16); num(x+0.12,3.28,i+1); T(s,a[0],{x:x+0.6,y:3.28,w:cw-0.7,h:0.4,fontSize:12.5,bold:true});
-  T(s,a[1],{x:x+0.14,y:3.78,w:cw-0.28,h:0.56,fontSize:9.6,valign:'top'});
-  T(s,[{text:'근거  ',options:{bold:true,color:DG}},{text:a[2]}],{x:x+0.14,y:4.44,w:cw-0.28,h:0.26,fontSize:8.4,color:G});});
- const by=4.92,bw=(LW-0.2)/3;
- [['투입','427만 원','부스 275 (VAT 포함) · 소포장 세트 1,500개 152',BE,0],['본전선','교환 327명','1,500세트 중 22%. 교환 1명당 이익 1.30만 원\n= 객단가 44,650원 ÷ 1.1 × 35% − 교환품 1,165원',W,1],['참고: 쿠폰 사용률','33~57%','다른 펫페어 현장 쿠폰 사용률. 매장 교환은 이보다 낮을 것이라 22% 달성 여부를 1월 말에 판정',LGR,0]].forEach((a,i)=>{const x=L0+i*(bw+0.1);
-  RR(s,x,by,bw,1.06,a[3],0.16); T(s,a[0],{x:x+0.14,y:by+0.08,w:1.3,h:0.24,fontSize:9.2,color:G}); T(s,a[4]?[hl(a[1])]:a[1],{x:x+1.2,y:by+0.05,w:bw-1.34,h:0.3,fontSize:14,bold:true,align:'right'});
-  T(s,a[2],{x:x+0.14,y:by+0.42,w:bw-0.28,h:0.6,fontSize:7.5,color:G,valign:'top'});});
- T(s,'출처: 마이펫페어 2026 일산 PART 1 결과보고서 · 마이펫페어 참가신청 안내 (일산 기본부스 250만 원, VAT 별도) · 케이펫페어 2027 일정 공지 · 2026 출품료 안내 (수원 조립부스 200만 원) · 쿠폰 사용률: 케이펫페어 수원 시즌3 (900건 중 300건), 2026 가낳지모 캣페어 Winter (18,218건 중 10,406건) · 객단가: 내부 영수증 · 원가 = 판매가 ÷ 1.1 × 65% · 보냉재 · 인건비 제외',{x:L0,y:6.04,w:LW,h:0.26,fontSize:6.5,color:G,valign:'top'});
- // 오른쪽: 설문지 + 교환권
- const sx=9.55,sw=3.25; paper(sx,2.08,sw,2.36);
- T(s,'현장 설문',{x:sx+0.18,y:2.16,w:1.6,h:0.3,fontSize:12.5,bold:true}); T(s,'1분 응답 · 소포장 세트 증정',{x:sx+0.18,y:2.44,w:2.3,h:0.2,fontSize:8,color:G});
- s.addImage({path:'art/qr_mock.png',x:sx+sw-0.78,y:2.12,w:0.6,h:0.6});
- dash(sx+0.18,2.76,sw-0.36);
- ['반려견: 종 · 나이 · 체중 · 알러지','지금 먹이는 사료와 토핑, 월 지출','좋아하는 단백질, 주간 팩 적정가','가까운 초록마을 매장'].forEach((t,i)=>{const yy=2.86+i*0.34; s.addShape(p.ShapeType.rect,{x:sx+0.2,y:yy+0.05,w:0.16,h:0.16,fill:{color:K},line:{color:K}}); s.addShape(p.ShapeType.rect,{x:sx+0.215,y:yy+0.065,w:0.13,h:0.13,fill:{color:W},line:{color:W}}); T(s,t,{x:sx+0.46,y:yy,w:sw-0.6,h:0.26,fontSize:10.2});});
- s.addShape(p.ShapeType.downArrow,{x:sx+sw/2-0.15,y:4.5,w:0.3,h:0.26,fill:{color:K},line:{color:K}});
- {const CG='1F3122',ty=4.8,th=1.0,px=sx+1.05; RR(s,sx,ty,sw,th,CG,0.1);
-  // 티켓 모양: 절취선 위아래 홈, 양 끝 반원 홈, 절취 점선
-  C(s,px-0.11,ty-0.11,0.22,BG); C(s,px-0.11,ty+th-0.11,0.22,BG); C(s,sx-0.13,ty+th/2-0.13,0.26,BG); C(s,sx+sw-0.13,ty+th/2-0.13,0.26,BG);
-  s.addShape(p.ShapeType.line,{x:px,y:ty+0.14,w:0,h:th-0.28,line:{color:W,width:1,dashType:'dash'}});
-  s.addImage({path:'art/cm_mark.png',x:sx+0.2,y:ty+0.16,w:0.68,h:0.68});
-  const lh=0.3,lw2=lh*3.4439; s.addImage({path:'art/banryeo_white.png',x:px+0.18,y:ty+0.14,w:lw2,h:lh});
-  T(s,'매장 교환권',{x:px+0.18+lw2+0.1,y:ty+0.14,w:1.2,h:0.3,fontSize:11.5,bold:true,color:W});
-  T(s,'가까운 초록마을 매장에서 체험팩으로 교환',{x:px+0.18,y:ty+0.5,w:sw-1.2,h:0.2,fontSize:8,color:W});
-  T(s,'NO. 0001  ·  1인 1매',{x:px+0.18,y:ty+0.72,w:sw-1.4,h:0.18,fontSize:7.3,color:'B9C7B5'});}
- T(s,[{text:'→ '},hl('첫 방문으로 연결')],{x:sx,y:5.84,w:sw,h:0.26,fontSize:11.5,bold:true,align:'center'});}
+  RR(s,x,2.08,hw,0.62,W,0.16); RR(s,x+0.14,2.25,0.74,0.28,a[3],0.14); T(s,a[0],{x:x+0.14,y:2.25,w:0.74,h:0.28,fontSize:9.5,bold:true,align:'center'});
+  T(s,a[1],{x:x+1.0,y:2.12,w:hw-1.1,h:0.3,fontSize:12.5,bold:true,color:i?K:DG}); T(s,a[2],{x:x+1.0,y:2.42,w:hw-1.1,h:0.22,fontSize:8,color:G});});
+ s.addShape(p.ShapeType.rightArrow,{x:L0+hw-0.06,y:2.27,w:0.22,h:0.24,fill:{color:K},line:{color:K}});
+ // 가운데 부스 그림(강조 윤곽선), 왼쪽 ① · 오른쪽 ②③ (점선 연결)
+ const iw=6.6,ih=iw*941/1672,ix=L0+(LW-iw)/2,iy=2.84,IX=v=>ix+iw*v/1672,IY=v=>iy+ih*v/941,cw=2.35,rx=L0+LW-cw,iw2=cw-0.28;
+ s.addImage({path:'art/booth_hl.png',x:ix,y:iy,w:iw,h:ih});
+ const dash=(x,y,w)=>s.addShape(p.ShapeType.line,{x,y,w,h:0,line:{color:K,width:0.75,dashType:'dash'}});
+ const badge=(x,y,n)=>{C(s,x-0.15,y-0.15,0.3,K); T(s,String(n),{x:x-0.15,y:y-0.15,w:0.3,h:0.3,fontSize:10.5,bold:true,color:W,align:'center'});};
+ const card=(x,y,h,n,c,title,desc,ev)=>{RR(s,x,y,cw,h,c,0.16); num(x+0.12,y+0.1,n); T(s,title,{x:x+0.52,y:y+0.1,w:cw-0.6,h:0.32,fontSize:11.5,bold:true});
+  T(s,desc,{x:x+0.14,y:y+0.5,w:iw2,h:0.32,fontSize:8.6,valign:'top'}); T(s,[{text:'근거  ',options:{bold:true,color:DG}},{text:ev}],{x:x+0.14,y:y+0.84,w:iw2,h:0.2,fontSize:7.8,color:G});};
+ const sub=(x,y,lab,val,desc,mark)=>{s.addShape(p.ShapeType.line,{x,y:y-0.06,w:iw2,h:0,line:{color:LN,width:0.5}}); T(s,lab,{x,y,w:1.2,h:0.26,fontSize:8.2,color:G}); T(s,mark?[hl(val)]:val,{x:x+0.9,y,w:iw2-0.9,h:0.26,fontSize:12.5,bold:true,align:'right'}); T(s,desc,{x,y:y+0.29,w:iw2,h:0.4,fontSize:7.2,color:G,valign:'top'});};
+ T(s,'부스에서 하는 일',{x:L0,y:2.92,w:2.3,h:0.2,fontSize:9.5,color:G});
+ {const x1=IX(196),y1=IY(600),gx=L0+cw+0.2,cy1=3.75; dash(gx,y1,x1-gx); s.addShape(p.ShapeType.line,{x:gx,y:cy1,w:0,h:y1-cy1,line:{color:K,width:0.75,dashType:'dash'}}); dash(L0+cw,cy1,0.2); badge(x1,y1,1);}
+ {const x2=IX(950),y2=IY(285); dash(x2,y2,rx-x2); badge(x2,y2,2);}
+ {const x3=IX(1384),y3=IY(560); dash(x3,y3,rx-x3); badge(x3,y3,3);}
+ card(L0,3.18,1.14,1,W,'현장 판매','주간 토핑 팩 · 현미 퍼프를\n펫페어 특가로 판매','관람 목적 85%가 현장 구매');
+ RR(s,L0,4.46,cw,1.06,BE,0.16); T(s,'투입',{x:L0+0.14,y:4.54,w:0.8,h:0.28,fontSize:9,color:G}); T(s,'427만 원',{x:L0+0.9,y:4.52,w:cw-1.04,h:0.3,fontSize:14,bold:true,align:'right'}); T(s,'부스 275 (VAT 포함)\n소포장 세트 1,500개 152',{x:L0+0.14,y:4.9,w:iw2,h:0.5,fontSize:7.8,color:G,valign:'top'});
+ card(rx,2.9,1.12,2,LGR,'설문 → 소포장 세트','1분 설문에 답하면 현미 퍼프 10g\n+ 닭안심 15g 1칸 (보냉)','하루 500명 · 3일 1,500세트');
+ card(rx,4.12,2.5,3,W,'매장 교환권','가까운 초록마을에서\n닭안심 2칸으로 교환','경기 · 서울 거주 81%');
+ sub(rx+0.14,4.12+1.14,'본전선','교환 327명','1,500세트 중 22%. 교환 1명당 이익 1.30만 원\n= 객단가 44,650원 ÷ 1.1 × 35% − 교환품 1,165원',1);
+ sub(rx+0.14,4.12+1.84,'참고: 쿠폰 사용률','33~57%','다른 펫페어 현장 쿠폰 사용률. 매장 교환은 이보다 낮을 것이라 22% 달성 여부를 1월 말에 판정',0);
+ T(s,'출처: 마이펫페어 2026 일산 PART 1 결과보고서 · 마이펫페어 참가신청 안내 (일산 기본부스 250만 원, VAT 별도) · 케이펫페어 2027 일정 공지 · 2026 출품료 안내 (수원 조립부스 200만 원) · 쿠폰 사용률: 케이펫페어 수원 시즌3 (900건 중 300건), 2026 가낳지모 캣페어 Winter (18,218건 중 10,406건) · 객단가: 내부 영수증 · 원가 = 판매가 ÷ 1.1 × 65% · 보냉재 · 인건비 제외 · 부스 그림은 AI 개념 이미지',{x:L0,y:6.68,w:10.4,h:0.26,fontSize:6.5,color:G,valign:'top'});}
 // ===== 4.3+ 펫플루언서 시딩 (누구에게 · 얼마나 · 기대효과)
 s=base(3,[{text:'4.3   '},{text:'온라인 · 펫플루언서 시딩',options:{color:K}}],'펫플루언서 25명에게 키트를 보내 2030 보호자를 만난다',[{text:'약 125~150만 원으로 '},hl('조회 1.6만~3.2만 회'),{text:'와 '},hl('1년 매출 41만~202만 원'),{text:'을 기대한다.'}],null);
 {const pill=(x,y,w,t)=>{RR(s,x,y,w,0.3,HL,0.15);T(s,t,{x,y,w,h:0.3,fontSize:10.5,bold:true,align:'center'});};
