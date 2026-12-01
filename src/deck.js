@@ -592,8 +592,8 @@ s=base(4,'5','멈췄던 자리에서, 더 단단한 재시작',[{text:'새 상�
  SRCR(1.3,6.1,11.5,"실적: 직영 영수증 반려 월 매출 ÷ 71곳 (2024.12~2025.8) / 최고 11.8만 원: 2025-04 직영 판매 (801만 원 ÷ 68곳), 평균 8.4만 원: 2025.1~8 월평균, 최저 5.8만 원: 직영 정상 판매기 평균 (판매 0원인 달 포함) / 마케팅비: 4.2 펫페어 1단계 427만, 2단계 수원 220만 (VAT 포함), 4.3 시딩 50만 / 운반비 133.4억, 판매수수료 19.1억, 매출 1,630억: 초록마을 2024 감사보고서 (DART) 판관비 주석 / 유통마진 35%는 가정 / 품목별 원가, 반려 상품만의 물류 단가 등 회사 자료에 없는 정보는 미반영");}
 }
 // 마지막: 감사합니다
-s=p.addSlide(); PG++; s.background={color:BG};
-s.addImage({path:'art/thanks_bg.png',x:0,y:0,w:13.333,h:7.5});
+s=p.addSlide(); PG++; s.background={color:'214929'};
+s.addImage({path:'art/thanks_bg.png',x:-0.02,y:-0.02,w:13.373,h:7.54});
 s.addImage({path:'art/code_logo.png',x:5.15,y:0.72,w:0.44,h:0.44*487/566}); T(s,'×',{x:5.62,y:0.72,w:0.3,h:0.38,fontSize:14,color:'B9C7B5',align:'center',valign:'middle'}); s.addImage({path:'art/cm_mark.png',x:5.95,y:0.70,w:0.42,h:0.42}); T(s,'산학협력 프로젝트',{x:6.47,y:0.72,w:2.4,h:0.38,fontSize:13,bold:true,color:W,valign:'middle'});
 T(s,'감사합니다',{x:1.5,y:1.55,w:10.33,h:1.2,fontSize:60,color:W,align:'center'});
 T(s,'내 펫을 위한 초록반려',{x:1.5,y:2.75,w:10.33,h:0.44,fontSize:18,color:'DDE8D8',align:'center',fontFace:F});
