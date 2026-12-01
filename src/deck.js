@@ -3,7 +3,7 @@ const BG='F6F4F0',GR='91E092',LGR='CFF0CB',BE='E5E1D7',HL='D9F56B',K='111111',G=
 const F='Pretendard';
 const p=new pptxgen(); p.layout='LAYOUT_WIDE'; p.title='초록반려 원물 토핑';
 const SEC=[['01','내부 분석'],['02','외부 시장'],['03','상품'],['04','마케팅'],['05','기대효과']];
-let PG=0; const STRETCH={4:[6.24,6.92],5:[6.42,6.92],6:[5.5,6.92],7:[6.1,6.92],8:[6.1,6.92],9:[6.1,6.92],10:[6.19,6.92],11:[6.1,6.92],12:[6.1,6.92],14:[6.1,6.92],18:[6.1,6.92],19:[6.28,6.92],20:[6.4,6.92]};
+let PG=0; const STRETCH={4:[6.24,6.92],5:[6.42,6.92],6:[5.5,6.92],7:[6.1,6.92],8:[6.1,6.92],9:[6.1,6.92],10:[6.19,6.92],11:[6.1,6.92],12:[6.1,6.92],14:[6.1,6.92],16:[6.1,6.92],17:[6.28,6.92],18:[6.4,6.92]};
 const SUB={'1.1':'과거 실적','1.2':'구매 패턴','1.3':'중단 원인','2.1':'시장','2.2':'타깃','2.3':'SWOT','3.1':'원물 토핑','3.2':'초록베베','3.3':'상품군 예시','3.4':'가격','4.1':'펫페어 ① 이유','4.2':'펫페어 ② 운영','4.3':'온라인','4.4':'오프라인','5':'기대효과','5.1':'예상 매출과 이익','5.2':'매출 밖의 효과'};
 const coMark=(s,light)=>{s.addImage({path:'art/code_logo.png',x:11.86,y:7.115,w:0.27,h:0.27*487/566}); s.addText('×',{x:12.14,y:7.08,w:0.16,h:0.3,fontFace:'Pretendard',fontSize:9,color:light?'B9C7B5':'6B6B66',align:'center',valign:'middle',margin:0,isTextBox:true}); s.addImage({path:'art/cm_mark.png',x:12.31,y:7.1,w:0.26,h:0.26});};
 const FT='SEBANG Gothic';
@@ -441,156 +441,68 @@ s=base(3,'4.2','운영 방식: 1월 마이펫페어 일산에서 시작해 매�
  s.addShape(p.ShapeType.line,{x:rx+0.14,y:3.98,w:cw-0.28,h:0,line:{color:LN,width:0.5}}); T(s,'묻는 것: 종 · 나이 · 알러지 · 지금 사료\n· 주간 팩 적정가 · 가까운 매장',{x:rx+0.14,y:4.03,w:cw-0.24,h:0.34,fontSize:7.4,color:G,valign:'top'});
  card(rx,4.52,0.96,3,W,'매장 교환권','가까운 초록마을에서\n닭안심 2칸으로 교환','');
  T(s,'출처: 마이펫페어 2026 일산 PART 1 결과보고서 · 마이펫페어 참가신청 안내 (일산 기본부스 250만 원, VAT 별도) · 케이펫페어 2027 일정 공지 · 2026 출품료 안내 (수원 조립부스 200만 원) · 쿠폰 사용률: 케이펫페어 수원 시즌3 (900건 중 300건), 2026 가낳지모 캣페어 Winter (18,218건 중 10,406건) · 본전선 = 투입 ÷ (객단가 44,650원 ÷ 1.1 × 35% − 교환품 1,165원) · 객단가: 내부 영수증 · 원가 = 판매가 ÷ 1.1 × 65% · 보냉재 · 인건비 제외 · 부스 그림은 AI 개념 이미지',{x:L0,y:6.68,w:10.4,h:0.26,fontSize:6.5,color:G,valign:'top'});}
-// ===== 4.3+ 펫플루언서 시딩 (누구에게 · 얼마나 · 기대효과)
-s=base(3,[{text:'4.3   '},{text:'온라인 · 펫플루언서 시딩',options:{color:K}}],'펫플루언서 25명에게 키트를 보내 2030 보호자를 만난다',[{text:'약 125~150만 원으로 '},hl('조회 1.6만~3.2만 회'),{text:'와 '},hl('1년 매출 41만~202만 원'),{text:'을 기대한다.'}],null);
-{const pill=(x,y,w,t)=>{RR(s,x,y,w,0.3,HL,0.15);T(s,t,{x,y,w,h:0.3,fontSize:10.5,bold:true,align:'center'});};
- const src=(x,y,w,h,txt)=>T(s,txt,{x,y,w,h,fontSize:6.4,color:G,valign:'top'});
- const hr=(x,y,w)=>s.addShape(p.ShapeType.line,{x,y,w,h:0,line:{color:LN,width:0.75}});
- // A. 무엇: 시딩이 흘러가는 길
- const ax=1.3,aw=2.55; RR(s,ax,2.08,aw,4.02,W,0.22); pill(ax+0.16,2.22,0.62,'무엇');
- T(s,'시딩이란',{x:ax+0.86,y:2.2,w:aw-0.96,h:0.34,fontSize:13.5,bold:true});
- T(s,[{text:'반려동물 계정에 제품을 보내고 '},hl('실제로 먹이는 장면'),{text:'을 담은 후기를 받는다. 나노는 원고료 없이 제품만 보낸다.'}],{x:ax+0.16,y:2.6,w:aw-0.3,h:0.66,fontSize:9,valign:'top'});
- [['art/cm_mark.png','초록마을','계정 선별 후 발송'],['art/g_box.png','냉동 체험 키트','하루 키트 + 닭안심 팩'],['art/ig_logo.png','펫플루언서 25명','2주 안에 릴스 + 스토리'],['art/paw_g.png','2030 보호자','할인코드로 첫 구매']].forEach((a,i)=>{const y=3.32+i*0.6;
-  RR(s,ax+0.16,y,aw-0.32,0.46,BG,0.12);
-  if(a[0]==='art/g_box.png') s.addImage({path:a[0],x:ax+0.33,y:y+0.03,w:0.4*375/774,h:0.4}); else s.addImage({path:a[0],x:ax+0.26,y:y+0.06,w:0.34,h:0.34});
-  T(s,a[1],{x:ax+0.7,y:y+0.04,w:aw-0.92,h:0.21,fontSize:9.6,bold:true}); T(s,a[2],{x:ax+0.7,y:y+0.24,w:aw-0.92,h:0.19,fontSize:7.8,color:G});
-  if(i<3) s.addShape(p.ShapeType.downArrow,{x:ax+aw/2-0.07,y:y+0.475,w:0.14,h:0.11,fill:{color:K},line:{color:K}});});
- T(s,[{text:'표기  ',options:{bold:true}},{text:"첫머리에 '상품 협찬', 원고료를 받으면 '광고'"}],{x:ax+0.16,y:5.74,w:aw-0.3,h:0.32,fontSize:7.4,valign:'top'});
- // B. 누구에게 · 얼마나
- const bx=3.97,bw=3.4; RR(s,bx,2.08,bw,4.02,W,0.22); pill(bx+0.16,2.22,1.32,'누구에게 · 얼마나');
- T(s,'25개 계정',{x:bx+1.58,y:2.2,w:bw-1.68,h:0.34,fontSize:13.5,bold:true});
- [['나노 20명','팔로워 3천~1만',20,GR,'제품만 · 1인 2만 원','40만 원'],['마이크로 5명','팔로워 1만~2만',5,DG,'제품 + 원고료 15~20만 원','85~110만 원']].forEach((a,i)=>{const y=2.66+i*0.84;
-  if(i===0) hr(bx+0.16,y-0.05,bw-0.32);
-  T(s,a[0],{x:bx+0.16,y,w:1.3,h:0.24,fontSize:10.5,bold:true}); T(s,a[1],{x:bx+1.42,y:y+0.01,w:1.8,h:0.22,fontSize:7.8,color:G});
-  for(let k=0;k<a[2];k++){ if(i===0) C(s,bx+0.18+k*0.152,y+0.31,0.12,a[3]); else C(s,bx+0.18+k*0.27,y+0.28,0.22,a[3]); }
-  T(s,a[4],{x:bx+0.16,y:y+0.53,w:2.0,h:0.22,fontSize:8.3});
-  T(s,[hl(a[5])],{x:bx+bw-1.34,y:y+0.51,w:1.18,h:0.26,fontSize:10.5,bold:true,align:'right'});
-  hr(bx+0.16,y+0.79,bw-0.32);});
- {const y=4.38,x0=bx+0.86,k=1.29/150; T(s,'총 투입',{x:bx+0.16,y,w:0.7,h:0.24,fontSize:9.5,bold:true});
-  [[40,GR],[85,DG],[25,BE]].reduce((x,a)=>{s.addShape(p.ShapeType.rect,{x,y:y+0.03,w:a[0]*k,h:0.19,fill:{color:a[1]},line:{color:a[1]}});return x+a[0]*k;},x0);
-  T(s,'125~150만 원',{x:x0+150*k+0.06,y,w:1.15,h:0.24,fontSize:10,bold:true});
-  T(s,'초록 나노 · 진초록 마이크로 · 베이지 원고료 상한',{x:x0,y:y+0.24,w:2.5,h:0.17,fontSize:6.6,color:G});}
- T(s,'고르는 기준',{x:bx+0.16,y:4.88,w:2,h:0.2,fontSize:8.6,bold:true,color:G});
- ['노령 · 소형견 보호자','밥상 · 토핑 콘텐츠','참여율 3% 이상','최근 경쟁사 협업 없음'].forEach((t,i)=>{const x=bx+0.16+(i%2)*1.56,y=5.1+Math.floor(i/2)*0.31;
-  RR(s,x,y,1.5,0.26,BG,0.13); T(s,t,{x,y,w:1.5,h:0.26,fontSize:7.9,bold:true,align:'center'});});
- src(bx+0.16,5.74,bw-0.32,0.34,'출처: 원고료는 4.3 단가표 · 키트 2만 원 = 매입 추정 1만 원(3.3) + 냉동 배송 1만 원(가정) · 후보 예: @dallucas_table');
- // C. 기대효과
- const cx=7.49,cw=5.31; RR(s,cx,2.08,cw,4.02,LGR,0.22); pill(cx+0.16,2.22,0.9,'기대효과');
- T(s,'단계마다 공개 통계를 곱했다',{x:cx+1.16,y:2.2,w:cw-1.3,h:0.34,fontSize:13.5,bold:true});
- [['기대 조회수 (릴스)','1.6만~3.2만 회','보수 ~ 기대 · 팔로워 합 19.5만'],['기대 매출 (1년)','41만~202만 원','이익 13만~64만 원 (÷1.1 × 35%)']].forEach((a,i)=>{const w=2.45,x=cx+0.16+i*(w+0.09),y=2.62;
-  RR(s,x,y,w,0.86,W,0.14); T(s,a[0],{x:x+0.14,y:y+0.06,w:w-0.2,h:0.2,fontSize:8.5,bold:true,color:G});
-  T(s,[hl(a[1])],{x:x+0.14,y:y+0.27,w:w-0.2,h:0.34,fontSize:20,bold:true,fontFace:F});
-  T(s,a[2],{x:x+0.14,y:y+0.63,w:w-0.2,h:0.18,fontSize:7.3,color:G});});
- {const y0=3.6,L=cx+0.16,BX=cx+0.8,BW=1.2,VX=cx+2.08,RX=cx+3.3,RW=cw-3.44,lg=v=>Math.log10(v),mx=lg(195000);
-  T(s,'막대 = 기대값 (로그 눈금)',{x:BX-0.1,y:y0,w:BW+0.2,h:0.18,fontSize:6.4,color:G,align:'center'});
-  T(s,'보수',{x:VX,y:y0,w:0.52,h:0.18,fontSize:7.6,bold:true,color:G,align:'right'}); T(s,'기대',{x:VX+0.56,y:y0,w:0.56,h:0.18,fontSize:7.6,bold:true,color:DG,align:'right'});
-  T(s,'곱한 비율 · 출처',{x:RX,y:y0,w:RW,h:0.18,fontSize:7.6,bold:true,color:G});
-  [['팔로워','19.5만','19.5만',195000,'20명 × 6천 + 5명 × 1.5만','계정 평균 (팀 가정)'],
-   ['조회','1.6만','3.2만',31500,'× 도달률 7.1~9.8%','Socialinsider 2026 상반기 · 기대 ×2'],
-   ['클릭','290회','750회',750,'× 클릭률 1.85~2.37%','펫 업종 광고 · WordStream, Triple Whale'],
-   ['첫 구매','5명','23명',23,'× 구매전환 1.63~3.05%','Triple Whale 펫 업종 · 국내 펫몰 사례'],
-   ['단골','1명','5명',5,'× 재구매 22.1%','초록마을 영수증 (1.1)']].forEach((r,i)=>{const y=y0+0.22+i*0.33,w=Math.max(0.16,BW*lg(r[3])/mx);
-   if(i) hr(L,y-0.03,cw-0.32);
-   T(s,r[0],{x:L,y,w:0.62,h:0.28,fontSize:9,bold:true});
-   s.addShape(p.ShapeType.rect,{x:BX+(BW-w)/2,y:y+0.04,w,h:0.2,fill:{color:i<2?GR:DG},line:{color:i<2?GR:DG}});
-   T(s,r[1],{x:VX,y,w:0.52,h:0.28,fontSize:9.4,bold:true,color:G,align:'right'});
-   T(s,i===1?[hl(r[2])]:r[2],{x:VX+0.56,y,w:0.56,h:0.28,fontSize:10,bold:true,color:DG,align:'right'});
-   T(s,r[4],{x:RX,y:y,w:RW,h:0.15,fontSize:7.2,bold:true}); T(s,r[5],{x:RX,y:y+0.145,w:RW,h:0.14,fontSize:6.1,color:G});});}
- T(s,[{text:'1년 이익 13만~64만 원 < 투입 125~150만 원',options:{bold:true}},{text:' · 회수에는 단골 11~14명이 필요하다'}],{x:cx+0.16,y:5.5,w:cw-0.32,h:0.18,fontSize:7.8});
- T(s,[hl('후기를 파트너십 광고로 다시 쓰면'),{text:' 일반 광고보다 CPA 19% 낮고 클릭률 13% 높다 (Meta)'}],{x:cx+0.16,y:5.69,w:cw-0.32,h:0.18,fontSize:7.8});
- src(cx+0.16,5.88,cw-0.32,0.2,'클릭률 · 구매전환율은 오가닉 공개치가 없어 펫 업종 메타 광고값을 썼다. 매장 구매 · 입소문은 빼고 계산했다.');}
-
-// ===== 4.3+ 메타 광고 · 계정 운영 · 릴스 자동화 (가로 2단: 광고 퍼널 + 자동화 공정)
-s=base(3,[{text:'4.3   '},{text:'온라인 · 메타 광고와 계정 운영',options:{color:K}}],'메타 광고로 매장 쿠폰을 뿌리고, 계정은 자동화로 돌린다',[{text:'2주 42만 원으로 '},hl('매장 쿠폰 90~110건'),{text:'을 받고, 계정은 '},hl('주 2.5시간 · 월 3만 원 이하'),{text:'로 운영한다.'}],'Triple Whale · WordStream(펫 업종 메타 광고 2025~26) · PaceAds(한국 CPM) · Meta 게시 API · ManyChat 요금 · 운영 시간은 팀 추정 · 1달러 1,325원');
-{const RED='D62828';
- const pill=(x,y,w,t)=>{RR(s,x,y,w,0.3,HL,0.15);T(s,t,{x,y,w,h:0.3,fontSize:10.5,bold:true,align:'center'});};
- const hr=(x,y,w,c)=>s.addShape(p.ShapeType.line,{x,y,w,h:0,line:{color:c||LN,width:0.75}});
- const L=1.48,FW=8.22,RX=9.88,RW=2.74;
- // ── 1단: 메타 광고 퍼널 + 2주 일정
- RR(s,1.3,1.98,11.5,2.06,W,0.22); pill(L,2.08,0.9,'메타 광고');
- T(s,'온라인 구매 대신 매장 교환 쿠폰을 노린다',{x:L+1.0,y:2.06,w:5,h:0.34,fontSize:13.5,bold:true});
- T(s,'하루 3만 원 × 14일 · 광고 세트 1개 (7일 50건 학습)',{x:L+FW-3.6,y:2.08,w:3.6,h:0.3,fontSize:7.8,color:G,align:'right'});
- {const n=5,gap=0.05,w=(FW-gap*(n-1))/n,cy=2.93;
-  [['광고비','42만 원',BE,K,G,'일 3만 원 × 14일'],['노출','5.5만 회',LGR,K,G,'CPM 약 7,700원'],['클릭','1,000~1,300',GR,K,'2E5A31','× 클릭률 1.85~2.37%'],['쿠폰 발급','90~110건',DG,W,LGR,'× 리드 전환 8.78%'],['매장 교환','14~17명',HL,K,G,'× 교환율 15% (합격선)']].forEach((a,i)=>{
-   const h=0.84-i*0.06,x=L+i*(w+gap),y=cy-h/2;
-   s.addShape(p.ShapeType.homePlate,{x,y,w,h,fill:{color:a[2]},line:{color:a[2]}});
-   T(s,a[0],{x:x+0.14,y:cy-0.27,w:w-0.4,h:0.18,fontSize:8,bold:true,color:a[4]});
-   T(s,a[1],{x:x+0.14,y:cy-0.09,w:w-0.28,h:0.3,fontSize:14,bold:true,color:a[3]});
-   T(s,a[5],{x:x+0.04,y:3.39,w:w-0.1,h:0.17,fontSize:7.4,color:i===4?K:G,bold:i===4});});}
- {const ly=3.7,X=d=>L+d/14*FW;
-  s.addShape(p.ShapeType.line,{x:L,y:ly,w:FW,h:0,line:{color:K,width:1}});
-  [[0,'D0',' 체험 릴스로 고른 소재 6개',0],[3,'D3',' 클릭률 1%↑ · 아니면 첫 3초 교체',0],[7,'D7',' 쿠폰 1건 6천 원↓',0],[14,'D14',' 교환율 15%↑ → 월 60~100만 원 확장',1]].forEach(a=>{const x=X(a[0]),d=a[3]?0.16:0.11;
-   C(s,x-d/2,ly-d/2,d,a[3]?DG:K);
-   T(s,[{text:a[1],options:{bold:true}},{text:a[2]}],a[3]?{x:x-2.6,y:ly+0.07,w:2.6,h:0.18,fontSize:7.4,align:'right'}:{x:x+(a[0]?0:0),y:ly+0.07,w:2.3,h:0.18,fontSize:7.4});});}
- RR(s,RX,2.1,RW,1.84,BG,0.16);
- T(s,'왜 매장 쿠폰인가',{x:RX+0.14,y:2.16,w:RW-0.28,h:0.26,fontSize:10,bold:true});
- {const k=1.62/51000;
-  [['구매 1건 광고비 (펫 업종 중앙값)','5.1만 원',51000,RED],['쿠폰 교환 1명의 1년 가치','2.8만 원',28000,DG],['키트 첫 구매 이익','3,150원',3150,'A9A496']].forEach((r,i)=>{const y=2.46+i*0.4,w=r[2]*k;
-   T(s,r[0],{x:RX+0.14,y,w:RW-0.28,h:0.17,fontSize:7.4,bold:true,color:G});
-   s.addShape(p.ShapeType.rect,{x:RX+0.14,y:y+0.2,w,h:0.13,fill:{color:r[3]},line:{color:r[3]}});
-   T(s,r[1],{x:RX+0.14+w+0.06,y:y+0.16,w:0.7,h:0.21,fontSize:9,bold:true,color:i===2?G:r[3]});});}
- T(s,'구매를 목표로 하면 1건마다 적자. 교환 가치 = 첫 구매 + 재구매 22.1% × 1년 11.4만',{x:RX+0.14,y:3.66,w:RW-0.28,h:0.26,fontSize:6.4,color:G,valign:'top'});
- // ── 2단: 계정 운영 · 릴스 자동화 공정
- RR(s,1.3,4.12,11.5,2.02,LGR,0.22); pill(L,4.22,0.9,'계정 운영');
- T(s,'릴스 월 8편, 도구가 돌리고 사람은 찍고 확인만',{x:L+1.0,y:4.2,w:5.2,h:0.34,fontSize:13.5,bold:true});
- T(s,'원물 3 · 급여 가이드 2 · 우리의 하루 2 · 후기 1\n화 · 금 19~21시 · 30~60초',{x:L+FW-2.9,y:4.19,w:2.9,h:0.36,fontSize:7.6,color:G,align:'right'});
- {const SX=2.14,SW=L+FW-SX,gap=0.06,cw=(SW-gap*5)/6,ty=4.96,th=0.56,py=5.58,ph=0.48;
-  T(s,'도구',{x:L+0.17,y:ty,w:0.45,h:th,fontSize:9,bold:true,color:DG}); C(s,L,ty+th/2-0.06,0.12,DG);
-  T(s,'사람',{x:L+0.17,y:py,w:0.45,h:ph,fontSize:9,bold:true}); C(s,L,py+ph/2-0.06,0.12,K);
-  const steps=[['기획','LLM + 구글 시트','월 캘린더 · 후킹 3안 · 캡션','15분','입고 반영 · 승인'],
-   ['촬영','','','60분','매장에서 주 1회 몰아 찍기'],
-   ['편집','Vrew · Canva Pro','자막 · 컷 · 가이드 카드 일괄','30분','편당 10분 검수'],
-   ['게시','Business Suite · Make','화 · 금 19시 예약 게시','0분','인기 음원 편만 앱에서'],
-   ['응대','자동 응답 · ManyChat','FAQ · "쿠폰" 댓글 → DM','30분','건강 질문 · 불만'],
-   ['리포트','Make → 구글 시트','게시 48시간 뒤 성과 기록','15분','다음 달 기획에 반영']];
-  steps.forEach((a,i)=>{const x=SX+i*(cw+gap);
-   s.addShape(p.ShapeType.homePlate,{x,y:4.62,w:cw,h:0.28,fill:{color:K},line:{color:K}});
-   T(s,a[0],{x:x+0.1,y:4.62,w:cw-0.3,h:0.28,fontSize:8.6,bold:true,color:W});
-   if(a[1]){RR(s,x,ty,cw,th,W,0.08);
-    T(s,a[1],{x:x+0.08,y:ty+0.05,w:cw-0.12,h:0.19,fontSize:7.3,bold:true,color:DG});
-    T(s,a[2],{x:x+0.08,y:ty+0.25,w:cw-0.12,h:0.28,fontSize:7.1,valign:'top'});}
-   else{RR(s,x,ty,cw,th,BG,0.08);
-    T(s,'자동화하지 않음',{x:x+0.08,y:ty+0.05,w:cw-0.12,h:0.19,fontSize:7.3,bold:true,color:G});
-    T(s,'진짜 원물 · 진짜 급여 장면',{x:x+0.08,y:ty+0.25,w:cw-0.12,h:0.28,fontSize:7.1,color:G,valign:'top'});}
-   RR(s,x,py,cw,ph,i===1?HL:W,0.08);
-   T(s,a[3],{x:x+0.08,y:py+0.04,w:cw-0.12,h:0.22,fontSize:11,bold:true});
-   T(s,a[4],{x:x+0.08,y:py+0.26,w:cw-0.12,h:0.19,fontSize:7.1,color:G});});}
- RR(s,RX,4.22,RW,1.84,W,0.16);
- T(s,'사람이 쓰는 시간 (추정)',{x:RX+0.14,y:4.28,w:RW-0.28,h:0.2,fontSize:8,bold:true,color:G});
- T(s,[hl('주 2.5시간')],{x:RX+0.14,y:4.48,w:RW-0.28,h:0.36,fontSize:20,bold:true,fontFace:F});
- {const bw=RW-0.28,k=bw/150;[[15,GR],[60,HL],[30,GR],[30,GR],[15,GR]].reduce((x,a)=>{
-   s.addShape(p.ShapeType.rect,{x,y:4.9,w:a[0]*k,h:0.14,fill:{color:a[1]},line:{color:W,width:1}});return x+a[0]*k;},RX+0.14);}
- T(s,'촬영 60분(40%) + 검수 · 응대 · 기획 · 리포트',{x:RX+0.14,y:5.06,w:RW-0.28,h:0.17,fontSize:6.8,color:G});
- hr(RX+0.14,5.3,RW-0.28);
- T(s,'도구비',{x:RX+0.14,y:5.36,w:RW-0.28,h:0.18,fontSize:8,bold:true,color:G});
- T(s,'월 3만 원 이하',{x:RX+0.14,y:5.55,w:RW-0.28,h:0.26,fontSize:13,bold:true});
- T(s,'Canva Pro 연 9.9만 + ManyChat(선택) · 나머지 무료 플랜',{x:RX+0.14,y:5.82,w:RW-0.28,h:0.17,fontSize:6.6,color:G});}
 // ===== 4.3 온라인
 s=base(3,'4.3','인스타그램에서 다시 만나는 2030',[{text:'펫페어에서 만난 2030이 다시 보는 곳. '},hl('펫플루언서 시딩'),{text:'과 '},hl('계정 운영'),{text:' 두 가지 방법'}],null);
-{// 왼쪽: 왜 인스타 (작게)
- const lx=1.3,lw=2.45; RR(s,lx,2.12,lw,3.98,W,0.22);
- s.addImage({path:'art/ig_logo.png',x:lx+lw/2-0.42,y:2.3,w:0.84,h:0.84}); T(s,'왜 인스타그램인가',{x:lx,y:3.24,w:lw,h:0.26,fontSize:10.5,bold:true,align:'center'});
- [['1위','10~40대 전 세대 사용자 수 1위 앱','와이즈앱·리테일 2025'],['34.0%','펫페어를 안 경로 1위가 SNS','2026 케이펫페어 서울'],['72.3%','MZ세대의 인플루언서 추천 구매 경험','레뷰코퍼레이션 2025 2분기']].forEach((a,i)=>{const yy=3.6+i*0.8;
-  s.addShape(p.ShapeType.line,{x:lx+0.16,y:yy-0.05,w:lw-0.32,h:0,line:{color:LN,width:0.5}});
-  T(s,a[0],{x:lx+0.16,y:yy,w:0.78,h:0.36,fontSize:13,bold:true,fontFace:F}); T(s,a[1],{x:lx+0.94,y:yy,w:lw-1.08,h:0.36,fontSize:8.2,bold:true});
-  T(s,'출처: '+a[2],{x:lx+0.16,y:yy+0.4,w:lw-0.3,h:0.2,fontSize:7,color:G});});
- // 가운데: 시딩 (크게)
- const mx=3.9,mw=5.35; RR(s,mx,2.12,mw,3.98,W,0.22); RR(s,mx+0.16,2.26,0.9,0.32,HL,0.16); T(s,'방법 1',{x:mx+0.16,y:2.26,w:0.9,h:0.32,fontSize:11,bold:true,align:'center'});
- T(s,'펫플루언서 시딩',{x:mx+1.16,y:2.24,w:2.4,h:0.36,fontSize:15,bold:true});
- T(s,'보호자가 운영하는 반려동물 계정 중 팬층이 있는 계정 · 평균 참여율 약 5%',{x:mx+0.18,y:2.66,w:mw-0.36,h:0.24,fontSize:8.8,color:G});
- [['달루카밥상','@dallucas_table · 팔로워 9.2만',1],['후보 계정 2','이름 · 사진 받는 대로'],['후보 계정 3','이름 · 사진 받는 대로']].forEach((a,i)=>{const cx=mx+0.95+i*1.72;
-  C(s,cx-0.44,3.0,0.88,LN); if(a[2]) s.addImage({path:'art/prof_dalluca.png',x:cx-0.41,y:3.03,w:0.82,h:0.82}); else {C(s,cx-0.41,3.03,0.82,'ECE9E2'); T(s,'프로필\n사진',{x:cx-0.44,y:3.0,w:0.88,h:0.88,fontSize:7.5,color:'A39F94',align:'center'});}
-  T(s,a[0],{x:cx-0.8,y:3.92,w:1.6,h:0.24,fontSize:10,bold:true,align:'center'}); T(s,a[1],{x:cx-0.8,y:4.14,w:1.6,h:0.2,fontSize:7.8,color:G,align:'center'});});
- T(s,'규모별 게시물 1건 단가 (추정)',{x:mx+0.18,y:4.42,w:mw-0.36,h:0.2,fontSize:8.8,color:G});
- [['나노 · 1만 미만','제품 제공',LGR],['1천~5천','5~10만 원',BE],['1만~5만','15~20만 원',BE],['10만 이상','50만 원~',BE]].forEach((r,i)=>{const x=mx+0.18+i*1.26; RR(s,x,4.64,1.2,0.56,r[2],0.1); T(s,r[0],{x,y:4.66,w:1.2,h:0.24,fontSize:8.3,align:'center'}); T(s,r[1],{x,y:4.9,w:1.2,h:0.26,fontSize:10,bold:true,align:'center'});});
- T(s,[{text:'우리 안  ',options:{bold:true}},{text:'나노 20명(제품 제공) + 1만~5만 5명 → '},hl('약 100~130만 원')],{x:mx+0.18,y:5.28,w:mw-0.36,h:0.26,fontSize:9.5});
- SRCR(mx+0.18,5.6,mw-0.36,'계정: 인스타그램 공개 프로필 화면 (2026-11-30 조회) · 참여율: Sprout Social · 단가: 크몽 섭외 비용 가이드 (2025-09), 태그바이. 우리 안은 팀 추정');
+{
+ // 방법 1: 펫플루언서 시딩 (왼쪽 상자 x 1.3~8.05). 안쪽은 STRETCH를 되돌려 실제 화면 좌표(인치)로 배치
+ {const DG='2E7D3A',bx=1.3,bw=6.75;
+  RR(s,bx,2.12,bw,3.98,W,0.22); RR(s,bx+0.16,2.26,0.9,0.32,HL,0.16); T(s,'방법 1',{x:bx+0.16,y:2.26,w:0.9,h:0.32,fontSize:11,bold:true,align:'center'});
+  T(s,'펫플루언서 시딩',{x:bx+1.16,y:2.24,w:2.6,h:0.36,fontSize:13.5,bold:true});
+  const st=STRETCH[PG],k=st?(st[1]-2.05)/(st[0]-2.05):1;
+  const fy=v=>2.05+(v-2.05)/k, fh=v=>v/k, iy=(v,h)=>2.05+(v+h/2-2.05)/k-h/2;
+  const t=(txt,o)=>T(s,txt,Object.assign({},o,{y:fy(o.y),h:fh(o.h)}));
+  const rr=(x,y,w,h,c,r)=>RR(s,x,fy(y),w,fh(h),c,r);
+  const dot=(x,y,d,c)=>C(s,x,iy(y,d),d,c);
+  const img=(path,x,y,w,h)=>s.addImage({path,x,y:iy(y,h),w,h});
+  const shp=(ty,o)=>s.addShape(ty,Object.assign({},o,{y:fy(o.y),h:fh(o.h||0)}));
+  const lab=(x,y,w,tx)=>t(tx,{x,y,w,h:0.2,fontSize:8.4,bold:true,color:G});
+  // 시딩 계정 릴스 화면
+  {const vy=2.8,vh=3.96,vw=vh*9/16,vx=bx+0.18;
+   rr(vx-0.03,vy-0.03,vw+0.06,vh+0.06,K,0.09); img('art/ex_reel916.png',vx,vy,vw,vh);
+   img('art/ov_grad.svg',vx,vy+vh*0.55,vw,vh*0.45);
+   [['ic_heart_w','1,184'],['ic_comment_w','52'],['ic_send_w','']].forEach((a,i)=>{const yy=vy+vh-1.74+i*0.42;
+    img('art/'+a[0]+'.svg',vx+vw-0.33,yy,0.22,0.22); if(a[1]) t(a[1],{x:vx+vw-0.46,y:yy+0.22,w:0.48,h:0.14,fontSize:6,bold:true,color:W,align:'center'});});
+   img('art/ig_avatar.png',vx+0.12,vy+vh-0.66,0.26,0.26);
+   t('dubu.maltese',{x:vx+0.44,y:vy+vh-0.66,w:1.0,h:0.26,fontSize:7,bold:true,color:W});
+   s.addShape(p.ShapeType.roundRect,{x:vx+1.42,y:fy(vy+vh-0.64),w:0.46,h:fh(0.21),rectRadius:0.05,fill:{color:K},line:{color:W,width:0.75}});
+   t('팔로우',{x:vx+1.42,y:vy+vh-0.64,w:0.46,h:0.21,fontSize:6,bold:true,color:W,align:'center'});
+   t('오늘은 닭안심이랑 단호박 올려 줌',{x:vx+0.12,y:vy+vh-0.35,w:vw-0.55,h:0.22,fontSize:6.8,color:W});}
+  const RX=bx+2.66,RW=bx+bw-0.18-RX;
+  // 사분면: 반려견 나이 × 계정 성격(정보형 / 예능형), 네 칸에 고르게
+  {const yl=0.72,px=RX+yl,py=3.08,pw=RW-yl,ph=1.78,qw=pw/2,qh=ph/2,g=0.06;
+   t([{text:'팔로워 합 ',options:{color:G}},{text:'약 20만 명',options:{bold:true}}],{x:RX,y:2.78,w:1.5,h:0.22,fontSize:9});
+   [['m','마이크로 5','1만~5만'],['n','나노 20','3천~1만']].forEach((a,i)=>{const x=RX+RW-(i?1.08:2.36);
+    if(a[0]==='m') dot(x,2.81,0.16,DG); else dot(x+0.03,2.842,0.095,GR);
+    t([{text:a[1],options:{bold:true}},{text:'  '+a[2],options:{color:G,fontSize:6.8}}],{x:x+0.21,y:2.78,w:1.1,h:0.22,fontSize:8});});
+   [[0,0],[1,0],[0,1],[1,1]].forEach(q=>rr(px+q[0]*qw+(q[0]?g/2:0),py+q[1]*qh+(q[1]?g/2:0),qw-g/2,qh-g/2,BG,0.08));
+   // 정보형 7곳(약 30%) : 예능형 18곳(약 70%). 노령견 쪽이 조금 더
+   const D=[[0,0,[['n',.34,.42],['n',.72,.64]]],
+            [1,0,[['m',.32,.52],['n',.62,.3],['n',.84,.64],['n',.56,.76],['n',.14,.26]]],
+            [0,1,[['m',.28,.36],['m',.7,.66],['n',.12,.2],['n',.5,.2],['n',.86,.3],['n',.14,.76],['n',.46,.56],['n',.52,.86],['n',.9,.82]]],
+            [1,1,[['m',.34,.6],['m',.74,.32],['n',.12,.3],['n',.5,.2],['n',.92,.62],['n',.6,.82],['n',.18,.84],['n',.54,.5],['n',.92,.16]]]];
+   D.forEach(c=>{const qx=px+c[0]*qw+(c[0]?g/2:0),qy=py+c[1]*qh+(c[1]?g/2:0),w=qw-g/2,h=qh-g/2;
+    c[2].forEach(d=>{const r=d[0]==='m'?0.19:0.105; dot(qx+w*d[1]-r/2,qy+h*d[2]-r/2,r,d[0]==='m'?DG:GR);});});
+   t([{text:'정보형  ',options:{bold:true,color:K,fontSize:8}},{text:'30%\n',options:{bold:true,color:DG,fontSize:8}},{text:'급여량 설명',options:{color:G,fontSize:6.2}}],{x:RX-0.04,y:py,w:yl-0.06,h:qh,fontSize:8,align:'right'});
+   t([{text:'예능형  ',options:{bold:true,color:K,fontSize:8}},{text:'70%\n',options:{bold:true,color:DG,fontSize:8}},{text:'귀여움 위주',options:{color:G,fontSize:6.2}}],{x:RX-0.04,y:py+qh,w:yl-0.06,h:qh,fontSize:8,align:'right'});
+   t('성견 (1~6세)',{x:px,y:py+ph+0.05,w:qw,h:0.17,fontSize:7.6,bold:true,color:K,align:'center'});
+   t('노령견 (7세 이상)',{x:px+qw,y:py+ph+0.05,w:qw,h:0.17,fontSize:7.6,bold:true,color:K,align:'center'});}
+  // 투입부터 매장 첫 방문까지 한 줄, 아래에 1년 매출
+  {const y=5.24,cw=RW/4,ly=5.73;
+   shp(p.ShapeType.line,{x:RX+0.06,y:ly,w:RW-0.12,h:0,line:{color:LN,width:0.75}});
+   [['투입','50만 원','키트 2만 원 × 25명'],['조회','약 10만 회','편당 나노 1,437\n마이크로 1.5만'],['클릭','1,260회','조회의 1.2%'],['매장 첫 방문','약 90명','클릭의 7%']].forEach((a,i)=>{const x=RX+i*cw;
+    t(a[0],{x,y,w:cw,h:0.17,fontSize:7,bold:true,color:G});
+    t(a[1],{x,y:y+0.17,w:cw,h:0.27,fontSize:12.5,bold:true});
+    t(a[2],{x,y:ly+0.09,w:cw-0.04,h:0.28,fontSize:6.2,color:G,valign:'top'});});
+   const ry=6.14,rh=0.62; rr(RX,ry,RW,rh,LGR,0.12);
+   t('1년 기대 매출',{x:RX+0.16,y:ry,w:0.9,h:rh,fontSize:8,bold:true,color:G});
+   t([hl('약 1,100만 원')],{x:RX+1.02,y:ry,w:1.9,h:rh,fontSize:17,bold:true});
+   rr(RX+RW-1.18,ry+0.16,1.04,0.3,K,0.15); t('투입의 약 22배',{x:RX+RW-1.18,y:ry+0.16,w:1.04,h:0.3,fontSize:9,bold:true,color:HL,align:'center'});}}
  // 오른쪽: 계정 운영
- const rx=9.4,rw=3.4; RR(s,rx,2.12,rw,3.98,LGR,0.22); RR(s,rx+0.14,2.26,0.9,0.32,HL,0.16); T(s,'방법 2',{x:rx+0.14,y:2.26,w:0.9,h:0.32,fontSize:11,bold:true,align:'center'});
- T(s,'초록반려 계정 운영',{x:rx+1.12,y:2.24,w:2.2,h:0.36,fontSize:13.5,bold:true});
+ const rx=8.2,rw=4.6; RR(s,rx,2.12,rw,3.98,LGR,0.22); RR(s,rx+0.16,2.26,0.9,0.32,HL,0.16); T(s,'방법 2',{x:rx+0.16,y:2.26,w:0.9,h:0.32,fontSize:11,bold:true,align:'center'});
+ T(s,'초록반려 계정 운영',{x:rx+1.16,y:2.24,w:2.6,h:0.36,fontSize:13.5,bold:true});
  {const ih=3.36,iw=ih*941/1672; s.addImage({path:'art/insta.png',x:rx+rw-iw-0.1,y:2.68,w:iw,h:ih});}
- [['오늘의 원물','닭안심 · 단호박을\n한 장씩 소개'],['급여 가이드','체중별 하루 양,\n처음 주는 법'],['우리의 하루','고객 반려견 사진\n(동의 후)']].forEach((a,i)=>{const yy=2.78+i*0.8; T(s,a[0],{x:rx+0.16,y:yy,w:1.3,h:0.26,fontSize:10,bold:true}); T(s,a[1],{x:rx+0.16,y:yy+0.26,w:1.3,h:0.4,fontSize:8,valign:'top'});});
- T(s,'출처: 팀 제안. 화면은 AI 가상 시안, 운영 주체는 미정',{x:rx+0.16,y:5.3,w:1.3,h:0.6,fontSize:7.2,color:G,valign:'top'});}
+ [['오늘의 원물','닭안심 · 단호박을\n한 장씩 소개'],['급여 가이드','체중별 하루 양,\n처음 주는 법'],['우리의 하루','고객 반려견 사진\n(동의 후)']].forEach((a,i)=>{const yy=2.78+i*0.8; T(s,a[0],{x:rx+0.2,y:yy,w:2.2,h:0.26,fontSize:10,bold:true}); T(s,a[1],{x:rx+0.2,y:yy+0.26,w:2.2,h:0.4,fontSize:8,valign:'top'});});
+ T(s,'출처: 팀 제안. 화면은 AI 가상 시안, 운영 주체는 미정',{x:rx+0.2,y:5.5,w:2.2,h:0.4,fontSize:7.2,color:G,valign:'top'});}
 // ===== 4.4 오프라인
 s=base(3,'4.4','매장 안에서 보호자의 궁금증에 답하기',[{text:'이미 오는 '},hl('단골 손님(4060)'),{text:'이 대상. '},hl('반려견 모양 QR · 바코드'),{text:'와 '},hl('고객 반려견 지면 광고'),{text:'로 매장 바꾸기'}],null);
 {const IW=6.6,IH=IW*941/1672,IX=3.85,IY=2.2; s.addImage({path:'art/scene_hl.png',x:IX,y:IY,w:IW,h:IH});
@@ -649,4 +561,4 @@ s=base(4,'5','멈췄던 자리에서, 더 단단한 재시작',[{text:'새 상�
   T(s,'출처: '+a[3],{x:8.98,y:yy+0.52,w:3.56,h:0.2,fontSize:6.8,color:G});});
  SRCR(1.3,6.1,11.5,'기준선 5.8만 원 · 71곳: 내부 판매 원장 (직영, 정상 판매기 평균) · 정점 11.8만 원: 2025-04 직영 판매 집계 (801만 원 ÷ 68곳) · 유통마진 35%는 가정. 이익은 매출총이익이며 마케팅비 · 물류비 차감 전');}
 }
-p.writeFile({fileName:'초록반려_발표_19장.pptx'}).then(()=>console.log('ok',PG));
+p.writeFile({fileName:'초록반려_발표_18장.pptx'}).then(()=>console.log('ok',PG));
