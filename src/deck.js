@@ -249,7 +249,7 @@ s=base(2,'3.2','초록베베의 연장선, 초록반려',[{text:'초록베베가
   RR(s,x,5.18,5.68,0.92,W,0.18); RR(s,x+0.14,5.28,1.9,0.3,a[1],0.15); T(s,a[0],{x:x+0.14,y:5.28,w:1.9,h:0.3,fontSize:10,bold:true,align:'center'});
   T(s,a[2],{x:x+0.16,y:5.64,w:5.4,h:0.4,fontSize:10.5,valign:'top'});});}
 {
-s=base(2,'3.3','고기, 채소, 믹스, 상온 간식 등 다섯 가지 상품군',[{text:'초록베베가 이미 파는 무항생제, 유기농 원물을 반려견용으로 재구성. '},hl('가격은 같은 계산식'),{text:'으로 산정'}],null);
+s=base(2,'3.3','고기, 채소, 믹스, 상온 간식 네 가지 상품군',[{text:'초록베베가 이미 파는 무항생제, 유기농 원물을 반려견용으로 재구성. '},hl('가격은 같은 계산식'),{text:'으로 산정'}],null);
 {const DG='2E7D3A',RED='D62828';const D=[[320,358],[325,359],[328,362],[294,391],[264,375]];
  const tag=(x,y,num,cat,stage,c)=>{C(s,x,y,0.36,c||DG); T(s,num,{x,y,w:0.36,h:0.36,fontSize:13,bold:true,color:W,align:'center'}); T(s,[{text:cat,options:{bold:true}},{text:'  '+stage,options:{color:G,fontSize:10.5}}],{x:x+0.44,y,w:2.2,h:0.36,fontSize:13});};
  const x=1.3,y=2.08,w=5.9,h=4.02; RR(s,x,y,w,h,W,0.2);
@@ -275,13 +275,18 @@ s=base(2,'3.3','고기, 채소, 믹스, 상온 간식 등 다섯 가지 상품�
  const gx=7.35,gw=2.65,gh=1.93,gg=0.15;
  [['2','채소','1단계 보조','유기농 단호박 토핑 팩','4,900원','15g × 7일, 냉동','매입 상한 2,895원, 추정 2,280~2,490원',1],
   ['3','믹스','1단계 확장','닭안심 + 단호박 하루 키트','9,900원','30g × 7일, 냉동','매입 상한 5,850원, 추정 5,420~5,710원',2],
-  ['3','믹스','2단계','초록 보양 죽 토핑','가격 미정','80g 한 끼, 완조리','원가 확인 뒤 같은 식으로 산정',3,G],
-  ['4','기타','1단계 매대용','유기농 현미 칭찬 퍼프','2,900원','40g, 상온','매입 상한 1,714원, 추정 1,450~1,580원',4]].forEach((a,i)=>{const cx=gx+(i%2)*(gw+gg),cy=y+Math.floor(i/2)*(gh+gg+0.01);
+  ].forEach((a,i)=>{const cx=gx+(i%2)*(gw+gg),cy=y+Math.floor(i/2)*(gh+gg+0.01);
   RR(s,cx,cy,gw,gh,W,0.18); tag(cx+0.12,cy+0.1,a[0],a[1],a[2],a[8]);
   const h2=0.84,w2=h2*D[a[7]][0]/D[a[7]][1]; s.addImage({path:'art/pk'+(a[7]+1)+'.png',x:cx+gw/2-w2/2,y:cy+0.5,w:w2,h:h2});
   T(s,a[3],{x:cx+0.08,y:cy+1.36,w:gw-0.16,h:0.22,fontSize:10,bold:true,align:'center'});
   T(s,[{text:a[4],options:{bold:true,fontSize:11.5,color:a[8]?G:K}},{text:'   '+a[5],options:{color:G}}],{x:cx+0.08,y:cy+1.56,w:gw-0.16,h:0.2,fontSize:8,align:'center'});
   T(s,a[6],{x:cx+0.08,y:cy+1.74,w:gw-0.16,h:0.16,fontSize:7.2,color:G,align:'center'});});
+ {const a=['4','기타','1단계 매대용','유기농 현미 칭찬 퍼프','2,900원','40g, 상온','매입 상한 1,714원, 추정 1,450~1,580원',4];
+  const cx=gx,cy=y+gh+gg+0.01,ww=gw*2+gg; RR(s,cx,cy,ww,gh,W,0.18); tag(cx+0.12,cy+0.1,a[0],a[1],a[2]);
+  const h2=1.2,w2=h2*D[a[7]][0]/D[a[7]][1],ic=cx+1.3; s.addImage({path:'art/pk'+(a[7]+1)+'.png',x:ic-w2/2,y:cy+0.56,w:w2,h:h2});
+  const tx=cx+2.55,tw=ww-2.7; T(s,a[3],{x:tx,y:cy+0.62,w:tw,h:0.3,fontSize:12,bold:true});
+  T(s,[{text:a[4],options:{bold:true,fontSize:15,color:K}},{text:'   '+a[5],options:{color:G}}],{x:tx,y:cy+0.98,w:tw,h:0.32,fontSize:9});
+  T(s,a[6],{x:tx,y:cy+1.34,w:tw,h:0.22,fontSize:8,color:G});}
  SRCR(1.3,7.05,10.6,'초록베베 판매가 환산 / 축산물품질평가원, aT 최근 1년 원물 가격 / DART 2025 펫푸드 ODM 사업보고서. 이미지는 AI 컨셉 시안, 가격은 안');}
 }
 {
