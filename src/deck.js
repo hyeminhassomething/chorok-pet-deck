@@ -545,15 +545,31 @@ s=base(3,'4.4','매장 안에서 보호자의 궁금증에 답하기',[{text:'�
 // ===== 5 기대효과
 {const DG='2E7D3A',RED='D62828';
 s=base(4,'5','멈췄던 자리에서, 더 단단한 재시작',[{text:'새 상품의 판매 예측이 아닌, '},hl('이미 팔렸던 실적'),{text:'을 기준선으로 한 계산. 가정은 모두 명시'}],null);
-{// 왼쪽: ROI · ROAS
- RR(s,1.3,2.08,11.5,4.02,W,0.22); T(s,[{text:'5.1  ',options:{color:G}},{text:'예상 ROI와 ROAS (직영 기준, 재출시 후 12개월 가정)'}],{x:1.48,y:2.16,w:6.5,h:0.3,fontSize:12,bold:true});
- // 그래프 2개 (그림은 분석 스크립트로 만든 SVG)
- {const cw=4.75,ch=cw*330/536,x1=1.75,x2=7.25;
-  T(s,[{text:'누적 ROI ',options:{bold:true}},{text:'(매출 − 원가 − 들어간 비용) ÷ 들어간 비용',options:{color:G}}],{x:x1+0.1,y:2.52,w:cw,h:0.22,fontSize:9});
-  T(s,[{text:'누적 ROAS ',options:{bold:true}},{text:'매출 ÷ 마케팅비',options:{color:G}}],{x:x2+0.1,y:2.52,w:cw,h:0.22,fontSize:9});
-  s.addImage({path:'art/roi_chart.svg',x:x1,y:2.7,w:cw,h:ch}); s.addImage({path:'art/roas_chart.svg',x:x2,y:2.7,w:cw,h:ch});}
- T(s,[{text:'계산  ',options:{bold:true,color:K}},{text:'ROI = (매출 − 원가 − 마케팅비 − 판매 비용) ÷ (마케팅비 + 판매 비용),  매출 − 원가 = 매출 ÷ 1.1 × 35%,  ROAS = 매출 ÷ 마케팅비,  ROAS 손익분기점 = 1 ÷ (이익률 − 판매 비용률) = 429%'}],{x:1.48,y:5.5,w:11.1,h:0.16,fontSize:6.8,color:G,valign:'top'});
- T(s,[{text:'가정과 근거  ',options:{bold:true,color:K}},{text:'① 판매 = 매장 1곳당 월 반려 매출 × 매장 수 (판매율은 별도 가정 없이 예전 직영 실적 금액 그대로 사용).  최고 11.8만 원 = 판매가 가장 많던 2025.4 (801만 원 ÷ 68곳),  평균 8.4만 원 = 2025.1~8 월평균 ÷ 71곳,  최저 5.8만 원 = 정상 판매기 평균 (판매 0원인 달 포함)\n② 매장 수 = 파일럿 6곳 3개월 → 직영 71곳   ③ 이익률 35% = 3.3 유통마진 가정   ④ 판매 비용 9.4% = 회사 운반비 8.2% + 판매수수료 1.2% (2024)   ⑤ 설비, 생산, 매장, 인력 0원 = 초록베베의 원물, 협력 공장, 냉동 배송망과 기존 매장, 직원 사용   ⑥ 계정 운영 0원 = 직접 운영'}],{x:1.48,y:5.68,w:11.1,h:0.4,fontSize:6.8,color:G,valign:'top'});
+{// 왼쪽: ROI 그래프, 오른쪽: 손익분기
+ RR(s,1.3,2.08,11.5,4.02,W,0.22); T(s,[{text:'5.1  ',options:{color:G}},{text:'예상 ROI와 손익분기 (직영 기준, 재출시 후 12개월 가정)'}],{x:1.48,y:2.16,w:8,h:0.3,fontSize:12,bold:true});
+ // 왼쪽: 누적 ROI (분석 스크립트로 만든 SVG)
+ {const cw=4.85,ch=cw*330/536,x1=1.62;
+  T(s,[{text:'누적 ROI ',options:{bold:true}},{text:'(매출 − 원가 − 들어간 비용) ÷ 들어간 비용',options:{color:G}}],{x:x1+0.1,y:2.5,w:cw,h:0.22,fontSize:9});
+  s.addImage({path:'art/roi_chart.svg',x:x1,y:2.68,w:cw,h:ch});}
+ s.addShape(p.ShapeType.line,{x:7.08,y:2.55,w:0,h:3.05,line:{color:LN,width:0.75}});
+ // 오른쪽: 손익분기
+ {const RX=7.32,RW=5.3;
+  T(s,[{text:'손익분기  ',options:{bold:true}},{text:'마케팅비를 12개월 안에 모두 돌려받는 선',options:{color:G}}],{x:RX,y:2.5,w:RW,h:0.22,fontSize:9});
+  T(s,'매장 1곳에서 한 달에',{x:RX,y:2.8,w:RW,h:0.26,fontSize:11.5});
+  T(s,[hl('주간 토핑 팩 7개')],{x:RX,y:3.06,w:RW,h:0.52,fontSize:26,bold:true});
+  T(s,'월 약 4.6만 원 = 6,900원 × 6.6팩',{x:RX,y:3.6,w:RW,h:0.22,fontSize:9.5,color:G});
+  // 팩 칸: 한 칸 = 주간 팩 1개
+  const N=18,gap=0.045,cw=(RW-gap*(N-1))/N,sy=4.18,sh=0.32,ux=RX,unit=cw+gap,X=v=>ux+v*unit-gap/2;
+  for(let i=0;i<N;i++){const c=i<7?DG:(i<17?LGR:BE); RR(s,ux+i*unit,sy,cw,sh,c,0.05);}
+  T(s,'한 칸 = 주간 팩 1개',{x:RX+RW-2.2,y:sy-0.27,w:2.2,h:0.2,fontSize:7.8,color:G,align:'right'});
+  s.addShape(p.ShapeType.line,{x:X(6.6),y:sy-0.3,w:0,h:sh+0.36,line:{color:RED,width:1.25,dashType:'dash'}});
+  T(s,'손익분기 6.6팩',{x:X(6.6)-1.6,y:sy-0.3,w:1.55,h:0.22,fontSize:8.5,bold:true,color:RED,align:'right'});
+  [[8.4,'최저','5.8만 원'],[12.2,'평균','8.4만 원'],[17.1,'최고','11.8만 원']].forEach(a=>{const x=X(a[0]);
+   s.addShape(p.ShapeType.triangle,{x:x-0.07,y:sy+sh+0.05,w:0.14,h:0.11,fill:{color:K},line:{color:K}});
+   T(s,[{text:a[1]+' '+a[0]+'팩\n',options:{bold:true}},{text:a[2],options:{color:G,fontSize:7.8}}],{x:x-0.65,y:sy+sh+0.18,w:1.3,h:0.38,fontSize:9,align:'center'});});
+  T(s,[{text:'예전 실적 세 경우 모두 손익분기를 넘음. ',options:{bold:true}},{text:'판매 0원인 달까지 넣은 최저도 월 8.4팩'}],{x:RX,y:5.02,w:RW,h:0.24,fontSize:9.5});
+  T(s,[{text:'계산  ',options:{bold:true,color:K}},{text:'손익분기 매출 = 마케팅비 697만 원 × 4.29 (= 1 ÷ (이익률 − 판매 비용률)) ≈ 2,990만 원, ÷ 657 매장·월(파일럿 6곳 × 3개월 + 71곳 × 9개월) ≈ 매장·월 4.55만 원'}],{x:RX,y:5.3,w:RW,h:0.3,fontSize:6.6,color:G,valign:'top'});}
+ T(s,[{text:'가정과 근거  ',options:{bold:true,color:K}},{text:'① 판매 = 매장 1곳당 월 반려 매출 × 매장 수 (예전 직영 실적 금액 그대로).  최고 11.8만 원 = 2025.4 (801만 원 ÷ 68곳),  평균 8.4만 원 = 2025.1~8 월평균 ÷ 71곳,  최저 5.8만 원 = 정상 판매기 평균 (판매 0원인 달 포함)   ② 매장 수 = 파일럿 6곳 3개월 → 직영 71곳   ③ 이익률 35% = 3.3 유통마진 가정   ④ 판매 비용 9.4% = 운반비 8.2% + 판매수수료 1.2% (2024)   ⑤ 설비, 생산, 매장, 인력 0원 = 초록베베의 원물, 협력 공장, 냉동 배송망과 기존 매장, 직원 사용   ⑥ 계정 운영 0원 = 직접 운영'}],{x:1.48,y:5.68,w:11.1,h:0.36,fontSize:6.6,color:G,valign:'top'});
  SRCR(1.3,6.1,11.5,"실적: 직영 영수증 반려 월 매출 ÷ 71곳 (2024.12~2025.8) / 최고 11.8만 원: 2025-04 직영 판매 (801만 원 ÷ 68곳), 평균 8.4만 원: 2025.1~8 월평균, 최저 5.8만 원: 직영 정상 판매기 평균 (판매 0원인 달 포함) / 마케팅비: 4.2 펫페어 1단계 427만, 2단계 수원 220만 (VAT 포함), 4.3 시딩 50만 / 운반비 133.4억, 판매수수료 19.1억, 매출 1,630억: 초록마을 2024 감사보고서 (DART) 판관비 주석 / 유통마진 35%는 가정 / 품목별 원가, 반려 상품만의 물류 단가 등 회사 자료에 없는 정보는 미반영");}
 }
 // 마지막: 감사합니다
